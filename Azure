@@ -1,0 +1,6597 @@
+-----------------------------------------day 0-------------------------------------------------------------------
+
+I thought you meant Azure Billing (cloud cost management).
+
+Now I understand you meant Building (as in building applications/infrastructure), and your friend starts his day with Docker.
+
+That makes much more sense for a Cloud/DevOps engineer.
+
+What your friend's day might actually look like
+
+Let's imagine your friend works at a multinational company.
+
+9:00 AM
+
+He opens:
+
+Azure Portal
+Docker Desktop (or Docker on Linux)
+Azure DevOps/Jenkins
+Kubernetes Dashboard (if using AKS)
+VS Code
+Terminal
+
+First, he checks whether yesterday's deployment is healthy.
+
+Then he starts "building"
+
+When he said building, he most likely means one or more of these:
+
+1. Building a Docker Image ⭐⭐⭐⭐⭐
+
+This is the most common meaning.
+
+Suppose developers wrote a Java application.
+
+He runs:
+
+docker build -t banking-app:v15 .
+
+Docker reads the Dockerfile and creates an image.
+
+Then:
+
+docker push company.azurecr.io/banking-app:v15
+
+The image is pushed to Azure Container Registry (ACR).
+
+2. Building Infrastructure
+
+Sometimes "build" means creating infrastructure.
+
+Example:
+
+Create a VM
+Create a VNet
+Create a Storage Account
+Create an AKS cluster
+
+using:
+
+Terraform
+ARM Templates
+Bicep
+
+Example:
+
+terraform apply
+
+Terraform creates everything in Azure.
+
+3. Building the Application
+
+Sometimes the CI/CD pipeline builds the application itself.
+
+Example:
+
+Java Source Code
+
+↓
+
+Maven Build
+
+↓
+
+JAR File
+
+↓
+
+Docker Build
+
+↓
+
+Docker Image
+
+↓
+
+Push to ACR
+
+↓
+
+Deploy to AKS
+What a normal Azure DevOps engineer does every day
+
+Imagine you join a company after learning Azure.
+
+Your day could look like this.
+
+9:00 AM
+
+Morning health check.
+
+Check:
+
+Is Production running?
+Are all AKS Pods healthy?
+Any failed deployments?
+CPU usage?
+Memory usage?
+Azure Monitor alerts?
+9:30 AM
+
+Developers commit code.
+
+Example:
+
+Git
+
+↓
+
+Azure DevOps
+
+↓
+
+Pipeline Starts
+9:35 AM
+
+Pipeline executes.
+
+Stage 1
+
+Git Clone
+
+↓
+
+Stage 2
+
+Compile
+
+↓
+
+Stage 3
+
+Unit Tests
+
+↓
+
+Stage 4
+
+Docker Build
+
+↓
+
+Stage 5
+
+Push Image to ACR
+
+↓
+
+Stage 6
+
+Deploy to AKS
+10:00 AM
+
+Application is live.
+
+Users start using it.
+
+Now your job changes.
+
+You monitor:
+
+Logs
+CPU
+Memory
+Response Time
+Afternoon
+
+A developer says:
+
+"Need another environment."
+
+You create:
+
+New VM
+New Storage
+New Database
+New Kubernetes Namespace
+Evening
+
+Production issue.
+
+Users complain:
+
+Website is slow.
+
+You investigate:
+
+Azure Monitor
+AKS Pods
+Load Balancer
+Logs
+
+Fix the issue.
+
+Deployment complete.
+
+Where Docker comes in
+
+Docker is used almost every day.
+
+Imagine a company has:
+
+Banking App
+
+↓
+
+Docker Image
+
+↓
+
+Azure Container Registry
+
+↓
+
+AKS
+
+↓
+
+Customers
+
+Whenever developers change the code:
+
+Developer
+
+↓
+
+Git Push
+
+↓
+
+Pipeline
+
+↓
+
+Docker Build
+
+↓
+
+ACR
+
+↓
+
+AKS Deployment
+
+Docker is central to this workflow.
+
+Why I'm excited to teach you Azure
+
+This is actually a great time for you.
+
+You already know:
+
+Linux ✅
+Git ✅
+Docker ✅
+Jenkins ✅
+Kubernetes ✅
+Terraform ✅
+AWS ✅
+
+Azure is not a completely new technology. It's another cloud platform that uses many of the same DevOps principles.
+
+Here's how your existing knowledge transfers:
+
+You Already Know	In Azure You'll Learn
+EC2	Azure Virtual Machines
+VPC	Virtual Network (VNet)
+S3	Storage Account
+IAM	Azure Entra ID + RBAC
+CloudWatch	Azure Monitor
+EKS	AKS
+ECR	ACR
+ALB	Application Gateway
+NLB	Azure Load Balancer
+Auto Scaling Groups	Virtual Machine Scale Sets
+
+You already understand the concepts, so we'll focus on Azure's implementation.
+
+How I'm going to teach you
+
+I'm not going to teach Azure like a certification course.
+
+I'm going to teach it the way I taught you AWS:
+
+Every service from the basics.
+Every button and option that matters.
+Real company architecture.
+Real production scenarios.
+Real interview questions.
+Daily operational tasks.
+Troubleshooting.
+CI/CD integration.
+Terraform with Azure.
+Docker and AKS deployments.
+Cost optimization and best practices.
+Common mistakes engineers make.
+
+By the end, you'll be able to explain not just what an Azure service does, but why it's used, when to use it, and how it fits into a real production environment.
+
+We'll build your Azure knowledge exactly the way a working Azure DevOps engineer uses it every day.
+
+
+
+
+-------------------------------------day 1-------------------------------------------------------------------------------------------
+
+
+Welcome to Azure Masterclass 🚀
+Day 1 - Understanding Microsoft Azure
+
+Today's Goal
+
+By the end of today's class, you should be able to answer:
+
+What is Azure?
+Why was Azure created?
+Why do companies use Azure?
+How does Azure work behind the scenes?
+What services does Azure provide?
+Why do DevOps engineers use Azure every day?
+Chapter 1: The Story Behind Azure
+
+I don't want to start with definitions.
+
+I want you to imagine something.
+
+Let's go back to the year 2005.
+
+Suppose you are the owner of SaiKart, an online shopping company.
+
+One day your developer comes to you and says:
+
+"Sir, we need a server to host our website."
+
+You ask,
+
+"How do we get a server?"
+
+The IT team replies:
+
+We need to buy a physical server.
+We need to order RAM.
+We need CPUs.
+We need SSDs.
+We need network switches.
+We need racks.
+We need UPS.
+We need cooling.
+We need internet connectivity.
+We need engineers to maintain everything.
+
+Then you ask,
+
+"How much will this cost?"
+
+The IT team says,
+
+"Around ₹20–30 lakhs for a small setup."
+
+Then you ask,
+
+"How long will it take?"
+
+They reply,
+
+"One to three months."
+
+Would that be practical if your business needs to launch next week?
+
+No.
+
+That was the problem companies faced.
+
+Chapter 2: Microsoft's Idea
+
+Microsoft thought:
+
+"Instead of every company buying its own servers, why don't we buy millions of servers and rent them to everyone?"
+
+That's exactly what Azure is.
+
+Microsoft built massive data centers around the world.
+
+Instead of buying a server...
+
+You simply rent one.
+
+This is exactly like booking a hotel.
+
+Do you buy the hotel building?
+
+No.
+
+You rent a room.
+
+Cloud computing is renting computing resources instead of owning them.
+
+Chapter 3: What is Azure?
+
+Here's the simple definition.
+
+Microsoft Azure is a cloud computing platform that lets you rent computing resources such as servers, storage, networking, databases, security services, and many other technologies over the internet.
+
+Think of Azure as the world's biggest IT rental company.
+
+Need a Linux server?
+
+Azure gives you one.
+
+Need 100 servers?
+
+Azure gives you 100.
+
+Need a Kubernetes cluster?
+
+Azure creates it.
+
+Need 10 TB of storage?
+
+Azure provides it.
+
+Need AI services?
+
+Azure has them.
+
+Everything is available on demand.
+
+Chapter 4: How Does Azure Work?
+
+This is one of the most important concepts.
+
+Imagine you're sitting at your home in Rajahmundry.
+
+You open your browser.
+
+You log in to the Azure Portal.
+
+When you click Create Virtual Machine, what actually happens?
+
+Not magic.
+
+Inside a Microsoft data center:
+
+Azure checks which physical server has enough CPU and RAM.
+It creates a virtual machine on that physical server using virtualization.
+It allocates storage.
+It assigns networking.
+It boots the operating system.
+It gives you an IP address.
+
+Within a few minutes, you have a server.
+
+From your point of view, it feels like Azure created a new computer.
+
+In reality, Azure allocated resources on existing hardware.
+
+Chapter 5: Real-Life Example
+
+Imagine Microsoft owns a huge apartment complex.
+
+Each apartment is empty.
+
+When someone wants to live there,
+
+Microsoft says,
+
+"Here are your keys."
+
+The apartment already exists.
+
+They're simply assigning it to you.
+
+Azure works the same way.
+
+When you request a VM, Azure isn't manufacturing a new computer.
+
+It's assigning a portion of an existing physical server to you.
+
+Chapter 6: Why Do Companies Use Azure?
+
+Let's understand this from a business perspective.
+
+Reason 1: Speed
+
+Without Azure:
+
+Need a server?
+
+Wait weeks.
+
+With Azure:
+
+Need a server?
+
+Create one in minutes.
+
+Reason 2: Cost
+
+Without Azure:
+
+You buy expensive hardware.
+
+With Azure:
+
+You pay only for what you use.
+
+If you delete the server, you stop paying for its compute (though some associated resources like disks or reserved IPs may still incur charges if you keep them).
+
+Reason 3: Scalability
+
+Imagine an e-commerce site during a festival sale.
+
+Normal traffic:
+
+10,000 users.
+
+Festival traffic:
+
+1,000,000 users.
+
+If you have only one server,
+
+the website crashes.
+
+Azure allows you to increase capacity quickly, and many services support automatic scaling.
+
+Reason 4: Global Reach
+
+Suppose your users are in:
+
+India
+USA
+Germany
+Japan
+
+You don't have to build data centers in every country.
+
+Microsoft already has them.
+
+You choose the region closest to your users.
+
+Chapter 7: What Does Microsoft Manage?
+
+Many beginners think Azure manages everything.
+
+That's not true.
+
+Microsoft manages:
+
+Physical servers
+Data centers
+Power
+Cooling
+Networking hardware
+Physical security
+
+You manage:
+
+Your applications
+Your data
+Operating system updates (for IaaS VMs)
+User permissions
+Deployments
+
+This is called the Shared Responsibility Model.
+
+Chapter 8: Azure Services
+
+Azure has hundreds of services.
+
+But don't worry.
+
+As a DevOps engineer, you'll use only a core set every day.
+
+Service	Purpose	AWS Equivalent
+Azure Virtual Machines	Linux/Windows servers	EC2
+Virtual Network (VNet)	Networking	VPC
+Azure Storage Account	File/Object storage	S3
+Azure Entra ID	Identity and access	IAM + Identity Center
+Azure Monitor	Monitoring	CloudWatch
+Azure Kubernetes Service (AKS)	Kubernetes	EKS
+Azure Container Registry (ACR)	Docker registry	ECR
+Azure Load Balancer	Layer 4 load balancing	NLB
+Application Gateway	Layer 7 load balancing + WAF	ALB
+Key Vault	Secrets and certificates	Secrets Manager
+Azure Backup	Backup	AWS Backup
+Virtual Machine Scale Sets	Auto scaling VMs	Auto Scaling Groups
+
+You'll master each one in the coming lessons.
+
+Chapter 9: A DevOps Engineer's Day in Azure
+
+Imagine it's 9:00 AM.
+
+You arrive at work.
+
+Your first task is not creating servers.
+
+It's checking whether production is healthy.
+
+You open Azure Monitor.
+
+Everything looks good.
+
+At 10:00 AM, developers push new code.
+
+The pipeline starts.
+
+Developer
+     │
+Git Repository
+     │
+Azure DevOps (or Jenkins)
+     │
+Build Application
+     │
+Build Docker Image
+     │
+Push to Azure Container Registry
+     │
+Deploy to AKS
+     │
+Application Available to Users
+
+During the day, you might:
+
+Create a Virtual Machine for a new environment.
+Expand storage for an application.
+Update networking rules.
+Rotate secrets in Key Vault.
+Investigate alerts from Azure Monitor.
+Scale applications if traffic increases.
+
+This is what Azure looks like in a real company.
+
+Chapter 10: AWS vs Azure
+
+Since you're already comfortable with AWS, always map services like this:
+
+AWS	Azure
+EC2	Virtual Machine
+VPC	Virtual Network (VNet)
+S3	Storage Account
+IAM	Azure Entra ID + RBAC
+EKS	AKS
+ECR	ACR
+CloudWatch	Azure Monitor
+Route 53	Azure DNS
+ALB	Application Gateway
+NLB	Azure Load Balancer
+Secrets Manager	Key Vault
+
+Don't memorize blindly.
+
+Always ask yourself:
+
+"What problem does this service solve?"
+
+If you understand the problem, remembering the Azure name becomes easy.
+
+Today's Interview Question
+
+If an interviewer asks:
+
+"What is Microsoft Azure?"
+
+A professional answer is:
+
+"Microsoft Azure is Microsoft's cloud computing platform that provides on-demand services such as virtual machines, storage, networking, databases, identity management, monitoring, and Kubernetes. It enables organizations to build and run applications without owning physical infrastructure, while paying only for the resources they use."
+
+Assignment
+
+I know your learning style, so here's your practical assignment.
+
+Imagine SaiKart is moving from AWS to Azure.
+
+Tell me:
+
+Which AWS service would you replace with Azure Virtual Machines?
+Which AWS service would you replace with Azure Storage Account?
+Which AWS service would you replace with Azure Kubernetes Service?
+Why would a company choose Azure instead of buying its own servers?
+
+Reply in your own words. Don't worry about making mistakes—that's how you'll build confidence.
+
+Next Class Preview (Day 2)
+
+Day 2 is where Azure really begins.
+
+We'll explore:
+
+Azure Portal
+Management Groups
+Subscriptions
+Resource Groups
+Resources
+Why every resource in Azure must belong to a Resource Group
+How large companies organize thousands of Azure resources
+
+This is one of the most important Azure concepts, and once you understand it, every other Azure service will make much more sense.
+
+
+-------------------------------------------------------day2------------------------------------------------------------------
+
+Yesterday you learned what Azure is.
+
+Today, we're going to learn the heart of Azure.
+
+I'll tell you one thing...
+
+If you understand today's class completely, 50% of Azure becomes easy.
+
+Why?
+
+Because every Azure resource you create—VM, Storage, Database, AKS, Load Balancer—starts from today's concepts.
+
+Azure Masterclass
+Day 2 - Azure Organization Structure
+
+Today's Topics:
+
+What is Azure Portal?
+What is a Tenant?
+What is Microsoft Entra ID?
+What is a Subscription?
+What is a Resource Group?
+What is a Resource?
+Why Azure uses Resource Groups?
+How companies organize Azure environments
+Real-world company examples
+Chapter 1 - Imagine You're the CEO
+
+Suppose you own a company called
+
+Sai Technologies Pvt Ltd
+
+Your company has:
+
+HR Department
+Finance Department
+DevOps Department
+Development Department
+Testing Department
+
+Now imagine you put everything into one room.
+
+HR files.
+
+Finance files.
+
+Employee laptops.
+
+Servers.
+
+Chairs.
+
+Printers.
+
+Everything mixed together.
+
+Can anyone manage it?
+
+Impossible.
+
+Every company organizes things into departments.
+
+Azure also follows the same principle.
+
+Chapter 2 - Azure Organization
+
+Azure doesn't simply give you services.
+
+It organizes everything.
+
+The complete hierarchy is:
+
+Microsoft Account
+        │
+        ▼
+Microsoft Entra ID (Tenant)
+        │
+        ▼
+Subscription
+        │
+        ▼
+Resource Group
+        │
+        ▼
+Resources
+
+This is the most important diagram in Azure.
+
+Let's understand each level.
+
+Chapter 3 - Microsoft Account
+
+Before using Azure, you need an identity.
+
+Example:
+
+saikiran@gmail.com
+
+or
+
+company@company.com
+
+This is your Microsoft account.
+
+It lets you sign in.
+
+Think of it like your Gmail account.
+
+Without it,
+
+you cannot access Azure.
+
+Chapter 4 - What is a Tenant?
+
+This confuses almost everyone.
+
+Let's make it simple.
+
+Imagine Microsoft owns a huge apartment building.
+
+Each company rents one apartment.
+
+Apartment A
+
+Google Company
+
+Apartment B
+
+Infosys
+
+Apartment C
+
+TCS
+
+Apartment D
+
+Microsoft
+
+Every apartment is isolated.
+
+Google employees cannot access Infosys' apartment.
+
+Infosys cannot access TCS.
+
+Each apartment is called a
+
+Tenant
+
+A tenant is a dedicated identity space for one organization.
+
+Everything related to users and identities belongs here.
+
+Real Company Example
+
+Suppose you join ABC Bank.
+
+When HR creates your company email:
+
+saikiran@abcbank.com
+
+It is created inside the bank's tenant.
+
+Only bank employees belong to that tenant.
+
+Chapter 5 - Microsoft Entra ID
+
+Old Name:
+
+Azure Active Directory
+
+New Name:
+
+Microsoft Entra ID
+
+Remember this.
+
+Many interviewers still say "Azure AD."
+
+Microsoft renamed it to Entra ID.
+
+What does Entra ID do?
+
+It manages:
+
+Users
+Groups
+Passwords
+Authentication
+Single Sign-On (SSO)
+Applications
+Devices
+
+Think of it as the company's security office.
+
+When you enter an office building:
+
+Security asks:
+
+"Who are you?"
+
+Checks your ID card.
+
+Allows entry.
+
+Entra ID does exactly that for cloud resources.
+
+Real Example
+
+You try to log into Azure.
+
+Azure asks Entra ID:
+
+Is Sai Kiran a valid user?
+
+Entra ID replies:
+
+Yes.
+
+Azure allows access.
+
+Chapter 6 - What is a Subscription?
+
+This is one of Azure's biggest differences from AWS.
+
+Imagine your father gives you ₹10,000 every month.
+
+You decide:
+
+₹3,000 for food.
+
+₹2,000 for fuel.
+
+₹5,000 for shopping.
+
+You divide your money into budgets.
+
+Azure does the same.
+
+A Subscription is a billing and management boundary.
+
+It controls:
+
+Billing
+Quotas
+Resource limits
+Access
+Real Company Example
+
+Imagine a company has three teams:
+
+Development Team
+
+Testing Team
+
+Production Team
+
+Instead of mixing everything,
+
+they create three subscriptions.
+
+Development Subscription
+
+Testing Subscription
+
+Production Subscription
+
+Now billing is separate.
+
+Permissions are separate.
+
+Budgets are separate.
+
+AWS Comparison
+
+AWS has:
+
+AWS Account
+
+Azure uses:
+
+Subscription
+
+Not exactly the same,
+
+but conceptually similar as a management and billing boundary.
+
+Chapter 7 - What is a Resource Group?
+
+This is the most important concept in Azure.
+
+Every Azure resource must belong to one Resource Group.
+
+Think of a Resource Group as a project folder.
+
+Imagine your laptop.
+
+Projects
+    Banking App
+    Shopping App
+    Hospital App
+
+Inside Banking App
+
+logo.png
+
+config.txt
+
+report.pdf
+
+Everything related to the banking project stays together.
+
+Azure works the same way.
+
+Suppose you're creating a banking application.
+
+You need:
+
+VM
+Database
+Storage
+Load Balancer
+Virtual Network
+
+Instead of scattering them everywhere,
+
+Azure groups them into one Resource Group.
+
+Resource Group
+
+Banking-Prod-RG
+
+    VM
+
+    Storage
+
+    Database
+
+    VNet
+
+    Load Balancer
+
+    Public IP
+
+Now everything related to that application is in one place.
+
+Why Resource Groups?
+
+Imagine you want to delete the entire Banking application.
+
+Without Resource Groups:
+
+Delete VM.
+
+Delete Storage.
+
+Delete Database.
+
+Delete Network.
+
+Delete IP.
+
+Delete Load Balancer.
+
+You might forget something.
+
+With Resource Groups:
+
+Delete the Resource Group.
+
+Everything inside it is deleted together (be careful—this is a powerful action).
+
+Real Company Example
+
+Suppose Microsoft hires you.
+
+They have three applications.
+
+Payroll
+
+CRM
+
+Website
+
+They create:
+
+Payroll-RG
+
+CRM-RG
+
+Website-RG
+
+Each application's resources stay separate.
+
+This makes management much easier.
+
+Chapter 8 - What is a Resource?
+
+Everything you create in Azure is called a Resource.
+
+Examples:
+
+Virtual Machine
+Storage Account
+Virtual Network
+SQL Database
+Public IP
+Load Balancer
+Key Vault
+AKS Cluster
+Network Security Group (NSG)
+
+If you can create it in Azure,
+
+it's a resource.
+
+Chapter 9 - Complete Flow
+
+Let's build an application.
+
+Microsoft Account
+        │
+        ▼
+Tenant (Entra ID)
+        │
+        ▼
+Subscription
+        │
+        ▼
+Resource Group
+        │
+        ▼
+Virtual Network
+        │
+        ▼
+Virtual Machine
+        │
+        ▼
+Storage Account
+        │
+        ▼
+Load Balancer
+
+This is how Azure organizes everything.
+
+Chapter 10 - Real Company Scenario
+
+You're working for an e-commerce company.
+
+They have:
+
+Development
+Testing
+Production
+
+The Azure setup might look like this:
+
+Tenant
+│
+├── Development Subscription
+│      │
+│      ├── Ecommerce-Dev-RG
+│      ├── Payment-Dev-RG
+│      └── Analytics-Dev-RG
+│
+├── Testing Subscription
+│      │
+│      ├── Ecommerce-Test-RG
+│      └── Payment-Test-RG
+│
+└── Production Subscription
+       │
+       ├── Ecommerce-Prod-RG
+       ├── Payment-Prod-RG
+       └── Analytics-Prod-RG
+
+Each Resource Group contains only the resources for that application and environment.
+
+This structure keeps billing, permissions, and management clean.
+
+Chapter 11 - Naming Standards
+
+Real companies don't name resources randomly.
+
+Good examples:
+
+RG-Ecommerce-Prod
+
+RG-Banking-Test
+
+VM-Jenkins-Prod
+
+VNET-Production
+
+AKS-Prod
+
+KV-Production
+
+Consistent naming makes environments much easier to manage.
+
+AWS vs Azure Comparison
+AWS	Azure
+AWS Account	Subscription
+IAM Users	Entra ID Users
+IAM Groups	Entra ID Groups
+Tags (used for organization)	Resource Groups + Tags
+EC2	Virtual Machine
+VPC	Virtual Network (VNet)
+S3	Storage Account
+EKS	AKS
+CloudWatch	Azure Monitor
+Interview Questions
+Q1. What is a Tenant?
+
+Answer:
+A Tenant is an isolated identity environment for an organization. It is managed by Microsoft Entra ID and contains users, groups, applications, and authentication settings.
+
+Q2. What is a Subscription?
+
+Answer:
+A Subscription is a billing and management boundary in Azure. It is used to organize resources, control access, apply quotas, and track costs.
+
+Q3. What is a Resource Group?
+
+Answer:
+A Resource Group is a logical container that holds related Azure resources for an application or project. Every Azure resource must belong to a Resource Group.
+
+Q4. Can one Resource belong to multiple Resource Groups?
+
+Answer:
+No. A resource can belong to only one Resource Group at a time.
+
+Q5. Can one Resource Group contain multiple resources?
+
+Answer:
+Yes. A Resource Group can contain many resources such as Virtual Machines, VNets, Storage Accounts, Databases, Load Balancers, and more.
+
+Today's Assignment (Real Company)
+
+Imagine you're the Azure administrator for an online banking application.
+
+Design your Azure organization.
+
+Create:
+
+1 Tenant
+3 Subscriptions (Development, Testing, Production)
+2 Resource Groups in each subscription:
+Banking-App-RG
+Monitoring-RG
+Inside each Banking-App-RG, list the resources you would create (for example: VNet, VM, Storage Account, Load Balancer, NSG, Public IP).
+
+Don't worry about exact Azure settings yet—just focus on organizing the environment correctly.
+
+--------------------------------------------------------day3------------------------------------------------------------------
+
+
+
+Awesome! 🔥 Welcome to Azure Day 3.
+
+Today we're learning the most used Azure service.
+
+If I ask 100 Azure DevOps Engineers:
+
+"Which Azure service do you use the most?"
+
+Almost everyone will answer:
+
+Azure Virtual Machines (VMs)
+
+Just like EC2 in AWS.
+
+Today I'll teach it exactly like I taught you EC2—from zero to company level.
+
+Azure Masterclass
+Day 3 - Azure Virtual Machines (Azure VM)
+Today's Topics
+What is a Virtual Machine?
+Why do we need VMs?
+How Azure creates a VM
+VM Components
+VM Sizes
+Images
+Managed Disks
+Public IP & Private IP
+SSH
+Availability Sets
+Availability Zones
+Real Company Architecture
+DevOps Daily Tasks
+Interview Questions
+Chapter 1 - What is a Virtual Machine?
+
+Suppose your manager says:
+
+"Sai, I need one Ubuntu server."
+
+Do you think Microsoft sends a Dell or HP server to your office?
+
+No.
+
+Microsoft already owns millions of physical servers.
+
+They divide one physical server into many smaller virtual servers.
+
+Those virtual servers are called Virtual Machines (VMs).
+
+Real Life Example
+
+Imagine you buy a 10-floor apartment building.
+
+Each floor can be rented to different families.
+
+The building is one physical server.
+
+Each apartment is one Virtual Machine.
+
+Everyone lives independently.
+
+If one family watches TV,
+
+it doesn't affect another family.
+
+Exactly the same happens with virtualization.
+
+Chapter 2 - What is Virtualization?
+
+This is the technology behind every cloud.
+
+Imagine a physical server with:
+
+CPU : 64 Cores
+
+RAM : 256 GB
+
+Storage : 10 TB
+
+Instead of giving the whole server to one customer,
+
+Azure divides it.
+
+Physical Server
+
+-----------------------
+
+VM 1
+4 CPU
+16 GB RAM
+
+-----------------------
+
+VM 2
+8 CPU
+32 GB RAM
+
+-----------------------
+
+VM 3
+2 CPU
+8 GB RAM
+
+-----------------------
+
+VM 4
+16 CPU
+64 GB RAM
+
+Every customer thinks:
+
+"I own a server."
+
+Actually,
+
+they're sharing one powerful physical machine.
+
+This is virtualization.
+
+Chapter 3 - Why Do Companies Use Virtual Machines?
+
+Suppose you're working in a bank.
+
+The developers say:
+
+"We need Jenkins."
+
+You create one Linux VM.
+
+Need SonarQube?
+
+Create another VM.
+
+Need Nexus?
+
+Create another VM.
+
+Need Grafana?
+
+Create another VM.
+
+Need Prometheus?
+
+Create another VM.
+
+Each application gets its own VM.
+
+Real Company Example
+Azure
+
+Production Resource Group
+
+│
+
+├── Jenkins VM
+
+├── SonarQube VM
+
+├── Nexus VM
+
+├── Monitoring VM
+
+├── Bastion VM
+
+This is how most companies organize infrastructure.
+
+Chapter 4 - How Does Azure Create a VM?
+
+Imagine you click:
+
+Create Virtual Machine
+
+What happens?
+
+Step 1
+
+Azure checks:
+
+Which physical server has free CPU?
+
+Which has free RAM?
+
+Which has free storage?
+Step 2
+
+Azure reserves resources.
+
+Example:
+
+4 CPU
+
+16 GB RAM
+
+100 GB SSD
+Step 3
+
+Azure installs an Operating System.
+
+Example:
+
+Ubuntu 24.04
+
+or
+
+Windows Server 2025
+
+or
+
+Red Hat Linux
+Step 4
+
+Azure assigns:
+
+Private IP
+Virtual Network
+Disk
+Security Rules
+Network Interface
+Step 5
+
+VM starts.
+
+Now you can SSH into it.
+
+Chapter 5 - VM Components
+
+Every Azure VM has several parts.
+
+Virtual Machine
+
+│
+
+├── Operating System
+
+├── Managed Disk
+
+├── Network Interface (NIC)
+
+├── Virtual Network
+
+├── Public IP (optional)
+
+├── Private IP
+
+├── NSG
+
+├── Boot Diagnostics
+
+├── Identity (optional)
+
+├── Monitoring Agent (optional)
+
+You never create just a VM. Azure creates and connects multiple resources around it.
+
+Chapter 6 - VM Sizes
+
+Just like AWS EC2 instance types.
+
+Azure has many VM sizes.
+
+Examples:
+
+B Series
+
+D Series
+
+E Series
+
+F Series
+
+M Series
+
+Let's understand them.
+
+B Series (Burstable)
+
+Think of a college student's laptop.
+
+Normally idle.
+
+Sometimes high usage.
+
+Perfect for:
+
+Small websites
+Testing
+Personal labs
+Jenkins learning
+
+Cheap.
+
+D Series
+
+Most common in companies.
+
+Balanced CPU and RAM.
+
+Used for:
+
+Web Servers
+Application Servers
+APIs
+DevOps Tools
+
+If you join a company,
+
+there's a high chance you'll work with D-series VMs.
+
+E Series
+
+Memory optimized.
+
+Imagine a Database.
+
+Databases need RAM more than CPU.
+
+Used for:
+
+SQL Server
+PostgreSQL
+MySQL
+Redis
+F Series
+
+Compute optimized.
+
+High CPU.
+
+Used for:
+
+Video processing
+Build servers
+Heavy computation
+M Series
+
+Huge machines.
+
+Very expensive.
+
+Used for SAP, ERP, and very large enterprise applications.
+
+Chapter 7 - Images
+
+A VM needs an operating system.
+
+Azure provides ready-made images.
+
+Popular ones include:
+
+Ubuntu
+
+Windows Server
+
+Red Hat
+
+SUSE
+
+Debian
+
+Oracle Linux
+
+Think of an image like a template.
+
+Instead of installing Ubuntu manually every time,
+
+Azure copies a prebuilt image.
+
+Chapter 8 - Managed Disk
+
+A VM without storage is useless.
+
+Azure attaches a Managed Disk.
+
+Think of it like the SSD inside your laptop.
+
+It stores:
+
+Operating System
+Applications
+Logs
+Configuration
+User Data
+
+Azure manages the disk infrastructure for you.
+
+Disk Types
+Standard HDD
+
+Cheapest.
+
+Used for:
+
+Backup
+Archive
+Low-performance workloads
+Standard SSD
+
+Balanced.
+
+Used for development and test environments.
+
+Premium SSD
+
+High performance.
+
+Used for production applications.
+
+Ultra Disk
+
+Very high IOPS.
+
+Used for enterprise databases.
+
+Chapter 9 - Public IP vs Private IP
+
+Every VM gets a Private IP.
+
+Example:
+
+10.0.1.4
+
+Used inside the Virtual Network.
+
+A Public IP is optional.
+
+Example:
+
+20.55.101.25
+
+Used to connect from the Internet.
+
+Real Example
+
+You want to SSH from your laptop.
+
+Laptop
+
+↓
+
+Internet
+
+↓
+
+Public IP
+
+↓
+
+Azure VM
+
+If the VM has no Public IP,
+
+you cannot connect directly from the internet unless you use another secure access method like Azure Bastion or a VPN.
+
+Chapter 10 - Network Security Group (NSG)
+
+Imagine your house.
+
+Anyone shouldn't walk inside.
+
+You lock the door.
+
+An NSG is that lock.
+
+It controls which traffic is allowed.
+
+Example:
+
+Allow:
+
+22 → SSH
+
+80 → HTTP
+
+443 → HTTPS
+
+Block everything else.
+
+Every Azure engineer configures NSGs.
+
+Chapter 11 - Availability Set
+
+Imagine you own two shops.
+
+You don't put both in the same building.
+
+If the building catches fire,
+
+both are lost.
+
+Instead,
+
+put them in different buildings.
+
+Availability Sets reduce the chance that all your VMs are affected by the same hardware maintenance or failure within a datacenter.
+
+Chapter 12 - Availability Zone
+
+An Availability Zone is even stronger.
+
+Imagine a city has three separate power grids and buildings.
+
+If one building has a problem,
+
+the others continue running.
+
+Azure Regions often have multiple Availability Zones.
+
+Companies deploy important applications across zones for higher availability.
+
+Availability Set vs Availability Zone
+Availability Set	Availability Zone
+Protects against hardware failures and maintenance within a datacenter	Protects against datacenter-level failures within a region
+Same Azure Region	Same Azure Region, different physical zones
+Lower resilience	Higher resilience
+Chapter 13 - Real DevOps Workflow
+
+Developer pushes code.
+
+Git
+
+↓
+
+Azure DevOps
+
+↓
+
+Pipeline
+
+↓
+
+Docker Build
+
+↓
+
+Push to ACR
+
+↓
+
+AKS
+
+But not every application runs on Kubernetes.
+
+Many companies still deploy directly to VMs.
+
+Example:
+
+Git
+
+↓
+
+Jenkins
+
+↓
+
+SSH
+
+↓
+
+Azure VM
+
+↓
+
+Application Running
+
+You'll see both approaches in real organizations.
+
+Chapter 14 - Real Company Example
+
+Imagine you're working for an e-commerce company.
+
+Production Subscription
+
+↓
+
+Ecommerce-Prod-RG
+
+↓
+
+Virtual Network
+
+↓
+
+Load Balancer
+
+↓
+
+VM-APP-01
+
+VM-APP-02
+
+↓
+
+Azure SQL Database
+
+↓
+
+Storage Account
+
+↓
+
+Azure Monitor
+
+Users access the Load Balancer.
+
+The Load Balancer distributes traffic to the application VMs.
+
+AWS vs Azure
+AWS	Azure
+EC2	Virtual Machine
+AMI	Image
+EBS	Managed Disk
+Security Group	Network Security Group (NSG)
+Elastic IP	Public IP
+Auto Scaling Group	Virtual Machine Scale Sets
+Placement Group	Availability Set (different purpose)
+Interview Questions
+Q1. What is an Azure Virtual Machine?
+
+Answer:
+An Azure Virtual Machine is an Infrastructure as a Service (IaaS) resource that provides a virtual server running Windows or Linux. It allows users to deploy and manage applications without owning physical hardware.
+
+Q2. What is the difference between a Public IP and a Private IP?
+
+Answer:
+A Private IP is used for communication within the Virtual Network. A Public IP allows the VM to be accessed from the internet, subject to security rules.
+
+Q3. What is an NSG?
+
+Answer:
+A Network Security Group is a virtual firewall that controls inbound and outbound network traffic to Azure resources using security rules.
+
+Q4. What is an Image?
+
+Answer:
+An Image is a preconfigured operating system template used to create Virtual Machines quickly and consistently.
+
+Q5. Why are Availability Zones important?
+
+Answer:
+Availability Zones help keep applications running even if an entire datacenter within a region experiences an outage by distributing resources across physically separate locations.
+
+Today's Assignment
+
+Imagine you're asked to create a production Ubuntu VM for Jenkins.
+
+Describe what you would choose for:
+
+Resource Group
+Region
+VM Size
+Image
+Disk Type
+Virtual Network
+Public IP (Yes or No?)
+NSG Rules
+Why you chose each option
+
+Think like a DevOps engineer—not just someone clicking through the portal.
+
+
+------------------------------------------------------------day 4 --------------------------------------------------------------
+
+
+Welcome back, Sai! 🔥
+
+Today is one of the most important classes in Azure.
+
+If yesterday (VMs) is the heart, then today's topic is the blood vessels that connect everything.
+
+Azure Masterclass - Day 4
+Azure Virtual Network (VNet)
+
+AWS Equivalent: VPC
+
+But here's something important:
+
+Don't think "VNet = VPC" and stop there.
+
+Today's goal is to understand how data actually travels inside Azure.
+
+By the end of this class, you'll know networking like a real Azure Cloud Engineer.
+
+Today's Topics
+What is a Virtual Network (VNet)?
+Why do we need VNets?
+Address Space (CIDR)
+Subnets
+Network Interface (NIC)
+Public IP & Private IP
+Network Security Groups (NSGs)
+Route Tables
+System Routes
+User Defined Routes (UDRs)
+Azure Firewall
+NAT Gateway
+VNet Peering
+Service Endpoints
+Private Endpoints
+Real Company Architecture
+Interview Questions
+Chapter 1 - Imagine You're Building a New Office
+
+Suppose your company builds a new office.
+
+Inside the office, you have:
+
+HR Department
+Finance Department
+Development Department
+DevOps Department
+Server Room
+
+Will everyone sit in one room?
+
+No.
+
+Each department gets its own room.
+
+But all rooms are inside the same building.
+
+A Virtual Network (VNet) is that building.
+
+The departments are the Subnets.
+
+Real Azure Example
+
+Imagine you're creating an application.
+
+You need:
+
+Web Server
+Application Server
+Database Server
+
+You don't put them randomly.
+
+You create one VNet.
+
+Inside it:
+
+Production-VNet
+
+│
+
+├── Web Subnet
+
+├── App Subnet
+
+└── Database Subnet
+
+Everything is organized.
+
+Chapter 2 - What is a VNet?
+
+A Virtual Network is your private network inside Azure.
+
+Only resources connected to the VNet can communicate directly with each other (subject to routing and security rules).
+
+Think of it as your company's own LAN, but in the cloud.
+
+AWS Comparison
+AWS	Azure
+VPC	Virtual Network (VNet)
+
+Conceptually they solve the same problem.
+
+Chapter 3 - Address Space
+
+Every network needs an address range.
+
+Example:
+
+10.0.0.0/16
+
+This is called the Address Space.
+
+Think of it like the land you've purchased for your office campus.
+
+You haven't built any buildings yet.
+
+You've just reserved the land.
+
+CIDR Refresher
+
+Since you already know AWS, this will be easy.
+
+10.0.0.0/16
+
+Means:
+
+Network starts at 10.0.0.0
+Large address range available
+
+Inside this, you create subnets.
+
+Chapter 4 - Subnets
+
+Now imagine your land.
+
+You divide it into plots.
+
+10.0.0.0/16
+
+↓
+
+10.0.1.0/24
+
+10.0.2.0/24
+
+10.0.3.0/24
+
+Each plot has a purpose.
+
+Azure works the same way.
+
+Real Example
+Production VNet
+
+10.0.0.0/16
+
+│
+
+├── Web
+
+10.0.1.0/24
+
+│
+
+├── App
+
+10.0.2.0/24
+
+│
+
+└── Database
+
+10.0.3.0/24
+Why Separate Subnets?
+
+Suppose hackers attack your web server.
+
+If every server is in one subnet,
+
+the attack spreads more easily.
+
+Instead:
+
+Internet
+
+↓
+
+Web Server
+
+↓
+
+Application Server
+
+↓
+
+Database
+
+Each layer can have different security rules.
+
+This is called network segmentation.
+
+Chapter 5 - Network Interface (NIC)
+
+Every VM needs a network card.
+
+In your laptop,
+
+it's called a Network Adapter.
+
+In Azure,
+
+it's called a Network Interface (NIC).
+
+The NIC connects the VM to the VNet.
+
+Without a NIC,
+
+the VM cannot communicate.
+
+What does a NIC contain?
+Private IP
+Optional Public IP association
+MAC Address
+NSG association (optional)
+VNet/Subnet connection
+Chapter 6 - Private IP
+
+Every VM automatically gets a Private IP.
+
+Example:
+
+10.0.1.4
+
+Used for communication inside Azure.
+
+Example:
+
+App Server
+
+↓
+
+10.0.2.5
+
+↓
+
+Database
+
+↓
+
+10.0.3.4
+
+This traffic stays inside the VNet.
+
+Chapter 7 - Public IP
+
+If you want to connect from your laptop,
+
+you need a Public IP.
+
+Example:
+
+52.174.xxx.xxx
+
+Without a Public IP,
+
+your laptop cannot connect directly over the internet.
+
+Production environments often avoid assigning Public IPs directly to application VMs. Instead they use services like Azure Bastion, VPNs, or Load Balancers.
+
+Chapter 8 - Network Security Groups (NSGs)
+
+Think of an NSG as the security guard at the entrance.
+
+It checks:
+
+"Can this traffic enter?"
+
+"Can this traffic leave?"
+
+Example:
+
+Allow
+
+22 SSH
+
+80 HTTP
+
+443 HTTPS
+
+Deny
+
+Everything Else
+Real Example
+
+Web Server
+
+Allow:
+
+80
+
+443
+
+Do not allow database ports.
+
+Database Server
+
+Allow:
+
+1433
+
+Only from App Subnet
+
+Not from the internet.
+
+This is exactly how companies secure applications.
+
+Chapter 9 - Route Tables
+
+Imagine Google Maps.
+
+How do you reach Hyderabad?
+
+Maps tell you the route.
+
+Azure networking also needs routes.
+
+Every packet asks:
+
+"Where should I go?"
+
+The Route Table answers.
+
+System Routes
+
+Azure automatically creates routes.
+
+Example:
+
+VM1
+
+↓
+
+VM2
+
+↓
+
+Storage
+
+↓
+
+Internet
+
+Most basic communication works without you creating routes manually.
+
+User Defined Routes (UDRs)
+
+Suppose you want all internet traffic to go through a firewall first.
+
+You create a custom route.
+
+VM
+
+↓
+
+Firewall
+
+↓
+
+Internet
+
+This is done using a User Defined Route.
+
+Chapter 10 - NAT Gateway
+
+Imagine 100 employees in an office.
+
+They all use one public internet connection.
+
+The outside world sees one public IP.
+
+Azure NAT Gateway works similarly.
+
+Multiple private VMs can access the internet using a shared public IP without giving each VM its own Public IP.
+
+Chapter 11 - Azure Firewall
+
+An NSG filters traffic at the network interface or subnet level.
+
+Azure Firewall is a centralized managed firewall service.
+
+Think of it like the main security gate for the entire campus.
+
+Internet
+
+↓
+
+Azure Firewall
+
+↓
+
+VNet
+
+↓
+
+VMs
+
+Companies use Azure Firewall to inspect and control traffic across many resources.
+
+Chapter 12 - VNet Peering
+
+Imagine two office buildings.
+
+One belongs to HR.
+
+One belongs to Finance.
+
+Employees need to communicate.
+
+Instead of going through public roads,
+
+you build a private bridge.
+
+That bridge is VNet Peering.
+
+VNet A
+
+↓
+
+Peering
+
+↓
+
+VNet B
+
+Traffic stays on Microsoft's network.
+
+Chapter 13 - Service Endpoints
+
+Suppose your VM needs to access Azure Storage.
+
+Normally, that access might go over public endpoints.
+
+With a Service Endpoint, you extend your VNet identity to the Azure service, allowing you to restrict access from your VNet.
+
+Chapter 14 - Private Endpoints
+
+This is even more secure.
+
+Instead of using a public endpoint,
+
+Azure Storage gets a private IP inside your VNet.
+
+VM
+
+↓
+
+Private Endpoint
+
+↓
+
+Storage
+
+No public internet path is needed.
+
+This is widely used in production environments.
+
+Chapter 15 - How a User Reaches Your Website
+
+Let's trace a real request.
+
+User Browser
+
+↓
+
+Internet
+
+↓
+
+Public IP
+
+↓
+
+Azure Load Balancer or Application Gateway
+
+↓
+
+Web VM
+
+↓
+
+Application VM
+
+↓
+
+Database
+
+↓
+
+Response
+
+↓
+
+User
+
+Every network component you learned today participates in this journey.
+
+Chapter 16 - Real Company Architecture
+
+Imagine you're working at an e-commerce company.
+
+Production Subscription
+
+↓
+
+Ecommerce-Prod-RG
+
+↓
+
+Production-VNet (10.0.0.0/16)
+
+│
+
+├── Web Subnet (10.0.1.0/24)
+
+│      ├── App Gateway
+│      ├── Web VM 1
+│      └── Web VM 2
+
+│
+
+├── App Subnet (10.0.2.0/24)
+
+│      ├── API VM 1
+│      └── API VM 2
+
+│
+
+└── Database Subnet (10.0.3.0/24)
+
+       └── Azure SQL / Database Services
+
+Security rules:
+
+Internet → Web only (80/443)
+Web → App
+App → Database
+Database is never exposed directly to the internet.
+
+This is a common three-tier architecture.
+
+AWS vs Azure
+AWS	Azure
+VPC	VNet
+Subnet	Subnet
+Route Table	Route Table
+Internet Gateway	Internet access via Public IPs, Load Balancers, NAT Gateway, etc. (Azure networking is structured differently)
+NAT Gateway	NAT Gateway
+Security Group	NSG
+Network ACL	No direct equivalent; NSGs and Azure Firewall cover many use cases differently
+VPC Peering	VNet Peering
+PrivateLink	Private Endpoint
+Interview Questions
+Q1. What is a VNet?
+
+Answer:
+A VNet is a logically isolated private network in Azure that allows Azure resources to communicate securely with each other, the internet, and on-premises networks.
+
+Q2. Why do we create subnets?
+
+Answer:
+Subnets divide a VNet into smaller network segments. They improve organization, security, and traffic management by separating workloads such as web, application, and database tiers.
+
+Q3. What is the difference between an NSG and Azure Firewall?
+
+Answer:
+An NSG filters traffic for individual network interfaces or subnets using allow/deny rules. Azure Firewall is a centralized, managed firewall service that provides broader traffic inspection and control across a network.
+
+Q4. What is VNet Peering?
+
+Answer:
+VNet Peering connects two Azure Virtual Networks so that resources in each VNet can communicate privately over Microsoft's backbone network.
+
+Q5. What is the difference between a Service Endpoint and a Private Endpoint?
+
+Answer:
+A Service Endpoint extends your VNet identity to an Azure service while the service still uses its public endpoint. A Private Endpoint gives the Azure service a private IP address inside your VNet, allowing private connectivity without exposing a public endpoint.
+
+Today's Assignment
+
+You're designing a banking application in Azure.
+
+Create a VNet using:
+
+Address Space: 10.0.0.0/16
+
+Design these subnets:
+
+Web Subnet
+Application Subnet
+Database Subnet
+
+Then decide:
+
+Which subnet should allow internet traffic?
+Which subnet should never have a Public IP?
+Which NSG rules would you apply to each subnet?
+Would you use a Service Endpoint or a Private Endpoint for Azure Storage, and why?
+
+
+
+-----------------------------------------------------------day 5---------------------------------------------------------------------
+
+
+Tomorrow (Day 5)
+
+Tomorrow we'll dive into Azure Storage Accounts, one of the most heavily used Azure services.
+
+We'll cover:
+
+Blob Storage
+File Shares
+Queues
+Tables
+Storage Account types
+Hot, Cool, and Archive tiers
+Storage redundancy (LRS, ZRS, GRS, GZRS)
+Shared Access Signatures (SAS)
+Lifecycle Management
+Storage security
+Real production use cases
+How Terraform state files, application logs, backups, and Docker artifacts are stored in Azure.
+
+By the end of Day 5, you'll understand Azure Storage as deeply as you understand Amazon S3.
+
+day 5 
+🚀 Azure Masterclass - Day 5
+Azure Storage Account (One of the Most Important Azure Services)
+
+Good morning, Sai! ☕
+
+Today we'll learn Azure Storage Account.
+
+This is one of the top 5 Azure services every Azure DevOps Engineer uses.
+
+Since you already know Amazon S3, I'm going to teach Azure Storage by comparing it with AWS while also explaining Azure-specific concepts.
+
+By the end of today, you'll know:
+
+Why Azure Storage exists
+How companies use it
+Every storage service inside a Storage Account
+Redundancy options
+Performance tiers
+Security
+DevOps use cases
+Real production examples
+Interview questions
+Chapter 1 - Why Do We Need Storage?
+
+Let's start with a story.
+
+Imagine you're working at an MNC.
+
+Developers ask you:
+
+"Sai, where should we store our application logs?"
+
+Another team asks:
+
+"Where should we store customer profile pictures?"
+
+Another team asks:
+
+"Where do we keep Terraform state files?"
+
+Another says:
+
+"We need a shared drive for all Linux servers."
+
+Another says:
+
+"We need backups."
+
+Can you store all of this inside a VM?
+
+No.
+
+Why?
+
+If the VM crashes...
+
+Everything is gone (unless the data is stored separately and backed up).
+
+That's why cloud providers offer dedicated storage services.
+
+Chapter 2 - What is Azure Storage Account?
+
+An Azure Storage Account is a container that provides different types of cloud storage services.
+
+Think of it like a large warehouse.
+
+The warehouse doesn't store only one type of item.
+
+Inside the warehouse, you have different sections.
+
+Azure Storage Account
+
+│
+
+├── Blob Storage
+
+├── File Shares
+
+├── Queues
+
+├── Tables
+
+Each section is designed for a different purpose.
+
+AWS Comparison
+AWS	Azure
+S3	Blob Storage
+EFS	Azure Files
+SQS	Queue Storage
+DynamoDB (basic NoSQL concepts)	Table Storage
+Chapter 3 - Storage Account Structure
+
+Imagine you own a warehouse.
+
+Inside the warehouse:
+
+Storage Account
+
+↓
+
+Blob Containers
+
+↓
+
+Folders (Optional)
+
+↓
+
+Files
+
+Exactly like S3 Buckets.
+
+Example:
+
+Storage Account
+
+↓
+
+companydata
+
+↓
+
+images/
+
+logs/
+
+backups/
+
+terraform/
+Chapter 4 - Blob Storage
+
+This is the service you'll use the most.
+
+Blob stands for Binary Large Object.
+
+Simply put,
+
+Blob Storage stores files.
+
+Examples:
+
+Images
+Videos
+PDFs
+Backups
+ZIP files
+Docker artifacts
+Application logs
+Real Company Example
+
+Suppose your company has an online shopping application.
+
+Customers upload:
+
+Product images
+Bills
+Profile photos
+
+Where do these files go?
+
+Not inside the VM.
+
+They go to Blob Storage.
+
+Customer
+
+↓
+
+Upload Photo
+
+↓
+
+Blob Storage
+
+↓
+
+Application Reads It
+Chapter 5 - Blob Containers
+
+Blob Storage is organized into containers.
+
+Think of a container like an S3 Bucket folder.
+
+Example:
+
+Storage Account
+
+↓
+
+images
+
+↓
+
+photo1.jpg
+
+photo2.jpg
+
+Another container:
+
+Storage Account
+
+↓
+
+logs
+
+↓
+
+app.log
+
+system.log
+
+Containers help organize data logically.
+
+Chapter 6 - Azure Files
+
+Now imagine your company has:
+
+10 Linux Servers
+
+All of them need access to the same files.
+
+Can you copy files manually?
+
+No.
+
+Instead,
+
+create an Azure File Share.
+
+Azure Files
+
+↓
+
+Server 1
+
+↓
+
+Server 2
+
+↓
+
+Server 3
+
+↓
+
+Server 4
+
+Everyone reads and writes to the same shared storage.
+
+AWS Equivalent:
+
+Amazon EFS.
+
+Real Example
+
+Suppose Jenkins stores build artifacts.
+
+Multiple Jenkins servers need those artifacts.
+
+Azure Files is a good solution.
+
+Chapter 7 - Queue Storage
+
+Imagine a restaurant.
+
+Customers place orders.
+
+The chef prepares them one by one.
+
+The orders wait in a queue.
+
+Cloud applications work similarly.
+
+Example:
+
+A user uploads a photo.
+
+Instead of processing it immediately,
+
+the application places a message into Queue Storage.
+
+User Upload
+
+↓
+
+Queue
+
+↓
+
+Background Worker
+
+↓
+
+Image Processed
+
+This helps applications handle large workloads smoothly.
+
+Chapter 8 - Table Storage
+
+Table Storage is a NoSQL key-value storage service.
+
+It's designed for storing large amounts of structured, non-relational data.
+
+Example:
+
+Customer ID
+
+Name
+
+Email
+
+Last Login
+
+It is simple, scalable, and cost-effective for certain workloads.
+
+Chapter 9 - Storage Redundancy
+
+Now imagine something bad happens.
+
+A hard disk fails.
+
+What happens to your files?
+
+Azure solves this using redundancy.
+
+LRS (Locally Redundant Storage)
+
+Azure creates 3 copies of your data inside a single datacenter.
+
+Disk 1
+
+↓
+
+Disk 2
+
+↓
+
+Disk 3
+
+If one disk fails,
+
+your data is still available.
+
+ZRS (Zone-Redundant Storage)
+
+Copies are stored across different Availability Zones in the same region.
+
+If one zone has a problem,
+
+another zone still has the data.
+
+GRS (Geo-Redundant Storage)
+
+Azure copies your data to another region.
+
+Example:
+
+Central India
+
+↓
+
+South India
+
+(Actual paired regions are predefined by Azure.)
+
+If one region experiences a major outage,
+
+your data is still available in the paired region.
+
+GZRS
+
+Combines Zone Redundancy and Geo-Redundancy.
+
+Highest resilience.
+
+Most expensive.
+
+Which One Should We Use?
+Option	Best For
+LRS	Development
+ZRS	Production
+GRS	Disaster Recovery
+GZRS	Mission-Critical Applications
+Chapter 10 - Performance Tiers
+
+Azure Storage has different access tiers.
+
+Hot Tier
+
+Frequently accessed data.
+
+Example:
+
+Website images
+Active logs
+Current documents
+
+Higher storage cost, lower access cost.
+
+Cool Tier
+
+Occasionally accessed data.
+
+Example:
+
+Monthly reports.
+
+Backups.
+
+Lower storage cost than Hot, but higher access cost.
+
+Archive Tier
+
+Rarely accessed data.
+
+Example:
+
+Five-year-old backups.
+
+Compliance data.
+
+Very low storage cost, but retrieving data takes longer and incurs higher access costs.
+
+Chapter 11 - Security
+
+Suppose your Storage Account contains:
+
+Customer Aadhaar cards.
+
+Passport copies.
+
+Medical reports.
+
+Should everyone access them?
+
+No.
+
+Azure provides multiple security options.
+
+RBAC (Role-Based Access Control)
+Storage Account Keys
+Shared Access Signatures (SAS)
+Private Endpoints
+Encryption at Rest
+Encryption in Transit
+Shared Access Signature (SAS)
+
+Imagine you want to share one file for one hour.
+
+Instead of giving your Storage Account key,
+
+you generate a SAS token.
+
+Customer
+
+↓
+
+Temporary Link
+
+↓
+
+Valid for 1 Hour
+
+↓
+
+Expires Automatically
+
+Very common in real applications.
+
+Chapter 12 - DevOps Use Cases
+
+Where do DevOps engineers use Storage Accounts?
+
+Terraform
+terraform.tfstate
+
+↓
+
+Azure Blob Storage
+
+This enables remote state storage.
+
+Application Logs
+
+Applications write logs to Blob Storage for long-term retention.
+
+Jenkins Backups
+
+Daily backups are stored in Blob Storage.
+
+Kubernetes
+
+AKS applications can use Azure Files or Azure Disks for persistent storage.
+
+VM Backups
+
+Snapshots and backups rely on Azure Storage.
+
+Chapter 13 - Real Company Architecture
+
+Imagine you're working at a banking company.
+
+Internet
+
+↓
+
+Application Gateway
+
+↓
+
+AKS Cluster
+
+↓
+
+Azure Files
+
+↓
+
+Blob Storage
+
+↓
+
+Azure SQL Database
+
+Blob Storage stores:
+
+Customer statements
+PDFs
+Images
+Backups
+
+Azure Files stores:
+
+Shared application files
+Configuration files
+Chapter 14 - Best Practices
+
+As a DevOps Engineer:
+
+✅ Enable encryption.
+
+✅ Use private access whenever possible.
+
+✅ Choose the correct redundancy.
+
+✅ Use lifecycle policies to move old data to Cool or Archive tiers.
+
+✅ Avoid exposing Storage Accounts publicly unless necessary.
+
+✅ Use SAS tokens instead of sharing account keys.
+
+AWS vs Azure
+AWS	Azure
+S3 Bucket	Blob Container
+S3	Blob Storage
+EFS	Azure Files
+SQS	Queue Storage
+Glacier	Archive Tier
+S3 Lifecycle	Lifecycle Management
+IAM Policy	RBAC + SAS + Access Keys
+Real Interview Questions
+Q1. What is an Azure Storage Account?
+
+Answer:
+An Azure Storage Account is a cloud storage service that provides Blob Storage, File Shares, Queue Storage, and Table Storage through a single management resource.
+
+Q2. What is Blob Storage?
+
+Answer:
+Blob Storage is Azure's object storage service for unstructured data such as images, videos, documents, backups, logs, and application files.
+
+Q3. What is the difference between Azure Files and Blob Storage?
+
+Answer:
+Blob Storage is object storage used for files like images, videos, and backups. Azure Files provides managed file shares that multiple machines can mount and access simultaneously using standard file-sharing protocols.
+
+Q4. What is a SAS Token?
+
+Answer:
+A Shared Access Signature (SAS) provides temporary, limited access to storage resources without exposing the Storage Account keys.
+
+Q5. What is LRS?
+
+Answer:
+Locally Redundant Storage (LRS) stores multiple copies of data within a single Azure datacenter to protect against disk or server failures.
+
+Today's Company Assignment
+
+Imagine your company has:
+
+Jenkins
+AKS
+Terraform
+Customer Images
+Daily Backups
+
+Design one Storage Account.
+
+Create containers or file shares for:
+
+terraform-state
+jenkins-backup
+customer-images
+application-logs
+daily-backups
+
+Now decide:
+
+Which data belongs in Blob Storage?
+Which should use Azure Files?
+Which redundancy option (LRS, ZRS, GRS, or GZRS) would you choose for each, and why?
+
+
+------------------------------------------------------day 6--------------------------------------------------------------------
+
+
+Tomorrow (Day 6)
+
+Tomorrow we'll learn one of the most critical security topics in Azure:
+
+Microsoft Entra ID (formerly Azure AD) + Azure RBAC
+
+We'll cover:
+
+Users
+Groups
+Service Principals
+Managed Identities
+Role-Based Access Control (RBAC)
+Built-in Roles
+Custom Roles
+Authentication vs Authorization
+Service-to-service authentication
+Least privilege
+Real company permission models
+DevOps CI/CD access patterns
+
+By the end of Day 6, you'll understand how Azure controls who can log in, who can deploy, and who can manage cloud resources—a topic that comes up in almost every Azure interview and every production environment.
+
+day 6 
+🚀 Azure Masterclass - Day 6
+Microsoft Entra ID + Azure RBAC (The Security Brain of Azure)
+
+Welcome back, Sai! 🔥
+
+Today's topic is one of the most important in Azure.
+
+If Azure Virtual Machines are the heart, then Microsoft Entra ID is the brain.
+
+Every Azure resource depends on it.
+
+If you understand today's lesson, you'll understand how companies control who can log in, who can deploy, who can delete, and who can only view resources.
+
+This topic is asked in almost every Azure interview.
+
+Today's Topics
+What is Microsoft Entra ID?
+Authentication vs Authorization
+Users
+Groups
+Service Principals
+Managed Identities
+RBAC (Role-Based Access Control)
+Built-in Roles
+Custom Roles
+Scope
+Real Company Examples
+DevOps Pipeline Authentication
+Interview Questions
+Chapter 1 - Imagine You're Working at a Bank
+
+Suppose you're hired as an Azure DevOps Engineer at a bank.
+
+The bank has:
+
+500 Developers
+100 DevOps Engineers
+50 Database Administrators
+20 Security Engineers
+10 Managers
+
+Should everyone be allowed to:
+
+Delete Virtual Machines?
+Delete Databases?
+View customer data?
+
+Obviously not.
+
+The company needs a security system.
+
+That's exactly why Microsoft created Microsoft Entra ID.
+
+Chapter 2 - What is Microsoft Entra ID?
+
+Earlier its name was:
+
+Azure Active Directory (Azure AD)
+
+Microsoft renamed it to:
+
+Microsoft Entra ID
+
+Remember both names because you'll still hear "Azure AD" in many companies.
+
+Simple Definition
+
+Microsoft Entra ID is Microsoft's cloud identity and access management service.
+
+It manages:
+
+Users
+Groups
+Authentication
+Applications
+Devices
+Permissions (through RBAC)
+
+Think of it as the security department of a company.
+
+Real Life Example
+
+Imagine you visit a company's office.
+
+At the entrance:
+
+The security guard asks:
+
+"Who are you?"
+
+You show your employee ID.
+
+The guard checks the employee database.
+
+If you're a valid employee,
+
+the gate opens.
+
+Azure does exactly the same.
+
+Sai
+
+↓
+
+Login
+
+↓
+
+Microsoft Entra ID
+
+↓
+
+Verify Username & Password
+
+↓
+
+Authentication Successful
+
+↓
+
+Azure Portal Opens
+Chapter 3 - Authentication vs Authorization
+
+Many beginners confuse these.
+
+This is one of the favorite interview questions.
+
+Authentication
+
+Authentication answers:
+
+Who are you?
+
+Example:
+
+You enter:
+
+Username
+
+Password
+
+Azure verifies your identity.
+
+That's authentication.
+
+Authorization
+
+After logging in,
+
+Azure asks:
+
+What are you allowed to do?
+
+Can you:
+
+Create VMs?
+Delete Storage Accounts?
+Read Logs?
+Restart Servers?
+
+That's authorization.
+
+Real Example
+
+Suppose you're working in a bank.
+
+You swipe your ID card.
+
+Security verifies you're an employee.
+
+(Authentication)
+
+Then you try entering the server room.
+
+The system checks your department.
+
+If you're a DevOps Engineer,
+
+the door opens.
+
+If you're in HR,
+
+the door stays locked.
+
+That's authorization.
+
+Easy Way to Remember
+Authentication	Authorization
+Who are you?	What can you do?
+Login	Permission
+Username & Password	Roles
+Chapter 4 - Users
+
+Every employee has an account.
+
+Example:
+
+saikiran@company.com
+
+This user can:
+
+Login
+Access Azure
+Use Microsoft 365
+Use Teams
+Use Outlook
+
+Everything starts with a user.
+
+Chapter 5 - Groups
+
+Imagine your company has 300 developers.
+
+Should you give permissions one by one?
+
+Impossible.
+
+Instead,
+
+you create a group.
+
+Example:
+
+Developers
+
+↓
+
+Sai
+
+Rahul
+
+Priya
+
+Amit
+
+Now give permission to the group.
+
+Everyone inside automatically receives the same permissions.
+
+Real Company Example
+DevOps Team
+
+↓
+
+Sai
+
+Kiran
+
+John
+
+David
+
+↓
+
+Contributor Role
+
+If a new DevOps engineer joins,
+
+add them to the group.
+
+Done.
+
+No need to assign permissions individually.
+
+Chapter 6 - What is RBAC?
+
+RBAC means:
+
+Role-Based Access Control
+
+This is Azure's permission system.
+
+Instead of saying:
+
+"Sai can create VMs."
+
+Azure says:
+
+"Sai has the Contributor role."
+
+The role decides what Sai can do.
+
+Real Example
+
+Suppose you're the Azure Administrator.
+
+The Development Team only needs to:
+
+Start VMs
+Stop VMs
+Read Logs
+
+They should NOT:
+
+Delete Production Resources
+Change Networking
+
+RBAC makes this possible.
+
+Chapter 7 - Built-in Roles
+
+Azure provides many ready-made roles.
+
+The most important ones are:
+
+Owner
+
+Highest permission.
+
+Can:
+
+Create resources
+Delete resources
+Assign roles to others
+Manage everything
+
+Think of the Owner as the company CEO for that scope.
+
+Contributor
+
+Can:
+
+Create resources
+Modify resources
+Delete resources
+
+Cannot:
+
+Give permissions to other users
+
+This is the most common role for DevOps Engineers.
+
+Reader
+
+Can:
+
+View resources
+View logs
+View configurations
+
+Cannot:
+
+Create
+Modify
+Delete
+
+Used for auditors, managers, or support staff.
+
+User Access Administrator
+
+Can manage role assignments.
+
+Often used by security or identity teams.
+
+Quick Comparison
+Role	Create	Modify	Delete	Assign Roles
+Owner	✅	✅	✅	✅
+Contributor	✅	✅	✅	❌
+Reader	❌	❌	❌	❌
+User Access Administrator	❌	❌	❌	✅
+Chapter 8 - Scope
+
+This is another favorite interview question.
+
+Permissions in Azure can be assigned at different levels.
+
+Management Group
+
+↓
+
+Subscription
+
+↓
+
+Resource Group
+
+↓
+
+Resource
+
+The higher the scope,
+
+the more resources the permission applies to.
+
+Example 1
+
+Assign Reader role at the Subscription level.
+
+Sai can view everything in that subscription.
+
+Example 2
+
+Assign Contributor at one Resource Group.
+
+Sai can manage only that Resource Group.
+
+He cannot touch others.
+
+Example 3
+
+Assign Reader on one Virtual Machine.
+
+Sai can only view that VM.
+
+Nothing else.
+
+Chapter 9 - Service Principal
+
+Now let's talk about applications.
+
+Suppose Jenkins needs to create Azure VMs.
+
+Can Jenkins type a password?
+
+No.
+
+Applications need their own identity.
+
+That's called a Service Principal.
+
+Real Example
+Jenkins
+
+↓
+
+Service Principal
+
+↓
+
+Azure
+
+↓
+
+Creates VM
+
+Instead of using your personal account,
+
+Jenkins uses its own identity.
+
+This is the recommended approach for automation.
+
+Chapter 10 - Managed Identity
+
+Suppose you have an Azure Virtual Machine.
+
+That VM needs to access Azure Storage.
+
+Should you store passwords inside the VM?
+
+No.
+
+Instead,
+
+enable Managed Identity.
+
+Azure automatically creates and manages an identity for the VM.
+
+Now the VM can securely access other Azure services without storing secrets.
+
+Real Example
+Azure VM
+
+↓
+
+Managed Identity
+
+↓
+
+Azure Key Vault
+
+↓
+
+Gets Secret
+
+No passwords.
+
+No secret files.
+
+No credential rotation headaches.
+
+Managed Identity vs Service Principal
+Service Principal	Managed Identity
+Used by applications like Jenkins, Terraform, GitHub Actions	Used by Azure resources like VMs, AKS, App Services
+Credentials are managed by you	Credentials are managed by Azure
+Can work inside and outside Azure	Only for Azure resources
+Chapter 11 - DevOps Pipeline Example
+
+Imagine this pipeline:
+
+Developer
+
+↓
+
+Git Push
+
+↓
+
+Azure DevOps Pipeline
+
+↓
+
+Service Principal
+
+↓
+
+Create Infrastructure
+
+↓
+
+Deploy Application
+
+↓
+
+AKS
+
+↓
+
+Production
+
+The pipeline authenticates using a Service Principal.
+
+RBAC determines what it's allowed to do.
+
+Chapter 12 - Real Company Architecture
+
+Imagine you're working at a multinational company.
+
+Microsoft Entra ID
+
+│
+
+├── Developers Group
+│      └── Reader
+│
+├── DevOps Group
+│      └── Contributor
+│
+├── Security Team
+│      └── User Access Administrator
+│
+└── Cloud Admin
+       └── Owner
+
+This is a common enterprise setup.
+
+Best Practices
+
+As a DevOps Engineer:
+
+✅ Use groups instead of assigning permissions to individual users.
+
+✅ Follow the Principle of Least Privilege.
+
+✅ Use Managed Identity for Azure resources.
+
+✅ Use Service Principals for CI/CD pipelines.
+
+✅ Avoid using personal accounts for automation.
+
+✅ Review permissions regularly.
+
+AWS vs Azure
+AWS	Azure
+IAM User	Entra ID User
+IAM Group	Entra ID Group
+IAM Role	Azure RBAC Role
+IAM Policy	RBAC Role Assignments
+IAM Role for EC2	Managed Identity
+Access Keys	Service Principal Credentials (or Managed Identity where possible)
+Interview Questions
+Q1. What is Microsoft Entra ID?
+
+Answer:
+Microsoft Entra ID is Microsoft's cloud identity and access management service. It manages users, groups, authentication, and integrates with Azure RBAC for authorization.
+
+Q2. What is the difference between Authentication and Authorization?
+
+Answer:
+Authentication verifies who you are. Authorization determines what actions you're allowed to perform after you've been authenticated.
+
+Q3. What is RBAC?
+
+Answer:
+Role-Based Access Control (RBAC) is Azure's authorization system. It grants permissions to users, groups, service principals, or managed identities through roles assigned at different scopes.
+
+Q4. What is a Service Principal?
+
+Answer:
+A Service Principal is an identity used by applications or automation tools to authenticate and access Azure resources securely.
+
+Q5. What is Managed Identity?
+
+Answer:
+Managed Identity is an automatically managed identity for Azure resources, allowing them to authenticate to other Azure services without storing credentials.
+
+Today's Company Assignment
+
+You're the Azure administrator for a company.
+
+Design the following:
+
+Users
+Sai (DevOps Engineer)
+Ravi (Developer)
+Priya (Auditor)
+Groups
+DevOps Team
+Development Team
+Audit Team
+
+Assign roles:
+
+DevOps Team → Contributor on the Development Resource Group
+Development Team → Reader on the Production Resource Group
+Audit Team → Reader on the Subscription
+
+Then answer:
+
+Which identity would Jenkins use to deploy applications?
+Which identity would an Azure VM use to access Azure Key Vault?
+Why is assigning permissions to groups better than assigning them directly to individual users?
+
+
+-----------------------------------------------day 7----------------------------------------------------------------------
+
+
+
+Tomorrow (Day 7)
+
+Tomorrow we'll cover Azure Load Balancer and Azure Application Gateway.
+
+We'll learn:
+
+Layer 4 vs Layer 7 load balancing
+Azure Load Balancer
+Azure Application Gateway
+Web Application Firewall (WAF)
+Health Probes
+Backend Pools
+Load Balancing Rules
+Path-based routing
+SSL termination
+Real production architectures
+High availability design
+Troubleshooting and interview questions
+
+By the end of Day 7, you'll know exactly how traffic enters an Azure application and reaches the correct server in a production environment. This is one of the most practical networking topics for Azure DevOps Engineers.
+
+day 7 
+🚀 Azure Masterclass – Day 7
+Azure Load Balancer & Application Gateway (Real DevOps Perspective)
+
+Welcome back, Sai! 🔥
+
+Today's class is one of the most important networking topics for Azure.
+
+Whenever someone types:
+
+www.amazon.com
+
+or
+
+www.flipkart.com
+
+or
+
+www.icicibank.com
+
+How does the request reach the correct server?
+
+How do millions of users access a website without crashing it?
+
+Today's lesson answers those questions.
+
+Today's Topics
+What is Load Balancing?
+Why do we need Load Balancers?
+Azure Load Balancer
+Layer 4 vs Layer 7
+Application Gateway
+Backend Pools
+Health Probes
+Load Balancing Rules
+Listener
+Routing Rules
+SSL Termination
+Web Application Firewall (WAF)
+Real Company Architecture
+DevOps Daily Tasks
+Troubleshooting
+Interview Questions
+Chapter 1 - Imagine You Own a Restaurant
+
+Suppose your restaurant becomes famous.
+
+Normally:
+
+One waiter serves customers.
+
+Customers
+
+↓
+
+Waiter
+
+↓
+
+Kitchen
+
+Suddenly...
+
+500 customers arrive.
+
+Can one waiter handle everyone?
+
+No.
+
+Customers become angry.
+
+Orders are delayed.
+
+Business suffers.
+
+What do you do?
+
+Hire five waiters.
+
+Now customers are divided.
+
+Customers
+
+↓
+
+Reception
+
+↓
+
+Waiter 1
+
+Waiter 2
+
+Waiter 3
+
+Waiter 4
+
+Waiter 5
+
+The receptionist decides:
+
+"You go here."
+
+"You go there."
+
+That receptionist is the Load Balancer.
+
+Chapter 2 - Why Do We Need a Load Balancer?
+
+Imagine your application has only one server.
+
+Users
+
+↓
+
+VM1
+
+100 users?
+
+No problem.
+
+100,000 users?
+
+Server crashes.
+
+Instead...
+
+Users
+
+↓
+
+Load Balancer
+
+↓
+
+VM1
+
+VM2
+
+VM3
+
+Traffic is shared.
+
+Nobody notices which server they're using.
+
+Real Company Example
+
+Imagine you're working for a bank.
+
+Salary day arrives.
+
+Five million users open the mobile banking app.
+
+Without a Load Balancer,
+
+one server receives everything.
+
+Server crashes.
+
+With a Load Balancer,
+
+traffic is divided across many servers.
+
+The application stays available.
+
+Chapter 3 - Azure Load Balancer
+
+Azure Load Balancer is a Layer 4 (Transport Layer) load balancer.
+
+It works with:
+
+TCP
+UDP
+
+It doesn't understand:
+
+URLs
+Cookies
+HTTP paths
+
+It simply forwards network traffic.
+
+AWS Comparison
+AWS	Azure
+Network Load Balancer (NLB)	Azure Load Balancer
+Chapter 4 - How Azure Load Balancer Works
+
+Suppose you have:
+
+VM1
+
+VM2
+
+VM3
+
+The Load Balancer receives traffic.
+
+Internet
+
+↓
+
+Azure Load Balancer
+
+↓
+
+VM1
+
+↓
+
+VM2
+
+↓
+
+VM3
+
+One user goes to VM1.
+
+Another to VM2.
+
+Another to VM3.
+
+Load is balanced.
+
+Chapter 5 - Backend Pool
+
+A Backend Pool is simply a list of servers.
+
+Example:
+
+Backend Pool
+
+↓
+
+VM1
+
+VM2
+
+VM3
+
+The Load Balancer chooses one of these servers.
+
+Think of it as the waiter list in the restaurant.
+
+Chapter 6 - Health Probe
+
+Now imagine VM2 crashes.
+
+Should Azure continue sending users there?
+
+No.
+
+Azure continuously checks server health.
+
+Example:
+
+GET /
+
+Response
+
+200 OK
+
+If the server responds correctly,
+
+it's healthy.
+
+If it doesn't,
+
+Azure removes it from the Backend Pool until it recovers.
+
+Real Example
+VM1
+
+Healthy
+
+✅
+
+VM2
+
+Stopped
+
+❌
+
+VM3
+
+Healthy
+
+✅
+
+Traffic goes only to VM1 and VM3.
+
+Chapter 7 - Load Balancing Rule
+
+Suppose users visit:
+
+https://company.com
+
+Traffic arrives on port:
+
+443
+
+The Load Balancer needs a rule.
+
+Example:
+
+Frontend
+
+443
+
+↓
+
+Backend
+
+443
+
+Or:
+
+80
+
+↓
+
+8080
+
+Rules tell Azure where to send incoming traffic.
+
+Chapter 8 - Public Load Balancer vs Internal Load Balancer
+Public Load Balancer
+
+Internet users can access it.
+
+Internet
+
+↓
+
+Public Load Balancer
+
+↓
+
+Web Servers
+Internal Load Balancer
+
+Only resources inside your Azure network can access it.
+
+Web Servers
+
+↓
+
+Internal Load Balancer
+
+↓
+
+Application Servers
+
+Companies often use both.
+
+Chapter 9 - What is Application Gateway?
+
+Now let's learn something smarter.
+
+Suppose users visit:
+
+company.com/login
+
+company.com/admin
+
+company.com/images
+
+Can a normal Load Balancer understand URLs?
+
+No.
+
+Azure Application Gateway can.
+
+Azure Application Gateway
+
+Works at Layer 7 (Application Layer).
+
+It understands:
+
+HTTP
+HTTPS
+URLs
+Host names
+Cookies
+AWS Comparison
+AWS	Azure
+Application Load Balancer (ALB)	Application Gateway
+Chapter 10 - Path-Based Routing
+
+Imagine:
+
+company.com/api
+
+Should go to:
+
+API Server
+company.com/images
+
+Should go to:
+
+Image Server
+company.com/payment
+
+Should go to:
+
+Payment Server
+
+Application Gateway understands URLs and routes requests accordingly.
+
+Example
+Internet
+
+↓
+
+Application Gateway
+
+↓
+
+/api
+
+↓
+
+API VM
+
+-------------------
+
+/images
+
+↓
+
+Image VM
+
+-------------------
+
+/payment
+
+↓
+
+Payment VM
+
+Very common in microservices architectures.
+
+Chapter 11 - Listener
+
+A Listener waits for incoming traffic.
+
+Example:
+
+HTTPS
+
+Port 443
+
+Application Gateway says:
+
+"I'm listening on port 443."
+
+When traffic arrives,
+
+routing rules decide where it goes.
+
+Chapter 12 - Routing Rule
+
+Example:
+
+If URL starts with
+
+/api
+
+↓
+
+API Servers
+
+Another:
+
+If URL starts with
+
+/images
+
+↓
+
+Image Servers
+
+Another:
+
+If URL starts with
+
+/admin
+
+↓
+
+Admin Servers
+Chapter 13 - SSL Termination
+
+Normally,
+
+each VM decrypts HTTPS traffic.
+
+User
+
+↓
+
+HTTPS
+
+↓
+
+VM
+
+With Application Gateway:
+
+User
+
+↓
+
+HTTPS
+
+↓
+
+Application Gateway
+
+↓
+
+HTTP
+
+↓
+
+VM
+
+The gateway handles encryption and decryption.
+
+This reduces the workload on application servers and centralizes certificate management.
+
+Chapter 14 - Web Application Firewall (WAF)
+
+Imagine hackers try:
+
+SQL Injection
+
+Cross Site Scripting
+
+Bad Requests
+
+Application Gateway with WAF blocks many common web attacks before they reach your application.
+
+Internet
+
+↓
+
+WAF
+
+↓
+
+Application Gateway
+
+↓
+
+Application
+
+This is one of the biggest reasons companies use Application Gateway.
+
+Chapter 15 - Real Company Architecture
+
+Imagine you're working at an e-commerce company.
+
+Internet
+
+↓
+
+Application Gateway + WAF
+
+↓
+
+Web Load Balancer
+
+↓
+
+Web VM1
+
+Web VM2
+
+↓
+
+Internal Load Balancer
+
+↓
+
+Application VM1
+
+Application VM2
+
+↓
+
+Database
+
+This is a common multi-tier architecture.
+
+Chapter 16 - Real DevOps Workflow
+
+Developer pushes code.
+
+Git
+
+↓
+
+Azure DevOps
+
+↓
+
+Pipeline
+
+↓
+
+AKS / VM
+
+↓
+
+Backend Pool Updated
+
+↓
+
+Application Gateway
+
+↓
+
+Users
+
+As a DevOps engineer, you might:
+
+Add new backend servers.
+Configure health probes.
+Update SSL certificates.
+Modify routing rules.
+Tune WAF policies.
+Troubleshoot unhealthy backend pools.
+Troubleshooting Scenario
+
+Users report:
+
+"The website is down."
+
+Your investigation:
+
+Is the Application Gateway running?
+Is the Load Balancer healthy?
+Are the backend VMs healthy?
+Is the Health Probe succeeding?
+Are NSG rules blocking traffic?
+Is the application responding on the expected port?
+Has the SSL certificate expired?
+
+This is how real production troubleshooting works.
+
+Azure Load Balancer vs Application Gateway
+Azure Load Balancer	Application Gateway
+Layer 4	Layer 7
+TCP/UDP	HTTP/HTTPS
+Doesn't understand URLs	Understands URLs
+Very fast	Smarter routing
+No WAF	Supports WAF
+No SSL termination	Supports SSL termination
+Best for network traffic	Best for web applications
+AWS vs Azure
+AWS	Azure
+Network Load Balancer	Azure Load Balancer
+Application Load Balancer	Application Gateway
+AWS WAF	WAF on Application Gateway
+Target Group	Backend Pool
+Health Check	Health Probe
+Listener	Listener
+Interview Questions
+Q1. What is Azure Load Balancer?
+
+Answer:
+Azure Load Balancer is a Layer 4 load balancing service that distributes TCP and UDP traffic across multiple backend resources to improve availability and scalability.
+
+Q2. What is Application Gateway?
+
+Answer:
+Application Gateway is a Layer 7 load balancer for HTTP and HTTPS traffic. It supports features such as path-based routing, SSL termination, session affinity, and Web Application Firewall (WAF).
+
+Q3. What is a Backend Pool?
+
+Answer:
+A Backend Pool is the collection of backend servers (such as Virtual Machines or VM Scale Set instances) that receive traffic from the Load Balancer or Application Gateway.
+
+Q4. What is a Health Probe?
+
+Answer:
+A Health Probe regularly checks whether backend servers are healthy. If a server fails the health checks, Azure stops sending traffic to it until it becomes healthy again.
+
+Q5. When would you use Azure Load Balancer instead of Application Gateway?
+
+Answer:
+Use Azure Load Balancer for Layer 4 TCP/UDP traffic and high-performance network load balancing. Use Application Gateway when you need Layer 7 features like URL-based routing, SSL termination, or WAF protection for web applications.
+
+Today's Company Assignment
+
+Design an Azure architecture for an online shopping application.
+
+Requirements:
+
+2 Web VMs
+2 Application VMs
+1 Database
+Internet users
+HTTPS access only
+Protection against SQL Injection
+High Availability
+
+Decide:
+
+Where will you use Application Gateway?
+Where will you use an Azure Load Balancer?
+Which components should be in the Backend Pool?
+What Health Probe would you configure?
+Which layer should never be directly accessible from the internet?
+
+Think like the Azure DevOps engineer responsible for keeping the application secure and highly available.
+
+Tomorrow (Day 8)
+
+Tomorrow we'll cover Azure Virtual Machine Scale Sets (VMSS).
+
+This is Azure's answer to automatically scaling virtual machines based on demand.
+
+You'll learn:
+
+What VM Scale Sets are
+Autoscaling based on CPU, memory, and schedules
+Scaling rules
+Rolling updates
+Integration with Load Balancers
+Real production use cases
+How companies handle traffic spikes automatically
+Troubleshooting and interview questions
+
+By the end of Day 8, you'll understand how Azure automatically grows and shrinks infrastructure to handle changing workloads without manual intervention.
+
+
+----------------------------------------------------------day 8 ------------------------------------------------------------
+
+
+🚀 Azure Masterclass – Day 8
+Azure Virtual Machine Scale Sets (VMSS)
+
+Welcome back, Sai! 🔥
+
+Today you're going to learn one of the most important production services in Azure.
+
+Yesterday you learned Load Balancer.
+
+Today we'll learn the service that works with it.
+
+Question:
+
+"What happens if one VM is not enough?"
+
+Answer:
+
+Azure automatically creates more VMs.
+
+That service is called Virtual Machine Scale Sets (VMSS).
+
+If AWS has Auto Scaling Groups (ASG),
+
+Azure has Virtual Machine Scale Sets (VMSS).
+
+Today I'll teach you every inch of it.
+
+Today's Topics
+Why VM Scale Sets exist
+What is VMSS?
+Difference between VM and VMSS
+Autoscaling
+Scale Out
+Scale In
+Scaling Rules
+Scaling Metrics
+Rolling Upgrades
+Load Balancer Integration
+Health Checks
+Availability Zones
+Real Company Architecture
+Real Production Scenario
+Interview Questions
+Chapter 1 - The Story
+
+Imagine you create a shopping website.
+
+On normal days:
+
+100 users visit.
+
+One VM is enough.
+
+Architecture:
+
+Internet
+
+↓
+
+Application Gateway
+
+↓
+
+VM1
+
+Everything works.
+
+Now imagine Amazon Great Indian Festival.
+
+Instead of 100 users...
+
+100,000 users arrive.
+
+What happens?
+
+CPU reaches:
+
+100%
+
+Memory becomes full.
+
+The application becomes slow.
+
+Users complain.
+
+Some requests fail.
+
+One VM cannot handle all the traffic.
+
+Question
+
+Should you manually create another VM every time traffic increases?
+
+Imagine it's 2 AM.
+
+Traffic suddenly jumps.
+
+Will Microsoft call you?
+
+No.
+
+You need automatic scaling.
+
+This is exactly why VMSS exists.
+
+Chapter 2 - What is VM Scale Set?
+
+A VM Scale Set is a service that manages multiple identical Virtual Machines.
+
+Instead of creating:
+
+VM1
+
+VM2
+
+VM3
+
+VM4
+
+One by one...
+
+Azure creates them automatically from a template.
+
+Think of a photocopy machine.
+
+You create one original page.
+
+The machine prints 100 identical copies.
+
+VMSS works the same way.
+
+One VM image.
+
+Many identical VMs.
+
+Chapter 3 - Real Company Example
+
+Suppose you're working for Netflix.
+
+At 10 PM,
+
+everyone starts watching movies.
+
+Traffic increases.
+
+Azure notices:
+
+CPU = 85%
+
+Automatically:
+
+VM1
+
+↓
+
+VM2
+
+↓
+
+VM3
+
+↓
+
+VM4
+
+More servers appear.
+
+When traffic decreases:
+
+Azure removes the extra VMs.
+
+Nobody logs in manually.
+
+Everything is automatic.
+
+Chapter 4 - VM vs VMSS
+
+Let's compare.
+
+Virtual Machine	VM Scale Set
+One server	Multiple identical servers
+Manual creation	Automatic creation
+Manual scaling	Automatic scaling
+Suitable for Jenkins, SonarQube	Suitable for Web Applications
+Standalone	Integrated with Load Balancer
+Chapter 5 - Scale Out
+
+Suppose:
+
+Current VMs
+
+↓
+
+VM1
+
+VM2
+
+Traffic increases.
+
+Azure creates:
+
+VM1
+
+VM2
+
+VM3
+
+VM4
+
+This is called:
+
+Scale Out
+
+More VMs.
+
+More capacity.
+
+Chapter 6 - Scale In
+
+At midnight,
+
+traffic becomes very low.
+
+Keeping 10 VMs running wastes money.
+
+Azure automatically removes unnecessary VMs.
+
+VM1
+
+VM2
+
+VM3
+
+VM4
+
+↓
+
+↓
+
+VM1
+
+VM2
+
+This is called:
+
+Scale In
+
+Fewer VMs.
+
+Lower cost.
+
+Easy Way to Remember
+
+Scale Out = More Servers
+
+Scale In = Fewer Servers
+
+Chapter 7 - Autoscaling
+
+How does Azure decide when to create more VMs?
+
+It uses metrics.
+
+Example:
+
+CPU > 70%
+
+Azure says:
+
+Create another VM.
+
+Later:
+
+CPU < 30%
+
+Azure says:
+
+Remove one VM.
+
+Common Metrics
+
+Azure can scale based on:
+
+CPU
+Memory (with Azure Monitor agent)
+Network traffic
+Queue length
+Custom application metrics
+Real Example
+
+Rule:
+
+If CPU > 75%
+
+For 10 Minutes
+
+↓
+
+Add 2 VMs
+
+Another rule:
+
+CPU < 30%
+
+For 20 Minutes
+
+↓
+
+Remove 1 VM
+
+This is exactly what companies configure.
+
+Chapter 8 - Minimum, Maximum & Default Instances
+
+Suppose your company decides:
+
+Minimum:
+
+2 VMs
+
+Even if nobody visits,
+
+2 VMs should always run.
+
+Maximum:
+
+10 VMs
+
+Never create more than 10.
+
+Default:
+
+2
+
+During traffic:
+
+2
+
+↓
+
+4
+
+↓
+
+6
+
+↓
+
+8
+
+↓
+
+10
+
+Never exceed the maximum.
+
+Chapter 9 - Load Balancer Integration
+
+Remember yesterday?
+
+Load Balancer distributes traffic.
+
+VMSS creates VMs.
+
+Together:
+
+Internet
+
+↓
+
+Application Gateway
+
+↓
+
+Azure Load Balancer
+
+↓
+
+VMSS
+
+↓
+
+VM1
+
+VM2
+
+VM3
+
+VM4
+
+Whenever a new VM is created,
+
+Azure automatically adds it to the Load Balancer's backend pool.
+
+You don't need to do it manually.
+
+Chapter 10 - Health Checks
+
+Suppose:
+
+VM3
+
+crashes.
+
+Azure checks:
+
+Is VM3 healthy?
+
+No.
+
+Azure automatically creates:
+
+VM5
+
+to replace it (depending on the health monitoring and orchestration settings you've configured).
+
+Users never notice.
+
+Chapter 11 - Rolling Upgrade
+
+Imagine you have:
+
+VM1
+
+VM2
+
+VM3
+
+VM4
+
+Need to deploy a new version.
+
+Should you stop all VMs?
+
+No.
+
+That would cause downtime.
+
+Instead:
+
+Update:
+
+VM1
+
+Test.
+
+Then:
+
+VM2
+
+Then:
+
+VM3
+
+Then:
+
+VM4
+
+This is called:
+
+Rolling Upgrade
+
+Users continue using the application during the deployment.
+
+Chapter 12 - Availability Zones
+
+Production applications should not place all VMs in one Availability Zone.
+
+Example:
+
+Zone 1
+
+VM1
+
+VM2
+
+------------
+
+Zone 2
+
+VM3
+
+VM4
+
+------------
+
+Zone 3
+
+VM5
+
+VM6
+
+If one zone fails,
+
+the application continues running from the others.
+
+Chapter 13 - Real Company Architecture
+
+Imagine you're working at an e-commerce company.
+
+Internet
+
+↓
+
+Application Gateway
+
+↓
+
+Azure Load Balancer
+
+↓
+
+VM Scale Set
+
+↓
+
+VM1
+
+VM2
+
+VM3
+
+↓
+
+Azure SQL Database
+
+↓
+
+Storage Account
+
+Traffic increases.
+
+Azure automatically creates:
+
+VM4
+
+VM5
+
+VM6
+
+Traffic decreases.
+
+Azure removes them.
+
+The application stays available and costs stay under control.
+
+Chapter 14 - DevOps Daily Work
+
+As an Azure DevOps Engineer,
+
+you'll often:
+
+Configure autoscaling rules.
+Monitor scaling events.
+Update VM images.
+Perform rolling upgrades.
+Check health probes.
+Analyze scaling failures.
+Optimize costs by tuning minimum and maximum instance counts.
+Troubleshoot why a VM wasn't created or removed.
+Real Production Scenario
+
+Imagine you're supporting an online ticket booking application.
+
+At 9:55 AM:
+
+2 VMs running.
+
+At 10:00 AM,
+
+ticket sales open.
+
+100,000 users arrive.
+
+CPU reaches 85%.
+
+VMSS automatically creates:
+
+VM3
+
+VM4
+
+VM5
+
+VM6
+
+Traffic is balanced.
+
+Website remains responsive.
+
+At 12 PM,
+
+traffic falls.
+
+Azure scales back to:
+
+VM1
+
+VM2
+
+The company pays only for the extra VMs while they were needed.
+
+VMSS Best Practices
+
+✅ Keep at least 2 instances in production.
+
+✅ Use Availability Zones for high availability.
+
+✅ Integrate with Azure Load Balancer or Application Gateway.
+
+✅ Configure realistic autoscaling rules.
+
+✅ Use rolling upgrades for deployments.
+
+✅ Monitor scaling events with Azure Monitor.
+
+AWS vs Azure
+AWS	Azure
+Auto Scaling Group (ASG)	Virtual Machine Scale Set (VMSS)
+Launch Template	VMSS Model
+Scaling Policy	Autoscale Rule
+Target Group	Backend Pool
+EC2 Instance	VM Instance in VMSS
+ELB/ALB/NLB	Azure Load Balancer/Application Gateway
+Interview Questions
+Q1. What is Azure VM Scale Set?
+
+Answer:
+Azure VM Scale Set is a service that deploys and manages a group of identical Virtual Machines. It supports automatic scaling, load balancing, and high availability for applications.
+
+Q2. What is the difference between Scale Out and Scale In?
+
+Answer:
+
+Scale Out means adding more VM instances to handle increased demand.
+Scale In means removing VM instances when demand decreases to reduce costs.
+Q3. What metrics can trigger autoscaling?
+
+Answer:
+Common metrics include CPU utilization, memory utilization (with monitoring agents), network traffic, queue length, and custom application metrics.
+
+Q4. Why is VMSS integrated with a Load Balancer?
+
+Answer:
+A Load Balancer distributes incoming traffic across all VM instances in the scale set, ensuring high availability and efficient use of resources.
+
+Q5. What is a Rolling Upgrade?
+
+Answer:
+A Rolling Upgrade updates VM instances gradually instead of all at once, reducing or eliminating application downtime during deployments.
+
+Company Assignment
+
+You're the Azure DevOps Engineer for a food delivery application.
+
+Requirements:
+
+Minimum VMs: 2
+Maximum VMs: 10
+Scale out when CPU > 75% for 10 minutes
+Scale in when CPU < 30% for 20 minutes
+Users should access the application only through HTTPS.
+The application must survive the failure of one Availability Zone.
+
+Design the architecture and answer:
+
+Where will you place the Application Gateway?
+Where will you place the Load Balancer?
+How will VMSS interact with the Load Balancer?
+Which autoscaling rules will you configure?
+Why should production use at least two VM instances even during low traffic?
+Tomorrow (Day 9)
+
+Tomorrow we'll learn Azure Monitor and Log Analytics, one of the most important operational topics for DevOps.
+
+We'll cover:
+
+Azure Monitor
+Metrics vs Logs
+Log Analytics Workspace
+Alerts
+Action Groups
+Application Insights
+Dashboards
+Monitoring VMs, AKS, and Storage
+Kusto Query Language (KQL) basics
+Real incident troubleshooting
+Production monitoring architecture
+
+After Day 9, you'll be able to monitor Azure environments the same way you've used CloudWatch in AWS, but with Azure's monitoring ecosystem. This is a skill every production Azure DevOps engineer uses daily.
+
+
+-----------------------------------------------------day 9---------------------------------------------------------------------
+
+
+Tomorrow (Day 9)
+
+Tomorrow we'll learn Azure Monitor and Log Analytics, one of the most important operational topics for DevOps.
+
+We'll cover:
+
+Azure Monitor
+Metrics vs Logs
+Log Analytics Workspace
+Alerts
+Action Groups
+Application Insights
+Dashboards
+Monitoring VMs, AKS, and Storage
+Kusto Query Language (KQL) basics
+Real incident troubleshooting
+Production monitoring architecture
+
+After Day 9, you'll be able to monitor Azure environments the same way you've used CloudWatch in AWS, but with Azure's monitoring ecosystem. This is a skill every production Azure DevOps engineer uses daily.
+
+day 9
+🚀 Azure Masterclass – Day 9
+Azure Monitor, Log Analytics & Application Insights (Real DevOps Monitoring)
+
+Welcome back, Sai! 🔥
+
+Today we're learning something that every Azure DevOps engineer uses every single day.
+
+I'll tell you something from real production environments:
+
+Creating infrastructure is only 20% of a DevOps engineer's job.
+
+Monitoring and troubleshooting is the other 80%.
+
+A company doesn't pay you just to create VMs.
+
+They pay you because when production goes down at 2 AM, you're the person who finds the problem quickly.
+
+Today's lesson is exactly about that.
+
+Today's Topics
+What is Monitoring?
+Azure Monitor
+Metrics
+Logs
+Log Analytics Workspace
+Azure Monitor Agent (AMA)
+Alerts
+Action Groups
+Application Insights
+Dashboards
+Kusto Query Language (KQL)
+Real Production Incident
+Best Practices
+Interview Questions
+Chapter 1 - Imagine You're Driving a Car
+
+Imagine you're driving from Hyderabad to Bengaluru.
+
+What are you continuously checking?
+
+Speed
+Fuel
+Engine Temperature
+Battery
+Oil Pressure
+
+Why?
+
+Because if you don't monitor them,
+
+the car may suddenly stop.
+
+Servers are exactly the same.
+
+We monitor:
+
+CPU
+Memory
+Disk
+Network
+Application Response Time
+Errors
+
+Monitoring tells us how healthy our systems are.
+
+Chapter 2 - What is Azure Monitor?
+
+Azure Monitor is the central monitoring service in Azure.
+
+Think of it as the control room of a company.
+
+Imagine a bank.
+
+There are hundreds of resources:
+
+Virtual Machines
+Storage Accounts
+AKS Clusters
+Load Balancers
+Databases
+
+Who monitors all of them?
+
+Azure Monitor.
+
+AWS Comparison
+AWS	Azure
+CloudWatch	Azure Monitor
+
+If you know CloudWatch,
+
+Azure Monitor will feel familiar.
+
+Chapter 3 - What Does Azure Monitor Collect?
+
+Azure Monitor collects two main types of data.
+
+1. Metrics
+
+Numbers that change over time.
+
+Example:
+
+CPU Usage
+
+15%
+
+20%
+
+45%
+
+80%
+
+60%
+
+Other metrics include:
+
+Memory usage (with Azure Monitor Agent)
+Disk usage
+Disk IOPS
+Network traffic
+Requests per second
+
+Metrics are lightweight and great for charts and alerts.
+
+2. Logs
+
+Logs are detailed records of events.
+
+Example:
+
+10:01 User Logged In
+
+10:02 File Uploaded
+
+10:03 Application Error
+
+10:04 Database Timeout
+
+Logs tell you what happened.
+
+Easy Way to Remember
+
+Metrics answer:
+
+"How healthy is the system?"
+
+Logs answer:
+
+"What exactly happened?"
+
+Chapter 4 - Real Company Example
+
+Imagine the CEO says:
+
+"Our website is slow."
+
+You open Azure Monitor.
+
+CPU:
+
+95%
+
+Good.
+
+Now you know something is wrong.
+
+Next,
+
+open Logs.
+
+You find:
+
+Database Connection Timeout
+
+Now you know the actual problem.
+
+Metrics found the symptom.
+
+Logs found the cause.
+
+Chapter 5 - Azure Monitor Agent (AMA)
+
+How does Azure know what's happening inside a VM?
+
+It needs an agent.
+
+This is called:
+
+Azure Monitor Agent (AMA)
+
+Think of it as a reporter.
+
+The VM tells the agent:
+
+"My CPU is 70%."
+
+"My disk is almost full."
+
+"My application crashed."
+
+The agent sends this information to Azure Monitor.
+
+Flow
+Virtual Machine
+
+↓
+
+Azure Monitor Agent
+
+↓
+
+Azure Monitor
+
+↓
+
+Log Analytics Workspace
+
+↓
+
+Dashboard / Alert
+Chapter 6 - Log Analytics Workspace
+
+This is one of the most important Azure services.
+
+Think of it as a central database for logs.
+
+Instead of storing logs separately on each VM,
+
+all logs are sent to one place.
+
+VM1
+
+↓
+
+VM2
+
+↓
+
+AKS
+
+↓
+
+Storage
+
+↓
+
+Log Analytics Workspace
+
+Now you can search everything from one location.
+
+Real Company Example
+
+Imagine:
+
+500 VMs
+20 Kubernetes clusters
+50 Storage Accounts
+
+Without Log Analytics,
+
+you'd have to log into each resource individually.
+
+With it,
+
+everything is searchable in one place.
+
+Chapter 7 - Alerts
+
+Monitoring is useless if nobody knows about problems.
+
+Azure Alerts solve this.
+
+Example:
+
+Rule:
+
+CPU > 80%
+
+For 5 Minutes
+
+Azure automatically creates an alert.
+
+Real Example
+Azure Monitor
+
+↓
+
+Alert
+
+↓
+
+Email
+
+↓
+
+SMS
+
+↓
+
+Microsoft Teams
+
+↓
+
+Webhook
+
+The DevOps team gets notified immediately.
+
+Chapter 8 - Action Groups
+
+Imagine Azure detects a problem.
+
+Who should Azure notify?
+
+Action Groups define the response.
+
+Example:
+
+High CPU
+
+↓
+
+Action Group
+
+↓
+
+Email DevOps Team
+
+↓
+
+Send SMS
+
+↓
+
+Trigger Automation Runbook
+
+↓
+
+Open ITSM Ticket
+
+One alert can trigger multiple actions.
+
+Chapter 9 - Application Insights
+
+Azure Monitor watches infrastructure.
+
+Application Insights watches the application itself.
+
+Imagine a user opens:
+
+www.company.com
+
+Application Insights can tell you:
+
+Response time
+Failed requests
+Exceptions
+User sessions
+Dependency calls
+SQL query duration
+
+This is very useful for developers and DevOps engineers.
+
+Real Example
+
+Suppose users complain:
+
+"Checkout page is slow."
+
+Application Insights shows:
+
+Checkout API
+
+↓
+
+Database Query
+
+↓
+
+15 Seconds
+
+Now you know where the delay is.
+
+Chapter 10 - Dashboards
+
+Managers don't want to read logs.
+
+They want graphs.
+
+Azure Dashboards display:
+
+CPU
+Memory
+Requests
+Errors
+Availability
+Storage Usage
+
+Example:
+
+Production Dashboard
+
+CPU
+
+42%
+
+Memory
+
+65%
+
+Healthy VMs
+
+12
+
+Failed Requests
+
+2
+
+Storage
+
+75%
+
+One dashboard can display information from many Azure resources.
+
+Chapter 11 - Kusto Query Language (KQL)
+
+Logs become useful only if you can search them.
+
+Azure uses:
+
+KQL (Kusto Query Language)
+
+Think of it like SQL for Azure logs.
+
+Example 1
+
+Show all logs.
+
+AzureActivity
+Example 2
+
+Last 10 events.
+
+AzureActivity
+| take 10
+Example 3
+
+Only errors.
+
+AppExceptions
+Example 4
+
+Failed login attempts.
+
+SigninLogs
+| where ResultType != 0
+
+Don't worry about memorizing KQL today.
+
+We'll have a dedicated lesson later.
+
+Chapter 12 - Real Production Incident
+
+It's 2:30 AM.
+
+The on-call phone rings.
+
+"Production is down."
+
+What do you do?
+
+Step 1
+
+Open Azure Monitor.
+
+CPU?
+
+Normal.
+
+Memory?
+
+Normal.
+
+Network?
+
+Normal.
+
+Step 2
+
+Check Application Insights.
+
+Failed Requests:
+
+1,200
+Step 3
+
+Check Log Analytics.
+
+You find:
+
+Database Authentication Failed
+Step 4
+
+Open Azure SQL.
+
+The password was rotated,
+
+but the application configuration wasn't updated.
+
+Problem found.
+
+Fix it.
+
+Production is back.
+
+This is exactly how real troubleshooting works.
+
+Chapter 13 - DevOps Daily Work
+
+Every morning, many Azure DevOps engineers:
+
+Check Azure Monitor.
+Review overnight alerts.
+Investigate failed backups.
+Check VM health.
+Monitor AKS.
+Verify Application Insights.
+Review dashboards.
+Close resolved alerts.
+Tune alert thresholds to reduce noise.
+
+Monitoring is part of the daily routine.
+
+Chapter 14 - Best Practices
+
+✅ Create alerts for CPU, memory, disk, and availability.
+
+✅ Send logs to a central Log Analytics Workspace.
+
+✅ Use Action Groups for email and Teams notifications.
+
+✅ Don't create too many alerts—avoid alert fatigue.
+
+✅ Monitor applications as well as infrastructure.
+
+✅ Keep log retention based on business and compliance requirements.
+
+AWS vs Azure
+AWS	Azure
+CloudWatch	Azure Monitor
+CloudWatch Logs	Log Analytics Workspace
+CloudWatch Alarms	Azure Alerts
+CloudWatch Dashboard	Azure Dashboard
+X-Ray	Application Insights
+CloudTrail	Azure Activity Logs
+Interview Questions
+Q1. What is Azure Monitor?
+
+Answer:
+Azure Monitor is Azure's centralized monitoring platform. It collects, analyzes, and visualizes metrics and logs from Azure resources, applications, and operating systems.
+
+Q2. What is the difference between Metrics and Logs?
+
+Answer:
+
+Metrics are numerical measurements collected over time, such as CPU utilization or network throughput.
+Logs are detailed records of events, errors, and operations that help troubleshoot issues.
+Q3. What is Log Analytics Workspace?
+
+Answer:
+A Log Analytics Workspace is a centralized repository where logs from Azure resources are stored, indexed, and queried using Kusto Query Language (KQL).
+
+Q4. What is Application Insights?
+
+Answer:
+Application Insights is an application performance monitoring (APM) service that tracks response times, requests, exceptions, dependencies, and user interactions to help diagnose application issues.
+
+Q5. What is an Action Group?
+
+Answer:
+An Action Group defines what Azure should do when an alert is triggered, such as sending an email, SMS, push notification, calling a webhook, or triggering automation.
+
+Real Company Scenario
+
+Imagine you're supporting a banking application.
+
+Monitoring setup:
+
+Internet Users
+
+↓
+
+Application Gateway
+
+↓
+
+AKS Cluster
+
+↓
+
+Azure SQL Database
+
+↓
+
+Azure Monitor
+
+│
+
+├── Metrics
+│      CPU
+│      Memory
+│      Network
+│
+├── Logs
+│      Application
+│      Security
+│      System
+│
+├── Application Insights
+│      API Response Time
+│      Exceptions
+│
+└── Alerts
+       Email
+       Teams
+       SMS
+
+Every part of the application is monitored from a single platform.
+
+Today's Company Assignment
+
+Design a monitoring strategy for an e-commerce application.
+
+Include:
+
+What metrics would you monitor for:
+Virtual Machines
+AKS
+Azure SQL Database
+Create three alert rules.
+
+Example:
+
+CPU > 80% for 5 minutes
+Disk usage > 90%
+Application availability < 99%
+Decide who should receive notifications using Action Groups.
+Explain how you would use:
+Azure Monitor
+Log Analytics Workspace
+Application Insights
+
+to troubleshoot a production issue.
+
+
+-------------------------------------------------------------day 10 -------------------------------------------------------------------
+
+
+
+🚀 Azure Masterclass – Day 10
+Azure Backup & Azure Site Recovery (Disaster Recovery in Real Companies)
+
+Welcome back, Sai! 🔥
+
+Today we're learning one of the most critical enterprise topics.
+
+Let me ask you a question.
+
+Suppose you're working as an Azure DevOps Engineer in a bank.
+
+At 3:00 AM, your production database is accidentally deleted.
+
+The CEO calls.
+
+Customers cannot log in.
+
+Money transfers have stopped.
+
+What do you do?
+
+If you don't have a backup...
+
+The company could lose years of customer data.
+
+If you have a proper backup...
+
+You restore it.
+
+Business continues.
+
+This is why every company spends millions on Backup and Disaster Recovery.
+
+Today's Topics
+Why Backup is important
+What is Azure Backup?
+Recovery Services Vault
+Backup Policies
+VM Backup
+Azure File Backup
+SQL Backup
+Soft Delete
+Restore Process
+Azure Site Recovery (ASR)
+Disaster Recovery (DR)
+RPO & RTO
+Replication
+Failover & Failback
+Real Company Architecture
+Interview Questions
+Chapter 1 - What is a Backup?
+
+Imagine you wrote your entire DevOps project on your laptop.
+
+Suddenly...
+
+Your laptop's SSD fails.
+
+Everything is gone.
+
+Now imagine you had copied everything to Google Drive yesterday.
+
+You simply restore it.
+
+That's a backup.
+
+A backup is simply a copy of your data stored safely in another location.
+
+Chapter 2 - Why Do Companies Need Backups?
+
+Imagine a hospital.
+
+Patient records are stored in Azure.
+
+One day:
+
+A developer accidentally deletes a database.
+A ransomware attack encrypts files.
+A VM is deleted by mistake.
+A storage disk fails.
+
+Without backups,
+
+the hospital may permanently lose patient records.
+
+Backups protect against these situations.
+
+Chapter 3 - What is Azure Backup?
+
+Azure Backup is Microsoft's managed backup service.
+
+It automatically protects:
+
+Virtual Machines
+Azure Files
+SQL Server
+SAP HANA
+Azure Blobs (through supported backup features)
+On-premises servers (using Azure Backup components)
+
+You don't manually copy files every day.
+
+Azure does it automatically according to a policy.
+
+AWS Comparison
+AWS	Azure
+AWS Backup	Azure Backup
+Chapter 4 - Recovery Services Vault
+
+This is the heart of Azure Backup.
+
+Think of it as a secure bank locker.
+
+Imagine you have:
+
+Gold
+Documents
+Cash
+
+You don't keep them at home.
+
+You keep them in a bank locker.
+
+Recovery Services Vault is that locker.
+
+It stores:
+
+Backup metadata
+Recovery points
+Backup configuration
+
+Almost every Azure Backup setup begins with creating a Recovery Services Vault.
+
+Flow
+Virtual Machine
+
+↓
+
+Backup
+
+↓
+
+Recovery Services Vault
+
+↓
+
+Recovery Point
+
+↓
+
+Restore When Needed
+Chapter 5 - Backup Policy
+
+Should Azure create backups every minute?
+
+Every hour?
+
+Every day?
+
+Every week?
+
+This is controlled by a Backup Policy.
+
+Example:
+
+Daily
+
+2:00 AM
+
+Retention
+
+30 Days
+
+Azure automatically follows this schedule.
+
+Real Company Example
+
+Bank Policy
+
+Daily Backup
+
+2 AM
+
+Keep:
+
+30 Daily
+
+12 Monthly
+
+7 Yearly
+
+Because banks often have legal and compliance requirements to retain data for long periods.
+
+Chapter 6 - VM Backup
+
+Suppose you have:
+
+Jenkins VM
+
+Inside:
+
+Jenkins Configuration
+Plugins
+Jobs
+
+If the VM is deleted,
+
+Azure Backup allows you to restore it.
+
+What Gets Backed Up?
+Operating System
+Data Disks
+Configuration
+Installed Software (as part of the VM disks)
+Real Example
+Jenkins VM
+
+↓
+
+Azure Backup
+
+↓
+
+Recovery Services Vault
+
+↓
+
+Restore
+
+↓
+
+Jenkins Works Again
+Chapter 7 - Azure Files Backup
+
+Suppose your company has:
+
+Azure File Share
+
+Used by:
+
+Jenkins
+Developers
+Linux Servers
+
+Someone accidentally deletes shared files.
+
+Azure Backup restores them.
+
+Chapter 8 - SQL Database Backup
+
+Imagine your banking database contains:
+
+Customer Accounts
+Transactions
+Loan Records
+
+A DBA accidentally deletes a table.
+
+Azure Backup allows recovery to a previous backup point, depending on the service and backup configuration.
+
+Chapter 9 - Recovery Point
+
+Every backup creates a Recovery Point.
+
+Think of it as a photograph.
+
+Monday:
+
+📷 Snapshot
+
+Tuesday:
+
+📷 Snapshot
+
+Wednesday:
+
+📷 Snapshot
+
+Suppose today's data is corrupted.
+
+Restore Monday's snapshot.
+
+Chapter 10 - Soft Delete
+
+Imagine someone deletes a backup.
+
+Should Azure immediately remove it?
+
+No.
+
+Azure keeps deleted backup data for a protection period (Soft Delete) so accidental deletions can often be recovered.
+
+Think of it like a recycle bin for backups.
+
+Chapter 11 - Restore Process
+
+Suppose your VM crashes.
+
+Steps:
+
+Open Recovery Services Vault.
+Select the protected VM.
+Choose a Recovery Point.
+Click Restore.
+Azure recreates the VM or restores the data, depending on the restore option.
+
+Production returns to normal.
+
+Chapter 12 - Disaster Recovery
+
+Backup and Disaster Recovery are not the same.
+
+Backup means:
+
+"I have a copy of my data."
+
+Disaster Recovery means:
+
+"I can continue running my application even if an entire site or region fails."
+
+Real Example
+
+Imagine your application is running in:
+
+Central India
+
+Suddenly,
+
+a major regional outage occurs.
+
+The application is unavailable.
+
+What now?
+
+This is where Azure Site Recovery (ASR) comes in.
+
+Chapter 13 - What is Azure Site Recovery?
+
+Azure Site Recovery continuously replicates workloads to another location.
+
+Example:
+
+Central India
+
+↓
+
+Replication
+
+↓
+
+South India
+
+If the primary region fails,
+
+you can start your workloads in the secondary region.
+
+Chapter 14 - Replication
+
+Imagine every change made to your production VM is copied to another region.
+
+Example:
+
+VM
+
+↓
+
+Change
+
+↓
+
+Replication
+
+↓
+
+Secondary Region
+
+This happens continuously or at configured intervals, depending on the workload and replication settings.
+
+Chapter 15 - Failover
+
+Suppose:
+
+Central India becomes unavailable.
+
+Azure Site Recovery starts the replicated VM in the secondary region.
+
+Users
+
+↓
+
+South India
+
+↓
+
+Recovered VM
+
+Users continue using the application.
+
+This process is called Failover.
+
+Chapter 16 - Failback
+
+After the primary region is healthy again,
+
+you may want to move operations back.
+
+This is called Failback.
+
+Secondary Region
+
+↓
+
+Primary Region
+
+The workload returns to its original location.
+
+Chapter 17 - RPO (Recovery Point Objective)
+
+This is an interview favorite.
+
+RPO answers:
+
+"How much data can we afford to lose?"
+
+Example:
+
+RPO = 15 minutes.
+
+If a disaster occurs,
+
+you may lose up to 15 minutes of data.
+
+Lower RPO generally requires more frequent replication and can increase cost.
+
+Chapter 18 - RTO (Recovery Time Objective)
+
+RTO answers:
+
+"How quickly must the application be running again?"
+
+Example:
+
+RTO = 30 minutes.
+
+The application should be restored within 30 minutes.
+
+Easy Way to Remember
+Term	Meaning
+RPO	Maximum acceptable data loss
+RTO	Maximum acceptable recovery time
+Chapter 19 - Real Company Architecture
+
+Imagine you're working for an online banking company.
+
+Users
+
+↓
+
+Application Gateway
+
+↓
+
+AKS
+
+↓
+
+Azure SQL
+
+↓
+
+Azure Backup
+
+↓
+
+Recovery Services Vault
+
+↓
+
+Azure Site Recovery
+
+↓
+
+Secondary Region
+
+If:
+
+VM fails → Restore from Backup.
+Region fails → Failover with Azure Site Recovery.
+
+This gives both data protection and business continuity.
+
+Chapter 20 - DevOps Daily Work
+
+As an Azure DevOps Engineer, your responsibilities may include:
+
+Checking backup job status.
+Investigating failed backups.
+Creating backup policies.
+Testing restores regularly.
+Monitoring replication health.
+Performing planned failover drills.
+Verifying RPO/RTO requirements.
+Documenting disaster recovery procedures.
+
+One important point:
+
+A backup is only useful if you know it can be restored.
+
+Many companies schedule periodic restore tests to verify their backups.
+
+Backup vs Site Recovery
+Azure Backup	Azure Site Recovery
+Protects data	Protects running workloads
+Used for restoring files, VMs, and databases	Used for disaster recovery and business continuity
+Scheduled backups	Continuous or near-continuous replication
+Restore from recovery points	Failover to another location
+Lower cost	Higher cost but faster recovery
+AWS vs Azure
+AWS	Azure
+AWS Backup	Azure Backup
+Backup Vault	Recovery Services Vault
+Elastic Disaster Recovery	Azure Site Recovery
+EBS Snapshot	VM Recovery Points / Disk Snapshots (depending on scenario)
+Cross-Region Replication	Site Recovery Replication
+Interview Questions
+Q1. What is Azure Backup?
+
+Answer:
+Azure Backup is a managed backup service that protects Azure and supported on-premises workloads by creating recovery points according to backup policies.
+
+Q2. What is a Recovery Services Vault?
+
+Answer:
+A Recovery Services Vault is the Azure resource that stores backup metadata, recovery points, and disaster recovery configuration for Azure Backup and Azure Site Recovery.
+
+Q3. What is the difference between Backup and Site Recovery?
+
+Answer:
+
+Azure Backup protects data by creating recovery points.
+Azure Site Recovery provides disaster recovery by replicating workloads and enabling failover to another location.
+Q4. What is RPO?
+
+Answer:
+Recovery Point Objective (RPO) is the maximum amount of data loss that a business is willing to accept after a disaster.
+
+Q5. What is RTO?
+
+Answer:
+Recovery Time Objective (RTO) is the maximum acceptable amount of time required to restore a service after a failure.
+
+Real Production Scenario
+
+Imagine you're supporting an e-commerce company.
+
+At 2:00 AM, a deployment script accidentally deletes the production application VM.
+
+Your recovery process:
+
+Check Azure Monitor to confirm the incident.
+Open the Recovery Services Vault.
+Select the latest successful recovery point.
+Restore the VM.
+Validate that the application is healthy.
+If the issue affects an entire region, initiate Azure Site Recovery failover to the secondary region.
+
+This is the kind of incident response process you'll see in enterprise environments.
+
+Today's Company Assignment
+
+You're designing a disaster recovery solution for an online banking application.
+
+Requirements:
+
+Production runs in Central India.
+Business requires:
+Maximum data loss: 15 minutes
+Maximum recovery time: 30 minutes
+Protect:
+4 Virtual Machines
+Azure SQL Database
+Azure Files
+
+Design your solution:
+
+What backup policy would you create?
+Which resources would be backed up?
+Would you use Azure Backup, Azure Site Recovery, or both? Why?
+Where would you configure replication?
+How would you verify that your disaster recovery plan actually works?
+Tomorrow (Day 11)
+
+Tomorrow we'll learn Azure Key Vault, one of the most important security services in Azure.
+
+We'll cover:
+
+What Azure Key Vault is
+Secrets
+Keys
+Certificates
+Access Policies vs RBAC
+Managed Identity integration
+Using Key Vault from applications
+CI/CD integration with Azure DevOps and Jenkins
+Secret rotation
+Real production security practices
+Interview questions
+
+
+-------------------------------------------------------day 11----------------------------------------------------------------------
+
+
+
+
