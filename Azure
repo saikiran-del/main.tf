@@ -6593,5 +6593,3529 @@ Interview questions
 -------------------------------------------------------day 11----------------------------------------------------------------------
 
 
+🚀 Azure Masterclass – Day 11
+Azure Key Vault (The Safe Locker of Azure)
 
+Welcome back, Sai! 🔥
+
+Today's class is one of my favorites because it is used in almost every production Azure environment.
+
+If I ask a DevOps Engineer:
+
+"Where is your database password stored?"
+
+If they answer:
+
+"Inside the application.properties file"
+
+❌ That's a security mistake.
+
+If they answer:
+
+"Inside Jenkins as plain text"
+
+❌ Also not recommended.
+
+The correct answer is:
+
+Azure Key Vault
+
+Today you'll understand why almost every enterprise uses Key Vault.
+
+Today's Topics
+Why Key Vault exists
+What is Azure Key Vault?
+Secrets
+Keys
+Certificates
+Access Control
+RBAC vs Access Policies
+Managed Identity Integration
+Azure DevOps Integration
+Jenkins Integration
+Secret Rotation
+Soft Delete
+Purge Protection
+Real Company Architecture
+Best Practices
+Interview Questions
+Chapter 1 - The Story
+
+Imagine you're working in a bank.
+
+Developers create a banking application.
+
+The application needs to connect to:
+
+Azure SQL Database
+Storage Account
+Redis Cache
+Payment Gateway
+
+To connect,
+
+the application needs passwords.
+
+Example:
+
+Database Password
+
+Admin@123
+
+Question:
+
+Where should this password be stored?
+
+Option 1:
+
+Inside source code.
+
+password="Admin@123"
+
+❌ Very dangerous.
+
+Option 2:
+
+Inside GitHub.
+
+❌ Even worse.
+
+Option 3:
+
+Inside Jenkins Pipeline.
+
+❌ Risky if not managed properly.
+
+Option 4:
+
+Inside Azure Key Vault.
+
+✅ Correct.
+
+Chapter 2 - What is Azure Key Vault?
+
+Think of Key Vault as a bank locker.
+
+When you have:
+
+Gold
+Important documents
+Property papers
+
+Where do you keep them?
+
+Inside a bank locker.
+
+Not inside your house.
+
+Azure Key Vault is exactly that.
+
+Instead of storing gold,
+
+it stores:
+
+Passwords
+API Keys
+Certificates
+Encryption Keys
+Connection Strings
+Secrets
+Simple Definition
+
+Azure Key Vault is a managed Azure service used to securely store and manage secrets, cryptographic keys, and certificates.
+
+AWS Comparison
+AWS	Azure
+Secrets Manager	Azure Key Vault
+KMS	Key Vault Keys
+Certificate Manager	Key Vault Certificates
+Chapter 3 - What Can Key Vault Store?
+
+There are three major things.
+
+Azure Key Vault
+
+│
+
+├── Secrets
+
+├── Keys
+
+└── Certificates
+
+Let's understand each.
+
+Chapter 4 - Secrets
+
+Secrets are the most commonly used feature.
+
+Examples:
+
+Database Password
+Storage Connection String
+API Token
+JWT Secret
+Docker Registry Password
+SSH Password
+
+Example:
+
+Secret Name
+
+DatabasePassword
+
+Value
+
+Admin@123
+
+Applications retrieve the secret when they need it.
+
+The password is never hardcoded.
+
+Real Company Example
+
+Suppose Jenkins deploys an application.
+
+Instead of:
+
+Password=Admin123
+
+inside the pipeline,
+
+Jenkins asks Key Vault:
+
+Give me DatabasePassword
+
+Key Vault returns it securely.
+
+Chapter 5 - Keys
+
+Keys are different from secrets.
+
+Secrets are values.
+
+Keys are used for:
+
+Encryption
+Decryption
+Digital Signatures
+
+Example:
+
+Suppose a bank encrypts customer account numbers.
+
+Encryption Keys are stored in Key Vault.
+
+Applications never see the private key directly.
+
+Chapter 6 - Certificates
+
+Suppose your website uses HTTPS.
+
+https://company.com
+
+HTTPS requires an SSL certificate.
+
+Instead of storing certificates on each VM,
+
+store them inside Key Vault.
+
+Application Gateway,
+
+VMs,
+
+App Services
+
+can retrieve certificates securely.
+
+Chapter 7 - Real Architecture
+
+Imagine a production application.
+
+Developer
+
+↓
+
+Azure DevOps
+
+↓
+
+AKS
+
+↓
+
+Application
+
+↓
+
+Azure Key Vault
+
+↓
+
+Database Password
+
+↓
+
+Azure SQL
+
+Notice something?
+
+The password never appears in:
+
+Source Code
+GitHub
+Docker Image
+Pipeline Logs
+
+Only Key Vault knows it.
+
+Chapter 8 - Access Control
+
+Question:
+
+Should everyone read all secrets?
+
+No.
+
+Example:
+
+Developers
+
+↓
+
+Can read Dev secrets
+
+Production Team
+
+↓
+
+Can read Production secrets
+
+Intern
+
+↓
+
+No access
+
+Key Vault controls who can access which secret.
+
+Chapter 9 - RBAC vs Access Policies
+
+Azure originally used Access Policies.
+
+Now Microsoft recommends Azure RBAC for most new deployments because it provides centralized permission management.
+
+Access Policies
+
+Old model.
+
+Permissions assigned directly inside Key Vault.
+
+Example:
+
+Sai
+
+↓
+
+Read Secret
+
+Azure RBAC
+
+Modern model.
+
+Permissions are assigned using Azure roles.
+
+Example:
+
+DevOps Group
+
+↓
+
+Key Vault Secrets User
+
+Now everyone in the DevOps group inherits the permissions.
+
+Which Should You Use?
+
+For modern Azure environments:
+
+Use Azure RBAC unless you have a specific reason to use Access Policies.
+
+Chapter 10 - Managed Identity
+
+Remember Day 6?
+
+Managed Identity.
+
+Let's use it here.
+
+Suppose:
+
+Azure VM needs a password.
+
+Should we store:
+
+Password=Admin123
+
+inside the VM?
+
+No.
+
+Instead:
+
+VM
+
+↓
+
+Managed Identity
+
+↓
+
+Azure Key Vault
+
+↓
+
+Gets Secret
+
+↓
+
+Application Starts
+
+No passwords stored on disk.
+
+Very secure.
+
+Chapter 11 - Azure DevOps Integration
+
+Imagine a pipeline.
+
+Git
+
+↓
+
+Azure DevOps Pipeline
+
+↓
+
+Build
+
+↓
+
+Deploy
+
+↓
+
+Needs Database Password
+
+↓
+
+Azure Key Vault
+
+↓
+
+Returns Password
+
+↓
+
+Deployment Continues
+
+The pipeline never stores passwords.
+
+Chapter 12 - Jenkins Integration
+
+Same idea.
+
+Jenkins
+
+↓
+
+Azure Key Vault Plugin
+
+↓
+
+Read Secret
+
+↓
+
+Deploy Application
+
+Many companies use this approach.
+
+Chapter 13 - Secret Rotation
+
+Imagine your database password changes every month.
+
+Old Password:
+
+Admin123
+
+New Password:
+
+Admin456
+
+Instead of updating:
+
+20 VMs
+30 Pipelines
+50 Applications
+
+Update only Key Vault.
+
+Applications retrieve the latest value.
+
+This is called Secret Rotation.
+
+Chapter 14 - Soft Delete
+
+Suppose someone accidentally deletes:
+
+DatabasePassword
+
+Should it disappear forever?
+
+No.
+
+Azure keeps deleted secrets for a retention period.
+
+You can restore them.
+
+This is called Soft Delete.
+
+Chapter 15 - Purge Protection
+
+Imagine an attacker deletes a Key Vault.
+
+Soft Delete allows recovery.
+
+But what if the attacker permanently deletes it?
+
+Purge Protection prevents permanent deletion until the configured retention period expires.
+
+Large enterprises almost always enable it.
+
+Chapter 16 - Real Production Scenario
+
+You're working for a bank.
+
+Application cannot connect to SQL Database.
+
+Developer says:
+
+"Database is down."
+
+You investigate.
+
+Azure SQL:
+
+Healthy.
+
+Network:
+
+Healthy.
+
+Then check Key Vault.
+
+Someone rotated the password yesterday.
+
+The application is still using the old password.
+
+Update the application configuration (or restart it if needed to refresh the secret).
+
+Problem solved.
+
+This is a real production issue.
+
+Chapter 17 - DevOps Daily Work
+
+As an Azure DevOps Engineer,
+
+you may:
+
+Create Key Vaults.
+Add new secrets.
+Rotate secrets.
+Configure RBAC.
+Enable Managed Identity.
+Connect Azure DevOps to Key Vault.
+Connect AKS to Key Vault.
+Audit secret access.
+Review certificate expiry dates.
+Best Practices
+
+✅ Never store passwords in source code.
+
+✅ Never commit secrets to Git.
+
+✅ Use Managed Identity whenever possible.
+
+✅ Use Azure RBAC.
+
+✅ Enable Soft Delete.
+
+✅ Enable Purge Protection.
+
+✅ Rotate secrets regularly.
+
+✅ Use separate Key Vaults for Development and Production.
+
+Real Company Architecture
+Developers
+
+↓
+
+GitHub
+
+↓
+
+Azure DevOps
+
+↓
+
+Pipeline
+
+↓
+
+Azure Key Vault
+
+↓
+
+Database Password
+
+↓
+
+AKS
+
+↓
+
+Azure SQL
+
+No secret is exposed in code or pipeline logs.
+
+AWS vs Azure
+AWS	Azure
+Secrets Manager	Azure Key Vault (Secrets)
+KMS	Key Vault (Keys)
+ACM	Key Vault (Certificates)
+IAM Roles	Managed Identity + RBAC
+Interview Questions
+Q1. What is Azure Key Vault?
+
+Answer:
+
+Azure Key Vault is a managed Azure service that securely stores and manages secrets, cryptographic keys, and certificates used by applications and services.
+
+Q2. What is the difference between Secrets and Keys?
+
+Answer:
+
+Secrets store sensitive values such as passwords, API tokens, and connection strings.
+
+Keys are cryptographic objects used for encryption, decryption, signing, and verification.
+
+Q3. What is Secret Rotation?
+
+Answer:
+
+Secret Rotation is the process of periodically changing secrets (such as passwords or API keys) to improve security while allowing applications to retrieve the updated values securely from Key Vault.
+
+Q4. Why should we use Managed Identity with Key Vault?
+
+Answer:
+
+Managed Identity allows Azure resources to authenticate to Key Vault without storing usernames, passwords, or client secrets.
+
+Q5. What is the difference between Access Policies and Azure RBAC?
+
+Answer:
+
+Access Policies are the older permission model configured directly on the Key Vault.
+
+Azure RBAC is the modern Azure-wide authorization model that assigns permissions through roles and is recommended for new deployments.
+
+Real DevOps Interview Scenario
+
+Interviewer:
+
+"Your application is failing because it cannot connect to Azure SQL. The database is healthy. What will you check?"
+
+A good answer would be:
+
+Verify network connectivity and NSG rules.
+Check whether the application can access Azure Key Vault.
+Confirm the Managed Identity or Service Principal has the required Key Vault permissions.
+Verify the secret exists and hasn't expired or been deleted.
+Check whether the database password was rotated.
+Review application logs to confirm authentication failures.
+
+This shows the interviewer that you understand both infrastructure and application security.
+
+Today's Company Assignment
+
+You're designing a secure Azure environment for an e-commerce company.
+
+Resources:
+
+Azure DevOps Pipeline
+AKS Cluster
+Azure SQL Database
+Storage Account
+Payment Gateway API
+
+Design the Key Vault solution:
+
+Which values would you store as Secrets?
+Which resources should use Managed Identity?
+Which certificates would you store in Key Vault?
+How would the Azure DevOps pipeline securely retrieve secrets?
+What RBAC roles would you assign to:
+DevOps Team
+Developers
+Production Support Team
+
+Think like the engineer responsible for protecting sensitive production credentials.
+
+
+
+----------------------------------------------day 12----------------------------------------------------------------------------
+
+
+
+🚀 Azure Masterclass – Day 12
+Azure Container Registry (ACR) – The Docker Image Warehouse
+
+Welcome back, Sai! 🔥
+
+Today we're going to learn a service that every Azure DevOps Engineer uses almost every day.
+
+Since you're already good with Docker, this lesson will be much easier.
+
+Before Azure, let's remember the Docker workflow.
+
+Application Source Code
+        ↓
+Dockerfile
+        ↓
+docker build
+        ↓
+Docker Image
+        ↓
+docker run
+        ↓
+Container
+
+Now here's the question.
+
+After building the Docker image...
+
+Where do you store it?
+
+You can't keep it only on your laptop.
+
+The developers need it.
+
+Jenkins needs it.
+
+AKS needs it.
+
+Production servers need it.
+
+That's why Azure provides Azure Container Registry (ACR).
+
+Today's Topics
+What is ACR?
+Why do companies need ACR?
+Docker Image Lifecycle
+Repository
+Image Tags
+Authentication
+ACR Tasks
+Geo-Replication
+Webhooks
+ACR + AKS
+ACR + Azure DevOps
+ACR + Jenkins
+Real Production Architecture
+Best Practices
+Interview Questions
+Chapter 1 - Imagine a Food Factory
+
+Suppose you own a biscuit factory.
+
+Every day,
+
+you manufacture biscuits.
+
+Where do you keep them after production?
+
+Inside a warehouse.
+
+Then trucks come.
+
+They pick up biscuits.
+
+They deliver them to stores.
+
+Docker Images work exactly the same.
+
+Your Docker image is the biscuit.
+
+ACR is the warehouse.
+
+AKS is the truck that collects the image.
+
+Chapter 2 - What is Azure Container Registry?
+
+Azure Container Registry is a private Docker image registry.
+
+It stores:
+
+Docker Images
+OCI Images
+Helm Charts (OCI-based)
+Other OCI-compliant artifacts
+
+Think of it as Docker Hub for your company.
+
+Instead of storing images publicly,
+
+you store them securely inside Azure.
+
+AWS Comparison
+AWS	Azure
+Elastic Container Registry (ECR)	Azure Container Registry (ACR)
+Docker Hub	Azure Container Registry
+Chapter 3 - Why Not Use Docker Hub?
+
+Imagine your banking application.
+
+Would you upload it to a public Docker Hub repository?
+
+No.
+
+Anyone might discover or attempt to pull public images if they are exposed.
+
+Companies need:
+
+Private repositories
+Azure authentication
+RBAC
+High availability
+Enterprise security
+
+That's why they use ACR.
+
+Chapter 4 - Real DevOps Workflow
+
+Let's see how code travels.
+
+Developer
+
+↓
+
+Git Push
+
+↓
+
+Azure DevOps / Jenkins
+
+↓
+
+Docker Build
+
+↓
+
+Docker Image
+
+↓
+
+Push to ACR
+
+↓
+
+AKS Pulls Image
+
+↓
+
+Application Running
+
+This is the exact workflow you'll see in many Azure companies.
+
+Chapter 5 - Repository
+
+Inside ACR,
+
+images are stored in repositories.
+
+Example:
+
+Azure Container Registry
+
+│
+
+├── frontend
+
+├── backend
+
+├── payment
+
+├── auth-service
+
+Each application has its own repository.
+
+Example
+
+Repository:
+
+frontend
+
+Images:
+
+frontend:v1
+
+frontend:v2
+
+frontend:v3
+Chapter 6 - Image Tags
+
+Every Docker image has a tag.
+
+Example:
+
+backend:v1
+
+backend:v2
+
+backend:v3
+
+or
+
+backend:latest
+
+Never rely only on latest in production.
+
+Use version tags like:
+
+backend:1.0.5
+backend:1.0.6
+backend:1.0.7
+
+This makes rollbacks much easier.
+
+Real Production Example
+
+Yesterday's version:
+
+payment:2.4.1
+
+Today's deployment:
+
+payment:2.5.0
+
+If today's version has a bug,
+
+rollback:
+
+payment:2.4.1
+
+Very simple.
+
+Chapter 7 - Authentication
+
+Question:
+
+Should everyone push images?
+
+No.
+
+ACR supports authentication using:
+
+Microsoft Entra ID
+Service Principals
+Managed Identity
+Admin User (generally avoided in production)
+Real Example
+Azure DevOps
+
+↓
+
+Service Principal
+
+↓
+
+Login
+
+↓
+
+Push Image
+
+↓
+
+Azure Container Registry
+
+No passwords inside pipelines.
+
+Chapter 8 - ACR Tasks
+
+Suppose developers push code.
+
+Should Jenkins always build images?
+
+Not necessarily.
+
+ACR itself can build images.
+
+This feature is called:
+
+ACR Tasks
+
+Example:
+
+GitHub
+
+↓
+
+Source Code Changed
+
+↓
+
+ACR Task
+
+↓
+
+Docker Build
+
+↓
+
+Push Image
+
+↓
+
+Repository Updated
+
+Azure builds the image automatically.
+
+Chapter 9 - Geo-Replication
+
+Imagine your ACR exists only in India.
+
+Now your US AKS Cluster needs images.
+
+Every image travels across continents.
+
+This increases latency.
+
+Instead,
+
+ACR supports Geo-Replication (on supported service tiers).
+
+Example:
+
+India
+
+↓
+
+ACR
+
+↓
+
+Replication
+
+↓
+
+USA
+
+↓
+
+Europe
+
+AKS pulls from the nearest replicated registry.
+
+Chapter 10 - Webhooks
+
+Imagine someone pushes:
+
+frontend:v2
+
+ACR can notify another system.
+
+Example:
+
+New Image
+
+↓
+
+Webhook
+
+↓
+
+Azure DevOps
+
+↓
+
+Deploy Application
+
+Useful for automation.
+
+Chapter 11 - ACR + AKS
+
+This is one of the most common interview questions.
+
+How does AKS get images?
+
+Azure DevOps
+
+↓
+
+Docker Build
+
+↓
+
+Push Image
+
+↓
+
+Azure Container Registry
+
+↓
+
+AKS Pulls Image
+
+↓
+
+Pods Created
+
+AKS authenticates to ACR (often using Managed Identity or a service identity with the appropriate permissions).
+
+Chapter 12 - ACR + Azure DevOps
+
+Pipeline Example
+
+Git Push
+
+↓
+
+Pipeline
+
+↓
+
+docker build
+
+↓
+
+docker tag
+
+↓
+
+docker push
+
+↓
+
+ACR
+
+↓
+
+AKS Deployment
+
+Exactly what many companies do.
+
+Chapter 13 - ACR + Jenkins
+
+Suppose your company still uses Jenkins.
+
+Pipeline:
+
+Git
+
+↓
+
+Jenkins
+
+↓
+
+Build
+
+↓
+
+Docker Build
+
+↓
+
+Push Image
+
+↓
+
+ACR
+
+↓
+
+Deploy
+
+Very common.
+
+Chapter 14 - Image Lifecycle
+
+Imagine:
+
+Developer creates Version 1.
+
+Image V1
+
+Later,
+
+Version 2.
+
+Image V2
+
+Later,
+
+Version 3.
+
+Image V3
+
+After one year,
+
+you may have hundreds of old images.
+
+Should you keep all of them?
+
+No.
+
+Companies create cleanup policies to remove unused images while retaining the versions needed for rollback and compliance.
+
+Chapter 15 - Real Company Architecture
+
+Imagine you're working for Amazon.
+
+Developer
+
+↓
+
+GitHub
+
+↓
+
+Azure DevOps
+
+↓
+
+Docker Build
+
+↓
+
+Azure Container Registry
+
+↓
+
+AKS
+
+↓
+
+Pods
+
+↓
+
+Users
+
+Every deployment begins by pulling the image from ACR.
+
+Chapter 16 - Daily DevOps Tasks
+
+As an Azure DevOps Engineer,
+
+you'll often:
+
+Create ACR.
+Create repositories.
+Push Docker images.
+Delete old images.
+Configure authentication.
+Connect AKS to ACR.
+Troubleshoot image pull failures.
+Review image versions.
+Manage access using RBAC.
+Common Production Problem
+
+Developer says:
+
+"My pod is not starting."
+
+You investigate.
+
+kubectl describe pod
+
+Error:
+
+ImagePullBackOff
+
+Possible reasons:
+
+Wrong image tag
+Image doesn't exist
+AKS doesn't have permission to access ACR
+Registry unavailable
+Typo in repository name
+
+This is one of the most common real-world Kubernetes issues.
+
+Best Practices
+
+✅ Use private ACR.
+
+✅ Use Managed Identity where possible.
+
+✅ Use version tags.
+
+✅ Avoid latest in production deployments.
+
+✅ Enable image cleanup policies.
+
+✅ Limit push permissions using RBAC.
+
+✅ Separate Development and Production repositories or registries according to company standards.
+
+AWS vs Azure
+AWS	Azure
+Amazon ECR	Azure Container Registry
+ECR Repository	ACR Repository
+Image Tag	Image Tag
+IAM Role	Managed Identity / Service Principal
+Lifecycle Policy	Retention & Cleanup Policies
+Interview Questions
+Q1. What is Azure Container Registry?
+
+Answer:
+
+Azure Container Registry (ACR) is a managed private container registry used to store, manage, and distribute Docker and OCI container images securely within Azure.
+
+Q2. Why use ACR instead of Docker Hub?
+
+Answer:
+
+ACR provides private image storage, Azure authentication, RBAC integration, enterprise security, and seamless integration with Azure services such as AKS and Azure DevOps.
+
+Q3. What is an image tag?
+
+Answer:
+
+An image tag identifies a specific version of a Docker image, such as v1.0.0 or 2.3.1, making deployments and rollbacks predictable.
+
+Q4. How does AKS pull images from ACR?
+
+Answer:
+
+AKS authenticates to ACR using an Azure identity (commonly a Managed Identity) that has permission to pull images from the registry.
+
+Q5. What is ImagePullBackOff?
+
+Answer:
+
+ImagePullBackOff is a Kubernetes error indicating that a container image could not be pulled. Common causes include incorrect image names or tags, authentication issues, or missing images in the registry.
+
+Real Production Scenario
+
+Imagine you're supporting a food delivery application.
+
+The developer pushes new code.
+
+Pipeline:
+
+Git Push
+
+↓
+
+Azure DevOps
+
+↓
+
+Docker Build
+
+↓
+
+Push Image to ACR
+
+↓
+
+AKS Deployment
+
+↓
+
+Pods Pull New Image
+
+↓
+
+Users See New Version
+
+If deployment fails,
+
+your first checks should be:
+
+Did the image build successfully?
+Was the image pushed to ACR?
+Is the tag correct?
+Does AKS have permission to pull from ACR?
+Are the pods showing ImagePullBackOff or another error?
+Today's Company Assignment
+
+You're designing the CI/CD pipeline for an e-commerce application.
+
+Applications:
+
+Frontend
+Backend
+Payment Service
+
+Design the ACR structure:
+
+Create repositories for each application.
+Decide on an image tagging strategy.
+Explain how Azure DevOps will authenticate to ACR.
+Explain how AKS will pull images securely.
+Design a cleanup strategy for old image versions.
+Tomorrow (Day 13)
+
+Tomorrow we'll start one of the biggest topics in Azure DevOps:
+
+Azure Kubernetes Service (AKS)
+
+We'll cover:
+
+What AKS is
+Control Plane vs Worker Nodes
+AKS Architecture
+Node Pools
+Networking
+Azure CNI vs Kubenet
+Storage
+Scaling
+Upgrades
+Real production deployments
+Troubleshooting
+Interview questions
+
+Since you already know Kubernetes well, tomorrow's class will focus on how Azure manages Kubernetes differently from a self-managed cluster, which is exactly what companies expect Azure DevOps engineers to understand.
+
+
+
+----------------------------------------------------------day13----------------------------------------------------------------------
+
+
+
+🚀 Azure Masterclass – Day 13
+Azure Kubernetes Service (AKS) - Part 1 (Architecture)
+
+Welcome back, Sai! 🔥
+
+Today is a special day.
+
+You've already learned:
+
+✅ Kubernetes
+✅ Docker
+✅ Linux
+✅ AWS EKS
+✅ CI/CD
+
+So today I'm not teaching Kubernetes again.
+
+I'm teaching:
+
+How Microsoft manages Kubernetes in Azure.
+
+This is exactly what Azure DevOps Engineers work with every day.
+
+Today's Topics
+Why AKS exists
+What is AKS?
+Self-Managed Kubernetes vs AKS
+AKS Architecture
+Control Plane
+Worker Nodes
+Node Pools
+System Node Pool
+User Node Pool
+Networking
+Azure CNI vs Kubenet
+Real Production Architecture
+Daily DevOps Tasks
+Interview Questions
+Chapter 1 - The Story
+
+Imagine your company has 200 microservices.
+
+Developers create Docker images.
+
+Question:
+
+Where should these containers run?
+
+Options:
+
+Docker Engine
+Docker Compose
+Kubernetes
+
+Obviously,
+
+Kubernetes.
+
+Now another question.
+
+Should you install Kubernetes yourself?
+
+Imagine installing:
+
+kubeadm
+kubelet
+kube-proxy
+etcd
+Control Plane
+Certificates
+Upgrades
+
+You've already done this in your lab.
+
+Remember the pain?
+
+kubeadm init
+NotReady nodes
+Flannel issues
+TLS certificate problems
+etcd issues
+
+Production companies don't want to spend all day managing the Kubernetes control plane.
+
+Microsoft solved this problem.
+
+Chapter 2 - What is AKS?
+
+AKS stands for:
+
+Azure Kubernetes Service
+
+It is Microsoft's managed Kubernetes service.
+
+Microsoft manages:
+
+Control Plane
+API Server
+etcd
+Scheduler
+Controller Manager
+High Availability of the control plane
+
+You manage:
+
+Worker Nodes
+Applications
+Deployments
+Services
+Ingress
+Monitoring
+Security
+AWS Comparison
+AWS	Azure
+Amazon EKS	Azure AKS
+Chapter 3 - Self-Managed Kubernetes vs AKS
+
+Let's compare.
+
+Self-Managed Kubernetes
+
+You install:
+
+Linux
+
+↓
+
+Container Runtime
+
+↓
+
+kubeadm
+
+↓
+
+API Server
+
+↓
+
+Scheduler
+
+↓
+
+Controller Manager
+
+↓
+
+etcd
+
+↓
+
+Networking
+
+↓
+
+Monitoring
+
+Everything is your responsibility.
+
+AKS
+
+Microsoft already manages:
+
+API Server
+
+Scheduler
+
+Controller Manager
+
+etcd
+
+You simply create:
+
+Node Pool
+
+Install your applications.
+
+Done.
+
+Much easier.
+
+Chapter 4 - AKS Architecture
+
+This is one of the most important diagrams.
+
+Internet
+      │
+      ▼
+Application Gateway
+      │
+      ▼
+Azure Load Balancer
+      │
+      ▼
+-----------------------------
+|      AKS Cluster          |
+|                           |
+|  Control Plane (Managed)  |
+|           │               |
+|      Worker Nodes         |
+|      Worker Nodes         |
+|      Worker Nodes         |
+-----------------------------
+      │
+      ▼
+Azure SQL / Storage / Key Vault
+Chapter 5 - Control Plane
+
+Question:
+
+Where does Kubernetes keep all cluster information?
+
+Answer:
+
+Inside the Control Plane.
+
+The Control Plane contains:
+
+API Server
+etcd
+Scheduler
+Controller Manager
+API Server
+
+Think of it as the reception desk.
+
+Every request first goes here.
+
+Example:
+
+kubectl get pods
+
+The API Server receives the request.
+
+etcd
+
+Think of it as Kubernetes' database.
+
+Everything is stored here.
+
+Example:
+
+Pods
+Nodes
+Deployments
+Services
+Secrets
+ConfigMaps
+Scheduler
+
+Suppose you create:
+
+replicas: 5
+
+Scheduler decides:
+
+Which worker node should run each pod?
+
+Controller Manager
+
+Imagine one pod crashes.
+
+Controller Manager notices:
+
+Desired:
+
+5 Pods
+
+Current:
+
+4 Pods
+
+It creates another pod.
+
+Who manages the Control Plane?
+
+In AKS,
+
+Microsoft.
+
+You never SSH into the control plane.
+
+You don't patch it.
+
+You don't upgrade its operating system directly.
+
+Microsoft manages it for you.
+
+Chapter 6 - Worker Nodes
+
+This is where your applications run.
+
+Example:
+
+Worker Node 1
+
+↓
+
+Frontend Pods
+
+----------------
+
+Worker Node 2
+
+↓
+
+Backend Pods
+
+----------------
+
+Worker Node 3
+
+↓
+
+Payment Pods
+
+These are Azure Virtual Machines.
+
+Unlike the control plane,
+
+you manage the workloads running here.
+
+Chapter 7 - Node Pools
+
+One of the biggest differences in AKS.
+
+Instead of one group of nodes,
+
+AKS organizes them into Node Pools.
+
+Think of a node pool as a team of workers with the same job.
+
+Example
+AKS Cluster
+
+│
+
+├── System Node Pool
+
+└── User Node Pool
+Chapter 8 - System Node Pool
+
+System Node Pool runs Kubernetes system components.
+
+Examples:
+
+CoreDNS
+Metrics Server
+kube-proxy
+Other cluster add-ons
+
+Think of these as the operating staff of the cluster.
+
+Production best practice:
+
+Don't deploy your business applications here unless you have a specific reason.
+
+Chapter 9 - User Node Pool
+
+This is where your applications run.
+
+Example:
+
+User Node Pool
+
+↓
+
+Frontend
+
+↓
+
+Backend
+
+↓
+
+Payment
+
+↓
+
+Orders
+
+Many companies create multiple user node pools.
+
+Example:
+
+Node Pool 1
+
+Frontend
+
+------------
+
+Node Pool 2
+
+Backend
+
+------------
+
+Node Pool 3
+
+AI Workloads
+
+------------
+
+Node Pool 4
+
+GPU Nodes
+
+Different workloads can use different VM sizes.
+
+Chapter 10 - Networking
+
+Pods need IP addresses.
+
+AKS offers multiple networking models.
+
+The two common options are:
+
+Azure CNI
+Kubenet (legacy in many scenarios)
+Azure CNI
+
+Pods receive IP addresses from the Azure Virtual Network.
+
+Example:
+
+VNet
+
+10.0.0.0/16
+
+↓
+
+Node
+
+↓
+
+Pod
+
+10.0.2.10
+
+Advantages:
+
+Pods are directly reachable within the VNet.
+Better integration with Azure networking.
+
+This is commonly used for production workloads.
+
+Kubenet
+
+Pods use an internal Kubernetes-managed address space.
+
+Azure handles translation between pod traffic and the VNet.
+
+Historically it reduced VNet IP consumption, but Azure CNI is generally preferred for new deployments unless you have specific networking requirements.
+
+Chapter 11 - Real Company Architecture
+
+Imagine you're working at an e-commerce company.
+
+Internet
+
+↓
+
+Application Gateway
+
+↓
+
+Azure Load Balancer
+
+↓
+
+AKS Cluster
+
+│
+
+├── System Node Pool
+
+│
+
+└── User Node Pool
+
+      │
+
+      ├── Frontend Pods
+
+      ├── Backend Pods
+
+      ├── Payment Pods
+
+      └── Inventory Pods
+
+↓
+
+Azure SQL Database
+
+↓
+
+Azure Key Vault
+
+↓
+
+Azure Storage
+
+This is a very common production architecture.
+
+Chapter 12 - Real DevOps Workflow
+
+Developer pushes code.
+
+Git
+
+↓
+
+Azure DevOps
+
+↓
+
+Docker Build
+
+↓
+
+Push Image to ACR
+
+↓
+
+kubectl apply
+
+↓
+
+AKS
+
+↓
+
+Pods Updated
+
+Exactly what you'll see in many companies.
+
+Chapter 13 - Daily DevOps Tasks
+
+Every morning,
+
+an Azure DevOps Engineer may:
+
+Check node health.
+Check pod health.
+Review failed deployments.
+Scale node pools.
+Upgrade AKS versions.
+Monitor cluster utilization.
+Rotate secrets.
+Review logs.
+Troubleshoot networking.
+Check ingress traffic.
+Chapter 14 - Real Production Incident
+
+Imagine it's 11 AM.
+
+Users complain:
+
+"Website is slow."
+
+You investigate.
+
+Step 1:
+
+kubectl get pods
+
+Pods are healthy.
+
+Step 2:
+
+kubectl top nodes
+
+CPU:
+
+98%
+
+Problem found.
+
+Solution:
+
+Increase the number of nodes in the user node pool or adjust autoscaling if it's enabled.
+
+Traffic returns to normal.
+
+Best Practices
+
+✅ Separate system and application workloads.
+
+✅ Use multiple node pools for different workload types.
+
+✅ Enable cluster autoscaler for production.
+
+✅ Store secrets in Azure Key Vault, not Kubernetes Secrets alone.
+
+✅ Pull images from ACR.
+
+✅ Monitor AKS with Azure Monitor.
+
+✅ Keep AKS versions updated according to Microsoft's supported versions.
+
+AWS vs Azure
+AWS	Azure
+Amazon EKS	Azure Kubernetes Service (AKS)
+Managed Node Group	Node Pool
+Control Plane	Managed by Azure
+ECR	Azure Container Registry
+IAM Roles for Service Accounts	Azure Workload Identity / Managed Identity integrations (modern approach)
+Interview Questions
+Q1. What is AKS?
+
+Answer:
+
+AKS (Azure Kubernetes Service) is a managed Kubernetes service where Microsoft manages the Kubernetes control plane, while customers manage the worker nodes and applications.
+
+Q2. What is the Control Plane?
+
+Answer:
+
+The Control Plane manages the Kubernetes cluster and includes the API Server, Scheduler, Controller Manager, and etcd.
+
+Q3. What is a Node Pool?
+
+Answer:
+
+A Node Pool is a group of worker nodes with the same configuration. Node pools allow workloads with different requirements to run on different sets of nodes.
+
+Q4. What is the difference between the System Node Pool and the User Node Pool?
+
+Answer:
+
+The System Node Pool hosts essential Kubernetes system components. The User Node Pool is intended for customer application workloads.
+
+Q5. Why is AKS easier than self-managed Kubernetes?
+
+Answer:
+
+Because Azure manages the control plane, including high availability and maintenance, allowing engineers to focus on applications, node pools, networking, and deployments instead of cluster infrastructure.
+
+Company Assignment
+
+You're designing an AKS cluster for an online banking application.
+
+Requirements:
+
+Frontend
+Backend
+Payment Service
+Monitoring Stack
+Database (Azure SQL)
+Azure Key Vault
+Azure Container Registry
+
+Design:
+
+How many node pools would you create?
+Which workloads would run in each node pool?
+Would you choose Azure CNI or Kubenet? Why?
+How would AKS securely access ACR and Key Vault?
+What would you monitor every morning as the on-call DevOps engineer?
+Tomorrow (Day 14)
+
+Tomorrow we'll go one level deeper into AKS and cover the topics that Azure DevOps engineers work with every day:
+
+AKS Cluster Autoscaler
+Horizontal Pod Autoscaler (HPA)
+Vertical Pod Autoscaler (VPA)
+Cluster Upgrades
+Node Image Upgrades
+Taints and Tolerations
+Node Selectors
+Affinity and Anti-Affinity
+Pod Disruption Budgets
+Real production scaling scenarios
+Troubleshooting autoscaling failures
+
+By the end of Day 14, you'll understand not just how to run AKS, but how to run it efficiently, reliably, and at scale in production. This is where Azure Kubernetes knowledge moves from "I can deploy an app" to "I can operate a production Kubernetes platform."
+
+
+
+
+---------------------------------------------------------day 14---------------------------------------------------------------------
+
+
+
+🚀 Azure Masterclass – Day 14
+AKS Advanced Scheduling, Autoscaling & Production Operations
+
+Welcome back, Sai! 🔥
+
+Yesterday you learned AKS Architecture.
+
+Today we're moving from "How AKS works" to "How companies run AKS in production."
+
+This is where many Azure DevOps interviews become difficult.
+
+Interviewers won't ask:
+
+"What is Kubernetes?"
+
+They'll ask:
+
+"Your pods are pending. Why?"
+
+or
+
+"Why didn't autoscaling happen?"
+
+or
+
+"How do you upgrade an AKS cluster without downtime?"
+
+Today's class answers those questions.
+
+Today's Topics
+Cluster Autoscaler
+Horizontal Pod Autoscaler (HPA)
+Vertical Pod Autoscaler (VPA)
+Node Selectors
+Node Affinity
+Pod Affinity
+Pod Anti-Affinity
+Taints & Tolerations
+Pod Disruption Budget (PDB)
+AKS Upgrades
+Node Image Upgrades
+Real Production Incidents
+Interview Questions
+Chapter 1 - Real Company Story
+
+Imagine you're working for Amazon.
+
+Normally:
+
+1000 Users
+
+During a sale:
+
+500,000 Users
+
+Current Cluster:
+
+Node1
+
+Node2
+
+CPU becomes:
+
+95%
+
+Pods cannot be scheduled.
+
+Website becomes slow.
+
+Question:
+
+Should the DevOps engineer wake up at 2 AM and manually add nodes?
+
+No.
+
+AKS should do it automatically.
+
+Chapter 2 - Cluster Autoscaler
+
+What does it scale?
+
+Worker Nodes
+
+Example:
+
+Current:
+
+2 Nodes
+
+Traffic increases.
+
+Azure creates:
+
+Node1
+
+Node2
+
+Node3
+
+Node4
+
+When traffic decreases,
+
+Azure removes unused nodes.
+
+This is called:
+
+Cluster Autoscaler
+Easy Way
+
+Think of a hotel.
+
+More guests arrive.
+
+The hotel opens more rooms.
+
+Guests leave.
+
+The hotel closes unused rooms.
+
+Exactly the same idea.
+
+Chapter 3 - Horizontal Pod Autoscaler (HPA)
+
+Question:
+
+Should we always create more Nodes?
+
+No.
+
+Sometimes the Nodes have enough resources.
+
+Only the application needs more Pods.
+
+Example:
+
+Current:
+
+Payment Service
+
+2 Pods
+
+CPU:
+
+95%
+
+HPA creates:
+
+Payment Service
+
+5 Pods
+
+No new VM.
+
+Only new Pods.
+
+Real Example
+
+Before:
+
+Node
+
+↓
+
+Pod1
+
+Pod2
+
+After HPA:
+
+Node
+
+↓
+
+Pod1
+
+Pod2
+
+Pod3
+
+Pod4
+
+Pod5
+Chapter 4 - Cluster Autoscaler vs HPA
+
+This is a favorite interview question.
+
+Cluster Autoscaler	Horizontal Pod Autoscaler
+Scales Nodes	Scales Pods
+Adds VMs	Adds Containers
+Works when cluster lacks capacity	Works when application needs more replicas
+Real Scenario
+
+CPU:
+
+95%
+
+Pods:
+
+Cannot schedule.
+
+HPA says:
+
+"I need more Pods."
+
+Cluster replies:
+
+"I don't have space."
+
+Now:
+
+Cluster Autoscaler creates a new Node.
+
+HPA schedules Pods on that Node.
+
+Both work together.
+
+Chapter 5 - Vertical Pod Autoscaler (VPA)
+
+Suppose your application always needs more memory.
+
+Instead of:
+
+2 CPU
+
+2 GB RAM
+
+Azure recommends:
+
+4 CPU
+
+8 GB RAM
+
+This is:
+
+Vertical Scaling.
+
+Instead of adding Pods,
+
+you increase resources for each Pod.
+
+Horizontal vs Vertical
+Horizontal	Vertical
+More Pods	Bigger Pod
+Better for web apps	Useful for applications that need more CPU/RAM
+
+In practice, HPA is more commonly used for stateless web applications.
+
+Chapter 6 - Node Selectors
+
+Imagine your cluster has:
+
+Node Pool 1
+
+General Purpose
+
+------------
+
+Node Pool 2
+
+GPU Machines
+
+AI application should never run on normal nodes.
+
+You tell Kubernetes:
+
+Run only on GPU Nodes.
+
+That's Node Selector.
+
+Example
+
+Frontend
+
+↓
+
+General Node
+
+Backend
+
+↓
+
+General Node
+
+AI Model
+
+↓
+
+GPU Node
+
+Chapter 7 - Node Affinity
+
+Node Selector is simple.
+
+Node Affinity is smarter.
+
+Example:
+
+"I prefer SSD Nodes."
+
+"If SSD is unavailable,
+
+use another node."
+
+It's more flexible than Node Selector.
+
+Chapter 8 - Pod Affinity
+
+Suppose:
+
+Frontend always talks to Backend.
+
+Running them close together reduces network latency.
+
+Pod Affinity tells Kubernetes:
+
+Try to place these Pods near each other.
+
+Chapter 9 - Pod Anti-Affinity
+
+Now imagine:
+
+Payment Service
+
+has 3 replicas.
+
+Should all three run on one Node?
+
+No.
+
+If that Node crashes,
+
+all replicas disappear.
+
+Instead:
+
+Node1
+
+Payment Pod
+
+------------
+
+Node2
+
+Payment Pod
+
+------------
+
+Node3
+
+Payment Pod
+
+This is Pod Anti-Affinity.
+
+Production environments often use it.
+
+Chapter 10 - Taints
+
+Imagine a VIP conference room.
+
+Only VIP employees can enter.
+
+General employees cannot.
+
+Nodes can be marked with a Taint.
+
+Example:
+
+GPU Node
+
+↓
+
+Only AI Pods allowed.
+
+Other Pods stay away.
+
+Chapter 11 - Tolerations
+
+Suppose AI Pods are allowed.
+
+They receive:
+
+Toleration.
+
+Now Kubernetes says:
+
+"Okay.
+
+You may run on this Node."
+
+Taints repel.
+
+Tolerations allow.
+
+Easy Trick
+
+Think of a nightclub.
+
+Security Guard:
+
+"No Entry."
+
+That's a Taint.
+
+VIP Pass:
+
+"Allowed."
+
+That's a Toleration.
+
+Chapter 12 - Pod Disruption Budget (PDB)
+
+Imagine you have:
+
+10 Pods.
+
+Need to upgrade the cluster.
+
+Should Kubernetes stop all 10?
+
+No.
+
+Users would lose service.
+
+Instead:
+
+PDB says:
+
+Always keep:
+
+Minimum Available
+
+8 Pods
+
+Only 2 Pods can be unavailable during maintenance.
+
+Very important for production.
+
+Chapter 13 - AKS Upgrade
+
+Microsoft regularly releases Kubernetes updates.
+
+Suppose you're running:
+
+Kubernetes 1.30
+
+Latest:
+
+1.31
+
+Upgrade process:
+
+Control Plane
+
+↓
+
+Node Pools
+
+↓
+
+Pods
+
+Not everything upgrades at once.
+
+Azure performs the upgrade in stages.
+
+Chapter 14 - Node Image Upgrade
+
+Besides Kubernetes,
+
+Nodes also need:
+
+Linux patches
+Security updates
+Container runtime updates
+
+AKS updates the node images while helping maintain application availability.
+
+Chapter 15 - Real Production Architecture
+
+Imagine:
+
+Internet
+
+↓
+
+Application Gateway
+
+↓
+
+AKS
+
+│
+
+├── System Node Pool
+
+│
+
+├── Frontend Node Pool
+
+│
+
+├── Backend Node Pool
+
+│
+
+└── GPU Node Pool
+
+↓
+
+Azure SQL
+
+↓
+
+Azure Storage
+
+↓
+
+Azure Key Vault
+
+Scaling:
+
+Frontend:
+
+HPA
+
+Backend:
+
+HPA
+
+Node Pools:
+
+Cluster Autoscaler
+
+Chapter 16 - Real Production Incident
+
+It's Monday.
+
+Users complain:
+
+"Website is slow."
+
+You check:
+
+kubectl get pods
+
+Pods:
+
+Pending.
+
+Why?
+
+Check:
+
+kubectl describe pod
+
+Output:
+
+0/2 nodes available
+
+Reason:
+
+No free resources.
+
+Solution:
+
+Cluster Autoscaler creates:
+
+Node3
+
+Pods start.
+
+Problem solved.
+
+Another Real Incident
+
+Developer says:
+
+"My Pod never starts."
+
+You check:
+
+kubectl describe pod
+
+Output:
+
+NodeSelector Mismatch
+
+The pod requested a GPU node, but no GPU node pool exists.
+
+That's a very common interview scenario.
+
+Chapter 17 - Daily DevOps Work
+
+Every morning:
+
+Check:
+
+Node Health
+Pending Pods
+Autoscaler Events
+Failed Pods
+CPU Usage
+Memory Usage
+Node Image Version
+Kubernetes Version
+HPA Status
+Cluster Autoscaler Logs
+
+This is exactly what Azure DevOps Engineers monitor.
+
+Best Practices
+
+✅ Enable Cluster Autoscaler.
+
+✅ Use HPA for stateless applications.
+
+✅ Separate workloads into different Node Pools.
+
+✅ Use Pod Anti-Affinity for critical applications.
+
+✅ Upgrade AKS regularly.
+
+✅ Monitor autoscaling events.
+
+✅ Set CPU and Memory requests/limits correctly.
+
+AWS vs Azure
+AWS EKS	Azure AKS
+Cluster Autoscaler	Cluster Autoscaler
+HPA	HPA
+VPA	VPA
+Managed Node Groups	Node Pools
+Auto Scaling Groups	VM Scale Sets behind Node Pools
+ECR	ACR
+Interview Questions
+Q1. What is the difference between Cluster Autoscaler and HPA?
+
+Answer:
+
+Cluster Autoscaler adds or removes worker nodes.
+
+Horizontal Pod Autoscaler adds or removes Pods based on metrics like CPU or memory.
+
+Q2. What is Pod Anti-Affinity?
+
+Answer:
+
+Pod Anti-Affinity tells Kubernetes to avoid placing replicas of the same application on the same node or topology domain, improving availability during node failures.
+
+Q3. What are Taints and Tolerations?
+
+Answer:
+
+Taints prevent Pods from being scheduled onto a node unless the Pods have a matching Toleration.
+
+Q4. What is a Pod Disruption Budget?
+
+Answer:
+
+A Pod Disruption Budget defines the minimum number or percentage of Pods that must remain available during voluntary disruptions such as upgrades or maintenance.
+
+Q5. Why do we use multiple Node Pools?
+
+Answer:
+
+Multiple Node Pools allow workloads with different CPU, memory, operating system, or GPU requirements to run on appropriately sized nodes while improving cost optimization and operational flexibility.
+
+Real Interview Scenario
+
+Interviewer:
+
+"Your HPA is configured, but Pods remain in Pending state. Why?"
+
+A strong answer:
+
+"The HPA can create additional Pods, but if the cluster has no available CPU or memory, the scheduler cannot place them. I would check kubectl describe pod for scheduling events, verify node utilization, and confirm that the Cluster Autoscaler is enabled and can add more nodes if required."
+
+This answer demonstrates that you understand the interaction between HPA, the Kubernetes scheduler, and the Cluster Autoscaler.
+
+Today's Company Assignment
+
+You're designing an AKS platform for a large e-commerce company.
+
+Requirements:
+
+Frontend
+Backend
+Payment Service
+AI Recommendation Engine
+Monitoring Stack
+
+Design:
+
+How many Node Pools would you create?
+Which workloads would use HPA?
+Which workloads would require Pod Anti-Affinity?
+Which workload should run only on GPU Nodes?
+Which workloads would benefit from Node Selectors or Node Affinity?
+What Cluster Autoscaler settings (minimum and maximum nodes) would you configure for production?
+Tomorrow (Day 15)
+
+Tomorrow we'll begin Azure DevOps Services, the platform you'll use to build complete CI/CD pipelines in Azure.
+
+We'll cover:
+
+Azure DevOps Organization
+Projects
+Azure Repos
+Azure Boards
+Azure Pipelines
+Azure Artifacts
+Azure Test Plans
+Service Connections
+Agents (Microsoft-hosted vs Self-hosted)
+Real enterprise DevOps workflow
+How Azure DevOps compares to Jenkins and GitHub Actions
+
+This will connect everything you've learned so far—Docker, ACR, AKS, Key Vault, and Azure—into a complete production CI/CD pipeline, just like you'll see in enterprise environments.
+
+
+
+---------------------------------------------------day 15---------------------------------------------------------------------------
+
+
+🚀 Azure Masterclass – Day 15
+Azure DevOps Services - Part 1 (The Complete DevOps Platform)
+
+Welcome back, Sai! 🔥
+
+Today is one of the biggest milestones in your Azure journey.
+
+Until yesterday, we learned Azure infrastructure:
+
+✅ Azure VMs
+✅ VNet
+✅ Storage
+✅ Key Vault
+✅ ACR
+✅ AKS
+✅ Monitoring
+✅ Backup
+
+Now we're entering Azure DevOps.
+
+This is where everything connects.
+
+I'll teach this exactly the way I taught Jenkins—not just buttons, but how multinational companies actually use Azure DevOps every day.
+
+Today's Topics
+What is Azure DevOps?
+Why Companies Use Azure DevOps
+Azure DevOps Organization
+Projects
+Azure Repos
+Azure Boards
+Azure Pipelines
+Azure Artifacts
+Azure Test Plans
+Service Connections
+Agents
+Real Company Workflow
+Azure DevOps vs Jenkins
+Interview Questions
+Chapter 1 - The Story
+
+Imagine you're working for Amazon.
+
+The company has:
+
+500 Developers
+100 QA Engineers
+50 DevOps Engineers
+20 Security Engineers
+100 Projects
+
+Question:
+
+How do all these teams work together?
+
+Developers need Git.
+
+Managers need task tracking.
+
+QA needs testing.
+
+DevOps needs CI/CD.
+
+Security needs approvals.
+
+Instead of using:
+
+GitHub
+Jira
+Jenkins
+Artifactory
+Excel
+
+Microsoft created one platform.
+
+That platform is:
+
+Azure DevOps
+Chapter 2 - What is Azure DevOps?
+
+Azure DevOps is Microsoft's DevOps platform.
+
+It provides:
+
+Source Code Management
+Work Tracking
+CI/CD Pipelines
+Package Management
+Test Management
+
+Everything in one place.
+
+AWS Comparison
+
+AWS doesn't have one direct equivalent.
+
+Azure DevOps combines capabilities similar to:
+
+GitHub
+Jenkins
+Jira
+Nexus/Artifactory
+Test management tools
+Chapter 3 - Azure DevOps Architecture
+
+Imagine the complete software development lifecycle.
+
+Developer
+
+↓
+
+Azure Repos
+
+↓
+
+Azure Pipelines
+
+↓
+
+Azure Artifacts
+
+↓
+
+Azure Test Plans
+
+↓
+
+Production
+
+Everything is connected.
+
+Chapter 4 - Azure DevOps Organization
+
+This is the highest level.
+
+Think of an Organization like your company.
+
+Example:
+
+Amazon Organization
+
+Inside it,
+
+you may have many projects.
+
+Think of it as the company's headquarters.
+
+Chapter 5 - Projects
+
+Inside an organization,
+
+every application normally has its own project.
+
+Example:
+
+Amazon Organization
+
+│
+
+├── Ecommerce
+
+├── Payment
+
+├── Logistics
+
+├── Analytics
+
+Each project has:
+
+Code
+Pipelines
+Boards
+Artifacts
+Test Plans
+Real Company Example
+
+Suppose you're joining Infosys.
+
+They may have:
+
+Infosys
+
+↓
+
+Client A
+
+↓
+
+Banking Project
+
+or
+
+Infosys
+
+↓
+
+Client B
+
+↓
+
+Healthcare Project
+
+Each project is isolated.
+
+Chapter 6 - Azure Repos
+
+Remember Git?
+
+Azure Repos is Microsoft's Git hosting service.
+
+It stores:
+
+Source Code
+Branches
+Pull Requests
+Tags
+
+Think of it as GitHub inside Azure DevOps.
+
+Workflow
+Developer
+
+↓
+
+git push
+
+↓
+
+Azure Repos
+
+↓
+
+Code Stored
+Chapter 7 - Branches
+
+Suppose:
+
+Main branch:
+
+main
+
+Developer creates:
+
+feature-payment
+
+Writes code.
+
+Creates a Pull Request.
+
+After review,
+
+code merges into:
+
+main
+
+Exactly like GitHub.
+
+Chapter 8 - Pull Requests (PR)
+
+This is a very important production concept.
+
+Imagine you write:
+
+1000 lines of code.
+
+Should it go directly into production?
+
+No.
+
+Another engineer reviews it.
+
+Example:
+
+Sai
+
+↓
+
+Creates PR
+
+↓
+
+Senior Engineer Reviews
+
+↓
+
+Approved
+
+↓
+
+Merged
+
+↓
+
+Pipeline Starts
+
+This is standard practice in almost every company.
+
+Chapter 9 - Azure Boards
+
+Azure Boards is a work management tool.
+
+Think of it as Jira.
+
+Managers create:
+
+User Stories
+Tasks
+Bugs
+Features
+Epics
+
+Example:
+
+Task
+
+↓
+
+Deploy Payment API
+
+Assigned to:
+
+Sai
+
+Status:
+
+To Do
+
+↓
+
+In Progress
+
+↓
+
+Testing
+
+↓
+
+Done
+Chapter 10 - Azure Pipelines
+
+This is where DevOps engineers spend most of their time.
+
+Pipeline Example:
+
+Developer
+
+↓
+
+Git Push
+
+↓
+
+Pipeline Trigger
+
+↓
+
+Build
+
+↓
+
+Test
+
+↓
+
+Docker Build
+
+↓
+
+Push to ACR
+
+↓
+
+Deploy to AKS
+
+Exactly like Jenkins.
+
+Chapter 11 - Azure Artifacts
+
+Suppose your Java project creates:
+
+payment.jar
+
+Where do you store it?
+
+Azure Artifacts.
+
+It stores packages such as:
+
+Maven
+npm
+NuGet
+Python packages
+Universal Packages
+
+Think of it as Azure's package repository.
+
+Chapter 12 - Azure Test Plans
+
+QA Team needs:
+
+Test Cases
+Manual Testing
+Test Runs
+Bug Tracking
+
+Azure Test Plans provides these capabilities.
+
+Large enterprises still use it for structured testing.
+
+Chapter 13 - Service Connections
+
+This is one of the most important DevOps topics.
+
+Suppose Azure Pipeline needs to:
+
+Create:
+
+VM
+AKS
+Storage
+
+How does it authenticate?
+
+It uses a Service Connection.
+
+Think of it as a trusted bridge.
+
+Example
+Azure DevOps
+
+↓
+
+Service Connection
+
+↓
+
+Azure Subscription
+
+↓
+
+Deploy Resources
+
+Behind the scenes, this often uses a Service Principal or another supported authentication method.
+
+Chapter 14 - Agents
+
+Question:
+
+Where does the pipeline actually run?
+
+Not inside Azure DevOps itself.
+
+It runs on an Agent.
+
+Think of an Agent as a worker machine.
+
+Microsoft-hosted Agent
+
+Azure provides the VM.
+
+Every pipeline gets a fresh machine.
+
+After the job,
+
+the VM is deleted.
+
+Easy to manage.
+
+Self-hosted Agent
+
+Your own VM.
+
+Example:
+
+Ubuntu VM
+
+↓
+
+Azure DevOps Agent Installed
+
+↓
+
+Pipeline Runs Here
+
+Used when:
+
+Internal Network Access
+Custom Software
+Better Performance
+Specialized Tools
+Chapter 15 - Real Company Workflow
+
+Imagine you're working at Microsoft.
+
+Developer
+
+↓
+
+Azure Repos
+
+↓
+
+Pull Request
+
+↓
+
+Code Review
+
+↓
+
+Merge
+
+↓
+
+Azure Pipeline
+
+↓
+
+Build
+
+↓
+
+Unit Tests
+
+↓
+
+Docker Build
+
+↓
+
+Push to ACR
+
+↓
+
+Deploy to AKS
+
+↓
+
+Users
+
+This is exactly how enterprise deployments happen.
+
+Chapter 16 - Azure DevOps vs Jenkins
+
+This question appears frequently in interviews.
+
+Jenkins	Azure DevOps
+Mainly CI/CD	Complete DevOps Platform
+Requires plugins	Many capabilities built in
+Open Source	Microsoft Managed Service
+Uses Jenkinsfile	Uses YAML Pipelines
+GitHub Integration	Native Azure integration
+Chapter 17 - Daily DevOps Work
+
+Every morning,
+
+an Azure DevOps Engineer might:
+
+Review failed pipelines.
+Check Pull Requests.
+Approve releases.
+Create Service Connections.
+Update pipeline YAML.
+Rotate credentials.
+Review build logs.
+Troubleshoot deployment failures.
+Monitor agent health.
+Clean up old artifacts.
+Chapter 18 - Real Production Incident
+
+Developer says:
+
+"Pipeline failed."
+
+You investigate.
+
+Pipeline log:
+
+Docker Login Failed
+
+You check:
+
+Service Connection.
+
+The credentials expired.
+
+Update the Service Connection.
+
+Run again.
+
+Pipeline succeeds.
+
+This happens often in real companies.
+
+Best Practices
+
+✅ Store pipeline code in YAML.
+
+✅ Use Pull Request approvals.
+
+✅ Use Service Connections instead of personal credentials.
+
+✅ Store secrets in Azure Key Vault.
+
+✅ Use Microsoft-hosted agents unless self-hosted agents are required.
+
+✅ Separate Development, Test, and Production pipelines.
+
+AWS vs Azure
+AWS	Azure DevOps
+CodeCommit	Azure Repos
+CodePipeline	Azure Pipelines
+CodeArtifact	Azure Artifacts
+CodeBuild	Pipeline Agent + Build Tasks
+IAM Role	Service Connection + Service Principal
+Interview Questions
+Q1. What is Azure DevOps?
+
+Answer:
+
+Azure DevOps is Microsoft's DevOps platform that provides source code management, work tracking, CI/CD pipelines, package management, and testing services for software development.
+
+Q2. What is Azure Repos?
+
+Answer:
+
+Azure Repos is a Git-based source code management service used to store repositories, branches, pull requests, and version history.
+
+Q3. What is a Service Connection?
+
+Answer:
+
+A Service Connection is a secure connection that allows Azure DevOps pipelines to authenticate and interact with Azure resources or external services without using personal credentials.
+
+Q4. What is the difference between Microsoft-hosted and Self-hosted Agents?
+
+Answer:
+
+Microsoft-hosted agents are temporary virtual machines managed by Microsoft. Self-hosted agents run on infrastructure managed by the organization and are useful for custom software, internal network access, or specialized hardware.
+
+Q5. Why are Pull Requests important?
+
+Answer:
+
+Pull Requests enable code review before changes are merged into the main branch, improving code quality, collaboration, and reducing the risk of introducing bugs into production.
+
+Real Interview Scenario
+
+Interviewer:
+
+"Your Azure Pipeline cannot deploy to AKS because authentication fails. Where will you start troubleshooting?"
+
+A strong answer:
+
+Check the Service Connection status.
+Verify the Service Principal or Managed Identity permissions.
+Confirm the Azure subscription and resource group are correct.
+Review the pipeline logs for authentication errors.
+Check whether the Service Principal credentials have expired.
+Verify that AKS and ACR permissions are configured correctly.
+
+This shows that you understand both Azure DevOps and Azure authentication.
+
+Today's Company Assignment
+
+You join a company that has an online banking application.
+
+Design the Azure DevOps structure:
+
+Organization
+What would you name the organization?
+Projects
+Banking-App
+Payment-Service
+Notification-Service
+For each project, design:
+Azure Repo
+Azure Pipeline
+Azure Artifacts (if needed)
+Azure Boards
+Service Connection
+Agent Type (Microsoft-hosted or Self-hosted)
+
+Then answer:
+
+Where would developers push code?
+When should the pipeline trigger?
+Where would Docker images be stored?
+How would the application reach AKS?
+Where would secrets such as database passwords be stored?
+Tomorrow (Day 16)
+
+Tomorrow we'll build a complete production CI/CD pipeline from start to finish.
+
+We'll combine everything you've learned so far:
+
+Azure Repos
+YAML Pipelines
+Docker
+Azure Container Registry (ACR)
+Azure Key Vault
+Azure Kubernetes Service (AKS)
+Deployment strategies
+Rollback procedures
+Production approvals
+Multi-stage pipelines
+Real enterprise workflow
+
+You'll see exactly what happens from the moment a developer runs git push until the new version is running in production. This is one of the most valuable skills for an Azure DevOps engineer because it mirrors the workflow used in real enterprise environments.
 
