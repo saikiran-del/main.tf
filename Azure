@@ -10119,3 +10119,5210 @@ Real enterprise workflow
 
 You'll see exactly what happens from the moment a developer runs git push until the new version is running in production. This is one of the most valuable skills for an Azure DevOps engineer because it mirrors the workflow used in real enterprise environments.
 
+
+
+-------------------------------------------------------day 16------------------------------------------------------------------
+
+
+
+🚀 Azure Masterclass – Day 16
+Complete Azure DevOps CI/CD Pipeline (Real MNC Workflow)
+
+Welcome back, Sai! 🔥
+
+Today is one of the most important classes in the entire Azure course.
+
+From today onwards, you're not just learning Azure services.
+
+You're learning how all the services work together inside a multinational company.
+
+This is exactly what happens in companies like:
+
+Microsoft
+Accenture
+TCS
+Cognizant
+Infosys
+Capgemini
+Deloitte
+
+Today's goal is:
+
+Understand the complete journey from git push to Production Deployment.
+
+Today's Topics
+Complete CI/CD Architecture
+Source Code Flow
+Azure Repos
+Pull Requests
+Azure Pipelines
+Build Stage
+Test Stage
+Docker Build
+Azure Container Registry
+Security Scan
+Azure Key Vault
+Deployment to AKS
+Smoke Testing
+Production Approval
+Rollback
+Blue-Green Deployment
+Canary Deployment
+Real Company Scenario
+Troubleshooting
+Interview Questions
+Chapter 1 - The Story
+
+Imagine you're working at Microsoft.
+
+Developer finishes a feature.
+
+Question:
+
+After typing:
+
+git push
+
+What happens?
+
+Many beginners think:
+
+Git
+
+↓
+
+AKS
+
+Finished.
+
+No.
+
+In reality,
+
+almost 15 to 20 steps happen automatically.
+
+Let's learn them.
+
+Chapter 2 - Complete Architecture
+
+This is the architecture every DevOps Engineer should know.
+
+Developer
+
+↓
+
+Azure Repos
+
+↓
+
+Pull Request
+
+↓
+
+Code Review
+
+↓
+
+Merge
+
+↓
+
+Azure Pipeline
+
+↓
+
+Build
+
+↓
+
+Unit Test
+
+↓
+
+Code Quality Scan
+
+↓
+
+Docker Build
+
+↓
+
+Security Scan
+
+↓
+
+Push Image
+
+↓
+
+Azure Container Registry
+
+↓
+
+Approval
+
+↓
+
+Deploy to AKS
+
+↓
+
+Smoke Test
+
+↓
+
+Production
+
+↓
+
+Azure Monitor
+
+↓
+
+Alerts
+
+This is a production-grade CI/CD pipeline.
+
+Chapter 3 - Step 1: Developer Writes Code
+
+Developer writes:
+
+Payment Feature
+
+Commits:
+
+git add .
+
+git commit
+
+git push
+
+Code reaches:
+
+Azure Repos.
+
+Chapter 4 - Step 2: Pull Request
+
+Developer creates:
+
+Pull Request
+
+Example:
+
+feature/payment
+
+↓
+
+main
+
+Senior Developer reviews:
+
+✔ Coding Standards
+
+✔ Security
+
+✔ Logic
+
+✔ Performance
+
+If approved:
+
+Merge.
+
+Chapter 5 - Step 3: Pipeline Trigger
+
+Question:
+
+When should the pipeline start?
+
+Usually after:
+
+Merge into:
+
+main
+
+Pipeline automatically starts.
+
+No manual work.
+
+Chapter 6 - Step 4: Source Code Checkout
+
+First step:
+
+Pipeline downloads:
+
+Source Code
+
+Example:
+
+steps:
+
+- checkout: self
+
+Exactly like:
+
+git clone
+Chapter 7 - Step 5: Build
+
+Suppose:
+
+Java Application.
+
+Pipeline runs:
+
+mvn clean package
+
+Creates:
+
+payment.jar
+
+If Build fails,
+
+Pipeline stops.
+
+Chapter 8 - Step 6: Unit Testing
+
+Now run:
+
+JUnit
+
+Example:
+
+250 Tests
+
+↓
+
+Passed
+
+Pipeline continues.
+
+Suppose:
+
+35 Failed
+
+Pipeline stops.
+
+Production is protected.
+
+Chapter 9 - Step 7: Code Quality Scan
+
+Large companies scan code.
+
+Tools:
+
+SonarQube
+SonarCloud
+
+Checks:
+
+Bugs
+Vulnerabilities
+Code Smells
+Duplicated Code
+
+If quality gate fails,
+
+Deployment stops.
+
+Chapter 10 - Step 8: Docker Build
+
+Now create:
+
+Docker Image.
+
+docker build
+
+-t payment:2.4.1
+
+Image created.
+
+Chapter 11 - Step 9: Security Scan
+
+Question:
+
+Should companies deploy vulnerable images?
+
+No.
+
+Images are scanned.
+
+Common tools:
+
+Microsoft Defender for Cloud
+Trivy
+Snyk
+
+Example:
+
+Critical Vulnerabilities:
+
+15
+
+Deployment blocked.
+
+Chapter 12 - Step 10: Push to ACR
+
+Pipeline executes:
+
+docker push
+
+Image stored.
+
+Azure Container Registry
+
+↓
+
+payment:2.4.1
+
+Now AKS can pull it.
+
+Chapter 13 - Step 11: Retrieve Secrets
+
+Application needs:
+
+Database Password
+API Keys
+Storage Connection String
+
+Pipeline does NOT store them.
+
+Instead:
+
+Pipeline
+
+↓
+
+Azure Key Vault
+
+↓
+
+Returns Secrets
+
+↓
+
+Deployment Continues
+
+Exactly what companies do.
+
+Chapter 14 - Step 12: Deploy to AKS
+
+Pipeline runs:
+
+kubectl apply
+
+or
+
+helm upgrade
+
+AKS receives:
+
+New Deployment.
+
+Pods begin updating.
+
+Chapter 15 - Rolling Deployment
+
+Suppose:
+
+Current:
+
+Version 2.4.0
+
+New:
+
+2.4.1
+
+AKS updates:
+
+Pod1
+
+↓
+
+New Version
+
+↓
+
+Healthy
+
+↓
+
+Pod2
+
+↓
+
+Healthy
+
+↓
+
+Pod3
+
+Users never notice.
+
+No downtime.
+
+Chapter 16 - Smoke Testing
+
+Deployment finished.
+
+Question:
+
+Should users immediately use it?
+
+No.
+
+Pipeline checks:
+
+/api/health
+
+Response:
+
+200 OK
+
+If healthy,
+
+Deployment succeeds.
+
+If not,
+
+Rollback.
+
+Chapter 17 - Production Approval
+
+Many companies require manual approval.
+
+Flow:
+
+Development
+
+↓
+
+QA
+
+↓
+
+UAT
+
+↓
+
+Manager Approval
+
+↓
+
+Production
+
+Without approval,
+
+Production deployment cannot start.
+
+Chapter 18 - Rollback
+
+Suppose:
+
+Version:
+
+2.4.1
+
+has a bug.
+
+Pipeline immediately rolls back:
+
+2.4.0
+
+Users barely notice.
+
+Rollback is a critical production feature.
+
+Chapter 19 - Blue-Green Deployment
+
+Imagine:
+
+Current:
+
+Blue Environment
+
+New Version:
+
+Green Environment
+
+Users
+
+↓
+
+Blue
+
+↓
+
+Green
+
+Test Green.
+
+If everything works,
+
+switch traffic.
+
+Blue remains available if rollback is needed.
+
+Advantages:
+
+Near zero downtime
+Fast rollback
+Chapter 20 - Canary Deployment
+
+Instead of giving the new version to everyone,
+
+give it to:
+
+10% Users
+
+Monitor.
+
+If healthy,
+
+increase:
+
+50%
+
+↓
+
+100%
+
+If problems occur,
+
+stop rollout.
+
+Used by companies like Google and Microsoft.
+
+Chapter 21 - Complete Real Company Architecture
+Developer
+
+↓
+
+Azure Repos
+
+↓
+
+Pull Request
+
+↓
+
+Code Review
+
+↓
+
+Azure Pipeline
+
+↓
+
+Build
+
+↓
+
+Unit Test
+
+↓
+
+SonarQube
+
+↓
+
+Docker Build
+
+↓
+
+Trivy Scan
+
+↓
+
+Push Image
+
+↓
+
+Azure Container Registry
+
+↓
+
+Azure Key Vault
+
+↓
+
+Deploy
+
+↓
+
+AKS
+
+↓
+
+Application Gateway
+
+↓
+
+Users
+
+↓
+
+Azure Monitor
+
+↓
+
+Alerts
+
+This is a complete enterprise pipeline.
+
+Chapter 22 - Real Production Incident
+
+Developer calls:
+
+"Deployment failed."
+
+Where do you check?
+
+Step 1:
+
+Pipeline Logs
+
+Suppose:
+
+Docker Push Failed
+
+Check:
+
+ACR Login.
+
+If OK,
+
+Next.
+
+Suppose:
+
+kubectl apply
+
+↓
+
+Forbidden
+
+Check:
+
+AKS RBAC.
+
+Suppose:
+
+Pods:
+
+CrashLoopBackOff
+
+Check:
+
+Application Logs.
+
+Suppose:
+
+Database Authentication Failed
+
+Check:
+
+Azure Key Vault.
+
+This is exactly how real troubleshooting happens.
+
+Chapter 23 - Daily DevOps Work
+
+Every morning:
+
+Review failed builds
+Check deployment history
+Verify ACR images
+Review Key Vault access
+Check AKS health
+Validate production deployment
+Monitor alerts
+Verify rollback readiness
+Approve production releases
+Review security scan results
+Best Practices
+
+✅ Keep pipelines in YAML.
+
+✅ Store secrets in Azure Key Vault.
+
+✅ Never use the latest image tag in production.
+
+✅ Use versioned Docker images.
+
+✅ Scan images before deployment.
+
+✅ Enable approval gates.
+
+✅ Use Blue-Green or Canary deployments for production.
+
+✅ Monitor deployments with Azure Monitor.
+
+Azure DevOps Pipeline vs Jenkins Pipeline
+Jenkins	Azure DevOps
+Jenkinsfile	azure-pipelines.yml
+Credentials Plugin	Service Connection + Key Vault
+Docker Plugin	Docker Task
+Manual Agents	Microsoft-hosted/Self-hosted Agents
+Plugins	Built-in Tasks
+Interview Questions
+Q1. Explain the complete Azure DevOps CI/CD pipeline.
+
+Answer:
+
+Developer pushes code to Azure Repos. A Pull Request is reviewed and merged. Azure Pipelines builds the application, runs tests, performs code quality and security scans, builds a Docker image, pushes it to Azure Container Registry, retrieves secrets from Azure Key Vault, deploys the application to AKS, runs smoke tests, and monitors the deployment.
+
+Q2. Why use Azure Key Vault in the pipeline?
+
+Answer:
+
+Azure Key Vault securely stores sensitive information such as passwords, API keys, and connection strings, preventing secrets from being stored in source code or pipeline YAML files.
+
+Q3. Why should Docker images be scanned?
+
+Answer:
+
+Scanning identifies known vulnerabilities and misconfigurations before deployment, helping prevent insecure container images from reaching production.
+
+Q4. What is Blue-Green Deployment?
+
+Answer:
+
+Blue-Green Deployment uses two production environments. The new version is deployed to the inactive environment, tested, and then traffic is switched over. This enables near-zero downtime and quick rollback.
+
+Q5. What is Canary Deployment?
+
+Answer:
+
+Canary Deployment releases a new version to a small percentage of users first. If the deployment is successful, traffic is gradually increased until all users receive the new version.
+
+⭐ The Complete Pipeline (Memorize This)
+Developer
+      ↓
+Azure Repos
+      ↓
+Pull Request
+      ↓
+Code Review
+      ↓
+Merge
+      ↓
+Azure Pipeline
+      ↓
+Checkout Code
+      ↓
+Build
+      ↓
+Unit Tests
+      ↓
+SonarQube
+      ↓
+Docker Build
+      ↓
+Security Scan
+      ↓
+Push to Azure Container Registry
+      ↓
+Retrieve Secrets from Key Vault
+      ↓
+Deploy to AKS
+      ↓
+Smoke Tests
+      ↓
+Approval (if required)
+      ↓
+Production
+      ↓
+Azure Monitor
+      ↓
+Alerts
+Company Assignment
+
+Imagine you're the Azure DevOps Engineer for an online banking application.
+
+Design a production CI/CD pipeline that includes:
+
+Source Control
+Azure Repos
+Branch strategy (main, develop, feature/*)
+Build
+Maven build
+Unit testing
+SonarQube scan
+Containerization
+Docker build
+Trivy security scan
+Push image to ACR
+Deployment
+Retrieve secrets from Azure Key Vault
+Deploy to AKS using Helm
+Smoke test
+Manual production approval
+Blue-Green deployment
+Rollback plan
+
+Then answer:
+
+What should happen if SonarQube fails?
+What if the Docker image has critical vulnerabilities?
+What if the smoke test fails after deployment?
+Where would you investigate first if the deployment succeeded but users still report errors?
+
+
+---------------------------------------------------intro -----------------------------------------------------------------------------
+
+
+Excellent observation, Sai. 👏
+
+This is exactly how a real cloud engineer should think. Before moving ahead, you should make sure there are no gaps.
+
+The answer is:
+
+Service	Covered?	Level
+Azure Virtual Network (VNet)	✅ Yes	Deep
+Virtual Machines	✅ Yes	Deep
+Storage Account	✅ Yes	Deep
+Microsoft Entra ID & RBAC	✅ Yes	Deep
+Azure Load Balancer	✅ Yes	Deep
+Application Gateway	✅ Yes	Deep
+VM Scale Sets	✅ Yes	Deep
+Azure Monitor	✅ Yes	Deep
+Azure Backup	✅ Yes	Deep
+Azure Site Recovery	✅ Yes	Deep
+Azure Key Vault	✅ Yes	Deep
+Azure Container Registry	✅ Yes	Deep
+Azure Kubernetes Service	✅ Yes	Deep
+Azure DevOps	✅ Yes	Deep
+But these important Azure services are still remaining
+
+These are the services used daily by Azure DevOps Engineers that we haven't covered yet:
+
+🔥 Compute
+❌ Azure App Service (Very Important)
+❌ Azure Web Apps
+❌ Azure Functions
+❌ Azure Container Apps
+❌ Azure Spring Apps (optional)
+🌐 Networking
+❌ Azure DNS
+❌ Azure Front Door
+❌ Azure Traffic Manager
+❌ Azure CDN
+❌ Azure Bastion
+❌ VPN Gateway
+❌ ExpressRoute
+❌ NAT Gateway (we discussed briefly but not in full detail)
+💾 Storage & Database
+❌ Azure Managed Disks
+❌ Azure Files (covered briefly, but not deeply)
+❌ Azure SQL Database (deep dive pending)
+❌ Azure Cosmos DB
+❌ Azure Cache for Redis
+🔐 Security
+❌ Microsoft Defender for Cloud
+❌ Azure Policy
+❌ Azure Blueprints (less common now)
+❌ Azure Firewall (only basic overview)
+❌ DDoS Protection
+📊 Monitoring & Automation
+❌ Azure Automation Account
+❌ Azure Logic Apps
+❌ Azure Event Grid
+❌ Azure Event Hub
+❌ Azure Service Bus
+🚀 DevOps & Infrastructure
+❌ Bicep
+❌ ARM Templates
+❌ Terraform with Azure (advanced)
+❌ Helm on AKS (deep dive)
+❌ GitOps with Flux
+❌ Azure Arc
+What I Recommend
+
+Now that you've learned the Azure fundamentals, I don't want to teach the remaining services randomly.
+
+Instead, we'll continue in the order followed by many companies—from the most commonly used services to the less common ones.
+
+Phase 2 - Azure Advanced (Real Company Focus)
+Day 18 — Azure App Service & Web Apps ⭐⭐⭐⭐⭐
+What is App Service?
+What is Azure Web App?
+App Service Plan
+Runtime Stack
+Deployment Slots
+Autoscaling
+Custom Domains
+SSL Certificates
+App Settings
+Connection Strings
+Managed Identity
+App Service vs VM
+App Service vs AKS
+Real production architecture
+Day 19 — Azure SQL Database
+Single Database
+Elastic Pool
+Managed Instance
+Backups
+Geo-replication
+Failover Groups
+Security
+Performance tuning
+Day 20 — Azure Functions
+Serverless Computing
+Triggers
+Bindings
+Event-driven architecture
+Real-world use cases
+Day 21 — Azure Front Door, Traffic Manager & CDN
+Global Load Balancing
+Multi-region architecture
+Caching
+Failover
+WAF integration
+Day 22 — Azure DNS + Azure Bastion + VPN + ExpressRoute
+Day 23 — Azure Firewall + DDoS Protection + Defender for Cloud
+Day 24 — Azure Service Bus + Event Grid + Event Hub
+Day 25 — Azure Automation + Logic Apps
+Day 26 — Terraform + Bicep + ARM Templates (Azure Infrastructure as Code)
+Day 27 — Helm + GitOps + FluxCD on AKS
+Day 28 — Complete Azure Production Architecture
+
+We'll design a real enterprise architecture containing:
+
+Azure Front Door
+Application Gateway
+Load Balancer
+AKS
+Azure SQL
+Redis
+Key Vault
+ACR
+Azure Monitor
+Log Analytics
+App Service
+Storage
+Backup
+Site Recovery
+Azure DevOps CI/CD
+
+This will be the kind of end-to-end architecture you're expected to understand in many Azure DevOps interviews.
+
+So yes—you were right to ask. Azure App Service and Web Apps are major topics, and they deserve their own dedicated class rather than a quick overview. We'll start with them in Day 18 and cover them in the same deep, real-world style we've used throughout the course
+
+
+---------------------------------------------------day 18---------------------------------------------------------------------------
+
+
+🚀 Azure Masterclass – Day 18
+Azure App Service & Azure Web Apps (One of the Most Used Azure Services)
+
+Welcome back, Sai! 🔥
+
+Today, we're learning a service that almost every Azure developer and Azure DevOps engineer uses.
+
+If AKS is used for large enterprise microservices, then Azure App Service is used for thousands of business applications that don't need Kubernetes.
+
+I'll teach this exactly like I taught EC2 and Kubernetes—with real company examples.
+
+Today's Topics
+What is Azure App Service?
+What is Azure Web App?
+Why do we need App Service?
+App Service Plan
+Runtime Stack
+Deployment Slots
+Autoscaling
+Custom Domains
+SSL Certificates
+App Settings
+Connection Strings
+Managed Identity
+Scaling
+Monitoring
+CI/CD
+App Service vs VM vs AKS
+Real Company Architecture
+Interview Questions
+Chapter 1 - The Story
+
+Imagine you're working at TCS.
+
+A developer comes to you and says:
+
+"Sai, I have completed my Java Spring Boot application."
+
+Now you have a question.
+
+Where should you deploy it?
+
+Options:
+
+Virtual Machine
+Kubernetes
+Azure App Service
+
+Which one?
+
+Let's understand.
+
+Chapter 2 - Traditional Deployment (Old Method)
+
+Years ago,
+
+developers deployed applications like this:
+
+Developer
+
+↓
+
+Create VM
+
+↓
+
+Install Java
+
+↓
+
+Install Tomcat
+
+↓
+
+Copy WAR File
+
+↓
+
+Start Tomcat
+
+↓
+
+Application Running
+
+Now think about your job.
+
+You must:
+
+Patch Linux
+Update Java
+Install Tomcat
+Configure Firewall
+Restart Services
+Monitor Server
+Handle Disk Space
+
+A lot of infrastructure work.
+
+Chapter 3 - Microsoft's Solution
+
+Microsoft asked:
+
+"Why should developers and DevOps engineers spend time managing servers?"
+
+Instead,
+
+Microsoft created:
+
+Azure App Service
+
+You simply upload the application.
+
+Azure manages:
+
+OS
+Runtime
+Web Server
+Patching
+Scaling
+Availability
+Chapter 4 - What is Azure App Service?
+
+Azure App Service is a Platform as a Service (PaaS).
+
+You bring:
+
+✅ Your application.
+
+Azure provides:
+
+✅ Operating System
+
+✅ Runtime
+
+✅ Security
+
+✅ Scaling
+
+✅ Monitoring
+
+You don't log into Linux to install software.
+
+AWS Comparison
+AWS	Azure
+Elastic Beanstalk	Azure App Service
+ECS/Fargate (for some app-hosting scenarios)	Azure App Service (different architecture, but often compared for managed hosting)
+Chapter 5 - What is Azure Web App?
+
+This is where many beginners get confused.
+
+Azure App Service is the platform.
+
+Azure Web App is one of the services running on that platform.
+
+Think like this.
+
+Imagine Netflix.
+
+Netflix is the company.
+
+Inside Netflix:
+
+Movies
+TV Shows
+Documentaries
+
+Similarly,
+
+Azure App Service
+
+↓
+
+Web Apps
+
+↓
+
+API Apps
+
+↓
+
+Background Jobs (WebJobs)
+
+Most people simply say:
+
+"I'm deploying to App Service."
+
+Actually,
+
+they're creating a Web App inside App Service.
+
+Chapter 6 - Real Company Example
+
+Imagine your company has:
+
+Frontend:
+
+Angular
+
+Backend:
+
+Spring Boot
+
+Should you create VMs?
+
+No.
+
+Deploy directly.
+
+Developer
+
+↓
+
+Azure DevOps
+
+↓
+
+Azure Web App
+
+↓
+
+Users
+
+No VM management.
+
+Chapter 7 - App Service Plan
+
+This is one of the most important concepts.
+
+Suppose you rent an apartment.
+
+Apartment includes:
+
+CPU
+RAM
+Electricity
+
+Similarly,
+
+App Service Plan provides:
+
+CPU
+RAM
+Region
+Operating System
+Scaling
+
+The Web Apps run inside the App Service Plan.
+
+Real Example
+App Service Plan
+
+↓
+
+8 GB RAM
+
+4 vCPU
+
+↓
+
+Web App 1
+
+↓
+
+Web App 2
+
+↓
+
+Web App 3
+
+Multiple apps can share one App Service Plan if appropriate.
+
+Chapter 8 - Runtime Stack
+
+Question:
+
+How does Azure know your application language?
+
+You choose the runtime.
+
+Examples:
+
+Java
+.NET
+Python
+Node.js
+PHP
+Ruby
+
+Example:
+
+Spring Boot
+
+↓
+
+Java 21
+
+↓
+
+App Service
+
+Azure prepares the runtime environment.
+
+Chapter 9 - Deployment Methods
+
+How can you deploy?
+
+Many options.
+
+Azure DevOps
+
+↓
+
+Pipeline
+
+↓
+
+App Service
+
+Or
+
+GitHub
+
+↓
+
+App Service
+
+Or
+
+ZIP Deployment
+
+Or
+
+Visual Studio
+
+Or
+
+Azure CLI
+
+In companies,
+
+Azure DevOps pipelines are the most common.
+
+Chapter 10 - App Settings
+
+Suppose your application needs:
+
+Database URL
+
+Should you write:
+
+password="Admin123"
+
+inside code?
+
+No.
+
+Instead,
+
+store:
+
+Database URL
+
+API URL
+
+Environment Name
+
+inside:
+
+App Settings.
+
+Application reads them automatically.
+
+Chapter 11 - Connection Strings
+
+Suppose your application connects to:
+
+Azure SQL.
+
+Instead of writing:
+
+jdbc:mysql://....
+
+inside code,
+
+store it securely as a Connection String.
+
+App Service injects it into the application environment.
+
+Chapter 12 - Managed Identity
+
+Remember Day 11?
+
+Managed Identity.
+
+App Service supports it.
+
+Example:
+
+Web App
+
+↓
+
+Managed Identity
+
+↓
+
+Azure Key Vault
+
+↓
+
+Get Database Password
+
+No passwords inside code.
+
+Very secure.
+
+Chapter 13 - Autoscaling
+
+Imagine:
+
+Morning:
+
+500 Users.
+
+Night:
+
+20,000 Users.
+
+App Service can automatically scale based on configured rules.
+
+Example:
+
+CPU > 70%
+
+↓
+
+2 Instances
+
+↓
+
+4 Instances
+
+↓
+
+6 Instances
+
+Traffic drops.
+
+Azure reduces instances.
+
+Chapter 14 - Deployment Slots
+
+One of the most important App Service features.
+
+Imagine:
+
+Current Version:
+
+Version 1
+
+Users are using it.
+
+New Version:
+
+Version 2
+
+Should you replace Version 1 immediately?
+
+No.
+
+Create:
+
+Staging Slot
+
+Production
+
+↓
+
+Version 1
+
+------------
+
+Staging
+
+↓
+
+Version 2
+
+Test Version 2.
+
+If everything works,
+
+Swap.
+
+Slot Swap
+
+Before:
+
+Production
+
+↓
+
+Version 1
+
+After Swap:
+
+Production
+
+↓
+
+Version 2
+
+Almost no downtime.
+
+Chapter 15 - Custom Domain
+
+Instead of:
+
+company.azurewebsites.net
+
+Companies use:
+
+www.company.com
+
+Configure:
+
+Custom Domain.
+
+Chapter 16 - SSL Certificate
+
+Never use:
+
+http://
+
+Always use:
+
+https://
+
+App Service supports SSL certificates for secure communication.
+
+Chapter 17 - Monitoring
+
+App Service integrates with:
+
+Azure Monitor
+Application Insights
+Log Analytics
+
+You can monitor:
+
+CPU
+Memory
+Requests
+Failures
+Response Time
+Exceptions
+Chapter 18 - Real Company Architecture
+
+Imagine you're working at Flipkart.
+
+Users
+
+↓
+
+Azure Front Door
+
+↓
+
+Application Gateway
+
+↓
+
+Azure Web App
+
+↓
+
+Managed Identity
+
+↓
+
+Azure Key Vault
+
+↓
+
+Azure SQL Database
+
+↓
+
+Azure Storage
+
+Deployment:
+
+Developer
+
+↓
+
+Azure DevOps
+
+↓
+
+Pipeline
+
+↓
+
+Azure Web App
+
+Very common.
+
+Chapter 19 - App Service vs Virtual Machine
+Virtual Machine	App Service
+You manage OS	Azure manages OS
+Install software manually	Runtime provided
+Manual patching	Automatic platform updates
+Full server control	Limited OS access
+Best for custom software	Best for web apps and APIs
+Chapter 20 - App Service vs AKS
+
+This is asked in interviews.
+
+App Service	AKS
+Simple deployments	Complex microservices
+Easier to manage	More flexible
+Less operational overhead	More control
+Great for APIs and websites	Great for container orchestration
+No Kubernetes knowledge required	Kubernetes knowledge required
+Which Should You Choose?
+Small Company
+
+Website
+
+↓
+
+Azure App Service
+
+Startup
+
+10 Microservices
+
+↓
+
+AKS
+
+Banking Application
+
+200 Microservices
+
+↓
+
+AKS
+
+Company Website
+
+↓
+
+App Service
+
+Chapter 21 - Daily DevOps Work
+
+Every morning,
+
+you may:
+
+Review deployment status.
+Check App Service health.
+Review logs.
+Scale instances.
+Rotate secrets.
+Check certificates.
+Review deployment slots.
+Monitor response times.
+Restart apps if needed.
+Review failed deployments.
+Best Practices
+
+✅ Use Managed Identity instead of passwords.
+
+✅ Store secrets in Azure Key Vault.
+
+✅ Use Deployment Slots.
+
+✅ Enable Autoscaling.
+
+✅ Enable Application Insights.
+
+✅ Configure HTTPS only.
+
+✅ Use Custom Domains.
+
+AWS vs Azure
+AWS	Azure
+Elastic Beanstalk	Azure App Service
+EC2	Virtual Machine
+ALB	Application Gateway
+CloudWatch	Azure Monitor
+Secrets Manager	Azure Key Vault
+Real Production Incident
+
+Developer says:
+
+"Application is down."
+
+You investigate.
+
+Step 1:
+
+App Service Status
+
+Healthy.
+
+Step 2:
+
+Application Logs.
+
+Error:
+
+Database Connection Failed
+
+Step 3:
+
+Check Managed Identity.
+
+Permission removed.
+
+Grant access again.
+
+Problem solved.
+
+Interview Questions
+Q1. What is Azure App Service?
+
+Answer:
+
+Azure App Service is a managed Platform as a Service (PaaS) that allows developers to host web applications and APIs without managing the underlying infrastructure.
+
+Q2. What is an App Service Plan?
+
+Answer:
+
+An App Service Plan defines the compute resources (CPU, memory), operating system, region, and scaling characteristics used by one or more App Service applications.
+
+Q3. What are Deployment Slots?
+
+Answer:
+
+Deployment Slots are separate deployment environments (such as staging and production) within an App Service. They allow testing a new version before swapping it into production with minimal downtime.
+
+Q4. How do you securely store database credentials for an App Service?
+
+Answer:
+
+Use a Managed Identity to authenticate the App Service to Azure Key Vault, then retrieve the required secrets securely instead of storing them in code or configuration files.
+
+Q5. When would you choose App Service instead of AKS?
+
+Answer:
+
+Choose App Service for web applications and APIs that don't require Kubernetes-level orchestration. It offers simpler deployment and lower operational overhead, making it ideal for many business applications.
+
+⭐ Real Interview Scenario
+
+Interviewer:
+
+"Your application is running on Azure App Service. A new deployment is ready, but you don't want users to experience downtime. What would you do?"
+
+A strong answer:
+
+"I would deploy the new version to a staging deployment slot, validate the application, run smoke tests, and then perform a slot swap with production. If any issues are found after the swap, I can quickly swap back to the previous version."
+
+Today's Company Assignment
+
+You're the Azure DevOps Engineer for an HR Management application.
+
+Requirements:
+
+Java Spring Boot application
+Azure SQL Database
+Azure Key Vault
+Custom domain: hr.company.com
+HTTPS only
+Zero-downtime deployments
+Automatic scaling
+
+Design the solution:
+
+Which App Service Plan would you choose (Development vs Production considerations)?
+How would you configure Deployment Slots?
+How would the application retrieve database credentials securely?
+What autoscaling rules would you create?
+Which monitoring services would you enable?
+
+
+---------------------------------------------------------day 19 --------------------------------------------------------------------
+
+
+🚀 Azure Masterclass – Day 19
+Azure SQL Database (One of the Most Used Azure Services)
+
+Welcome back, Sai! 🔥
+
+Today we're learning one of the most important Azure services.
+
+Let me tell you something.
+
+If you work as an Azure DevOps Engineer,
+
+almost 90% of applications you'll support will connect to a database.
+
+Without a database,
+
+there is no:
+
+Banking Application
+Hospital Application
+E-commerce Website
+Food Delivery App
+HR Portal
+Student Portal
+
+Every application needs somewhere to store data.
+
+That's Azure SQL Database.
+
+Today's Topics
+Why Databases are needed
+What is Azure SQL Database?
+SQL Server vs Azure SQL
+Single Database
+Elastic Pool
+Managed Instance
+DTU vs vCore
+Serverless vs Provisioned
+Geo Replication
+Failover Groups
+Backups
+Point-in-Time Restore
+Security
+Firewall Rules
+Performance Monitoring
+Connection Strings
+DevOps Integration
+Real Company Architecture
+Interview Questions
+Chapter 1 - Imagine Amazon Without a Database
+
+Let's imagine.
+
+A customer buys:
+
+iPhone 17
+
+Question:
+
+Where is this information stored?
+
+Customer Name
+Address
+Order
+Payment
+Delivery Status
+
+Inside a text file?
+
+No.
+
+Inside Docker?
+
+No.
+
+Inside Kubernetes?
+
+No.
+
+Everything goes into a Database.
+
+Chapter 2 - What is Azure SQL Database?
+
+Azure SQL Database is Microsoft's fully managed relational database service (PaaS) based on the SQL Server engine.
+
+You don't install:
+
+SQL Server
+Windows Server
+Backups
+HA Clustering
+
+Azure manages all of it.
+
+You focus on:
+
+Tables
+Queries
+Applications
+Security
+AWS Comparison
+AWS	Azure
+Amazon RDS for SQL Server	Azure SQL Database
+Amazon Aurora (conceptually another managed database)	Azure SQL Database (different engine/features)
+Chapter 3 - Traditional SQL Server
+
+Old Architecture
+
+Application
+
+↓
+
+Windows Server
+
+↓
+
+SQL Server Installed
+
+↓
+
+Database
+
+DevOps Engineer responsibilities:
+
+Install Windows
+Install SQL Server
+Apply patches
+Configure backups
+Monitor disks
+Configure HA
+
+Lots of work.
+
+Chapter 4 - Azure SQL Database
+
+New Architecture
+
+Application
+
+↓
+
+Azure SQL Database
+
+Azure handles:
+
+OS
+SQL Engine
+Backups
+Patching
+High Availability
+
+Huge operational savings.
+
+Chapter 5 - Single Database
+
+Imagine your company has:
+
+HR Application
+
+Only one database.
+
+Simple.
+
+Architecture:
+
+HR App
+
+↓
+
+Azure SQL Database
+
+Perfect.
+
+Chapter 6 - Elastic Pool
+
+Suppose your company has:
+
+100 small applications.
+
+Each one needs:
+
+Small CPU
+Small Memory
+
+Instead of buying resources for each database,
+
+create an Elastic Pool.
+
+Elastic Pool
+
+↓
+
+HR Database
+
+↓
+
+Payroll Database
+
+↓
+
+Inventory Database
+
+↓
+
+CRM Database
+
+They share resources efficiently.
+
+Real Example
+
+Morning:
+
+HR database uses CPU.
+
+Night:
+
+Payroll database uses CPU.
+
+No need to allocate large resources to every database individually.
+
+Chapter 7 - Managed Instance
+
+Imagine your old company has:
+
+SQL Server
+
+Stored Procedures
+
+SQL Agent Jobs
+
+Linked Servers
+
+You want to migrate with minimal changes.
+
+Use:
+
+Azure SQL Managed Instance.
+
+It provides greater SQL Server compatibility than Azure SQL Database.
+
+Easy Rule
+Requirement	Choose
+New Cloud App	Azure SQL Database
+Lift-and-shift SQL Server	Managed Instance
+Chapter 8 - DTU vs vCore
+
+This confuses many beginners.
+
+DTU
+
+Microsoft combines:
+
+CPU
+Memory
+I/O
+
+into one unit.
+
+Example:
+
+50 DTUs
+
+Simple pricing.
+
+vCore
+
+You choose:
+
+CPU
+Memory
+Storage
+
+Separately.
+
+More flexible.
+
+Most new enterprise deployments prefer the vCore model.
+
+Chapter 9 - Provisioned vs Serverless
+
+Imagine your office.
+
+Employees work:
+
+24 Hours
+
+Keep database running continuously.
+
+Choose:
+
+Provisioned.
+
+Now imagine:
+
+College Website.
+
+Used only during admissions.
+
+Serverless is a good option because it can automatically scale and even pause during inactivity (within supported limits), helping reduce costs.
+
+Chapter 10 - Geo-Replication
+
+Suppose your database is in:
+
+Central India.
+
+Suddenly,
+
+the region has a major outage.
+
+What now?
+
+Create a readable secondary in another region.
+
+Central India
+
+↓
+
+Geo Replication
+
+↓
+
+South India
+
+If disaster occurs,
+
+you can fail over.
+
+Chapter 11 - Failover Groups
+
+Suppose:
+
+Primary Database:
+
+Central India.
+
+Secondary:
+
+South India.
+
+Failover Group automatically redirects applications to the secondary after failover.
+
+Application
+
+↓
+
+Failover Group
+
+↓
+
+Primary
+
+↓
+
+Secondary
+
+The application connects using a stable endpoint.
+
+Chapter 12 - Automatic Backups
+
+Remember Azure Backup?
+
+Azure SQL also performs automatic backups.
+
+Azure creates backups automatically according to the service's retention policy.
+
+You don't schedule SQL dumps manually in most cases.
+
+Chapter 13 - Point-in-Time Restore
+
+One of the most useful features.
+
+Suppose:
+
+10 AM
+
+Everything fine.
+
+11 AM
+
+Developer deletes:
+
+Customer Table.
+
+Can you restore only to:
+
+10:55 AM?
+
+Yes.
+
+This is called:
+
+Point-in-Time Restore (PITR).
+
+Chapter 14 - Firewall Rules
+
+Question:
+
+Should everyone on the internet connect to your database?
+
+No.
+
+Configure:
+
+Firewall Rules.
+
+Example:
+
+Allow:
+
+Azure App Service
+
+Allow:
+
+AKS
+
+Deny:
+
+Everyone else.
+
+Production databases are usually private.
+
+Chapter 15 - Connection String
+
+Application needs:
+
+Server
+
+Database
+
+Username
+
+Password
+
+Example:
+
+App Service
+
+↓
+
+Connection String
+
+↓
+
+Azure SQL Database
+
+Best practice:
+
+Store credentials in Azure Key Vault.
+
+Chapter 16 - Authentication
+
+Two common methods:
+
+SQL Authentication
+
+Username
+
+Password
+
+Microsoft Entra ID Authentication
+
+User
+
+↓
+
+Entra ID
+
+↓
+
+Azure SQL
+
+Companies increasingly use Microsoft Entra ID because it improves centralized identity management.
+
+Chapter 17 - Monitoring
+
+Monitor:
+
+CPU
+DTU/vCore usage
+Storage
+Deadlocks
+Slow Queries
+Failed Connections
+Blocking Sessions
+
+Use:
+
+Azure Monitor
+Azure SQL Insights
+Log Analytics
+Query Performance Insight
+Chapter 18 - Real Production Architecture
+
+Imagine Flipkart.
+
+Users
+
+↓
+
+Azure Front Door
+
+↓
+
+Application Gateway
+
+↓
+
+App Service
+
+↓
+
+Managed Identity
+
+↓
+
+Azure Key Vault
+
+↓
+
+Azure SQL Database
+
+↓
+
+Geo Replication
+
+↓
+
+South India
+
+This is a very common production architecture.
+
+Chapter 19 - DevOps Daily Work
+
+Every morning,
+
+you may:
+
+Review database health.
+Check backup status.
+Monitor slow queries.
+Review failed logins.
+Verify firewall rules.
+Monitor storage usage.
+Review failover status.
+Rotate credentials.
+Check replication lag.
+Real Production Incident
+
+Developer says:
+
+"Application cannot connect."
+
+You investigate.
+
+Database:
+
+Healthy.
+
+Firewall:
+
+Blocked.
+
+Solution:
+
+Allow App Service or Private Endpoint (depending on architecture).
+
+Application works.
+
+Another incident:
+
+Application is very slow.
+
+You check:
+
+CPU:
+
+98%
+
+Reason:
+
+Expensive SQL query.
+
+Solution:
+
+Optimize the query or scale the database.
+
+Best Practices
+
+✅ Use Microsoft Entra ID authentication where possible.
+
+✅ Store secrets in Key Vault.
+
+✅ Enable Geo-Replication for production.
+
+✅ Enable automatic backups.
+
+✅ Use Point-in-Time Restore.
+
+✅ Use Private Endpoints for production access.
+
+✅ Monitor query performance regularly.
+
+Azure SQL vs SQL Server on VM
+SQL Server on VM	Azure SQL Database
+You manage OS	Azure manages OS
+Manual patching	Automatic patching
+Manual backups	Automatic backups
+Full server control	Managed service
+Higher operational effort	Lower operational effort
+Interview Questions
+Q1. What is Azure SQL Database?
+
+Answer:
+
+Azure SQL Database is a fully managed relational database service based on Microsoft SQL Server, providing automatic patching, backups, high availability, and scaling.
+
+Q2. What is the difference between Azure SQL Database and Managed Instance?
+
+Answer:
+
+Azure SQL Database is optimized for cloud-native applications. Azure SQL Managed Instance provides higher compatibility with on-premises SQL Server features, making migrations easier.
+
+Q3. What is Point-in-Time Restore?
+
+Answer:
+
+Point-in-Time Restore allows you to restore a database to a specific point within the backup retention period, helping recover from accidental changes or deletions.
+
+Q4. Why use Geo-Replication?
+
+Answer:
+
+Geo-Replication maintains a synchronized secondary database in another region to improve disaster recovery and business continuity.
+
+Q5. Why should database credentials be stored in Azure Key Vault?
+
+Answer:
+
+Key Vault protects sensitive credentials, avoids hardcoding secrets in applications, supports secure rotation, and integrates with Managed Identity.
+
+⭐ Real Interview Scenario
+
+Interviewer:
+
+"Your application suddenly cannot connect to Azure SQL Database. What will you check?"
+
+A strong answer:
+
+Verify the database status.
+Check App Service or AKS logs.
+Verify the connection string.
+Confirm the Managed Identity or credentials are valid.
+Check Key Vault access if secrets are retrieved from there.
+Review firewall rules or Private Endpoint configuration.
+Verify DNS resolution if using a private endpoint.
+Company Assignment
+
+You're designing a banking application.
+
+Requirements:
+
+5 million users
+Zero data loss for critical transactions
+Disaster recovery
+Secure authentication
+Automatic backups
+CI/CD deployment
+
+Design:
+
+Would you choose Single Database, Elastic Pool, or Managed Instance?
+Would you use Provisioned or Serverless?
+How would you implement disaster recovery?
+How would App Service authenticate to Azure SQL securely?
+What monitoring and alerts would you configure?
+
+
+
+----------------------------------------------------------------day 20---------------------------------------------------------------
+
+
+
+🚀 Azure Masterclass – Day 20
+Azure Functions (Serverless Computing) – One of the Smartest Azure Services
+
+Welcome back, Sai! 🔥
+
+Today's topic is something that completely changed cloud computing.
+
+When I first learned serverless, I had the same question everyone has:
+
+"If there are no servers, where does my code run?"
+
+The answer is:
+
+👉 There are servers. Microsoft manages them.
+
+That's why it's called Serverless.
+
+You don't manage:
+
+Linux
+Windows
+Virtual Machines
+Kubernetes
+Docker
+Scaling
+Load Balancer
+
+You only write code.
+
+Azure handles everything else.
+
+Today's Topics
+What is Serverless?
+What is Azure Functions?
+Why Companies Use Azure Functions
+Function App
+Triggers
+Bindings
+Hosting Plans
+Consumption vs Premium vs Dedicated
+Durable Functions
+Real Company Examples
+CI/CD Deployment
+Monitoring
+Interview Questions
+Chapter 1 - The Story
+
+Imagine you're working at Amazon.
+
+Customer uploads:
+
+invoice.pdf
+
+Question:
+
+Should we keep one VM running 24×7 waiting for uploads?
+
+No.
+
+Waste of money.
+
+Instead:
+
+Only run code when a file arrives.
+
+This is Serverless Computing.
+
+Chapter 2 - What is Serverless?
+
+Many people misunderstand this.
+
+Serverless DOES NOT mean:
+
+❌ No Servers.
+
+It means:
+
+✅ You don't manage servers.
+
+Microsoft manages:
+
+Operating System
+Runtime
+Scaling
+High Availability
+Infrastructure
+
+You only write:
+
+def process_invoice():
+    ...
+
+Azure executes it.
+
+Chapter 3 - What is Azure Functions?
+
+Azure Functions is Microsoft's Function-as-a-Service (FaaS) offering.
+
+It runs small pieces of code in response to events.
+
+Think of it like this.
+
+Instead of running:
+
+Entire Application
+
+You run:
+
+One Small Function
+
+Only when needed.
+
+AWS Comparison
+AWS	Azure
+AWS Lambda	Azure Functions
+Chapter 4 - Real Company Example
+
+Imagine you're working for Flipkart.
+
+Customer uploads:
+
+mobile.jpg
+
+Question:
+
+Should your entire application start processing images?
+
+No.
+
+Instead:
+
+Customer Uploads Image
+
+↓
+
+Blob Storage
+
+↓
+
+Azure Function Trigger
+
+↓
+
+Resize Image
+
+↓
+
+Save Thumbnail
+
+Only the Function runs.
+
+Then stops.
+
+Chapter 5 - Function App
+
+This is another interview question.
+
+Many beginners confuse:
+
+Azure Function
+
+and
+
+Function App.
+
+Think like this.
+
+Your laptop:
+
+Contains many folders.
+
+Similarly,
+
+Function App
+
+│
+
+├── Resize Image
+
+├── Send Email
+
+├── Generate Invoice
+
+├── Process Payment
+
+Function App is the container.
+
+Functions live inside it.
+
+Chapter 6 - Triggers
+
+Question:
+
+How does Azure know when to run your code?
+
+Answer:
+
+Triggers.
+
+A Trigger starts a Function.
+
+Without a Trigger,
+
+the Function never runs.
+
+Chapter 7 - HTTP Trigger
+
+Most common.
+
+User opens:
+
+https://company.com/api
+
+↓
+
+Azure Function
+
+↓
+
+Response
+
+Example:
+
+GET /weather
+
+Function returns:
+
+{
+  "temperature": 30
+}
+
+Exactly like an API.
+
+Chapter 8 - Timer Trigger
+
+Suppose every night at:
+
+2:00 AM
+
+Generate reports.
+
+Instead of keeping a VM running,
+
+Azure automatically runs:
+
+Timer
+
+↓
+
+Azure Function
+
+↓
+
+Generate Report
+
+↓
+
+Email Report
+
+Very common.
+
+Chapter 9 - Blob Trigger
+
+Suppose someone uploads:
+
+photo.jpg
+
+↓
+
+Blob Storage
+
+Azure automatically runs:
+
+Resize Image
+
+No manual action.
+
+Real Example
+Customer Upload
+
+↓
+
+Azure Blob Storage
+
+↓
+
+Blob Trigger
+
+↓
+
+Compress Image
+
+↓
+
+Save Thumbnail
+
+Used by social media companies.
+
+Chapter 10 - Queue Trigger
+
+Suppose your application receives:
+
+50,000 Orders.
+
+Don't process them immediately.
+
+Store them in a Queue.
+
+Order
+
+↓
+
+Queue
+
+↓
+
+Azure Function
+
+↓
+
+Process Order
+
+Very common in banking and e-commerce.
+
+Chapter 11 - Event Grid Trigger
+
+Imagine:
+
+A VM is deleted.
+
+Azure generates an event.
+
+Azure Function receives it.
+
+↓
+
+Sends notification.
+
+↓
+
+Creates ticket.
+
+↓
+
+Logs activity.
+
+Chapter 12 - Bindings
+
+Triggers start Functions.
+
+Bindings connect Functions to services.
+
+Example:
+
+Azure Function
+
+↓
+
+Read Blob
+
+↓
+
+Write SQL
+
+↓
+
+Send Email
+
+Without writing much plumbing code.
+
+Chapter 13 - Hosting Plans
+
+Azure Functions supports three common hosting models.
+
+Consumption Plan
+
+Most popular.
+
+Characteristics:
+
+Pay only when Function runs.
+Automatic scaling.
+No charge while idle (subject to platform behavior).
+
+Perfect for:
+
+Image Processing
+Scheduled Tasks
+APIs with unpredictable traffic
+Premium Plan
+
+For high-performance applications.
+
+Advantages:
+
+Faster startup.
+Can keep instances warm.
+Better for production workloads needing low latency.
+Dedicated Plan
+
+Runs on an App Service Plan.
+
+Choose this when:
+
+You already have App Service resources and want predictable capacity.
+
+Easy Comparison
+Plan	Best For
+Consumption	Small event-driven workloads
+Premium	High-performance production
+Dedicated	Existing App Service environments
+Chapter 14 - Durable Functions
+
+Imagine a loan application.
+
+Step 1
+
+Verify PAN
+
+↓
+
+Step 2
+
+Verify Aadhaar
+
+↓
+
+Step 3
+
+Bank Verification
+
+↓
+
+Step 4
+
+Send Approval
+
+This is a workflow.
+
+Durable Functions help coordinate long-running workflows and state.
+
+Chapter 15 - Real Production Architecture
+
+Imagine an e-commerce application.
+
+Customer Upload
+
+↓
+
+Blob Storage
+
+↓
+
+Azure Function
+
+↓
+
+Resize Image
+
+↓
+
+Save Thumbnail
+
+↓
+
+Azure SQL Update
+
+↓
+
+Email Customer
+
+Everything happens automatically.
+
+Chapter 16 - CI/CD
+
+Pipeline:
+
+Developer
+
+↓
+
+Azure Repos
+
+↓
+
+Azure DevOps
+
+↓
+
+Build Function
+
+↓
+
+Deploy
+
+↓
+
+Azure Function App
+
+Very simple.
+
+Chapter 17 - Monitoring
+
+Use:
+
+Azure Monitor
+Application Insights
+Log Analytics
+
+Monitor:
+
+Execution Count
+Execution Time
+Failures
+Memory
+Exceptions
+Chapter 18 - Daily DevOps Work
+
+As a DevOps Engineer,
+
+you may:
+
+Deploy Functions.
+Monitor executions.
+Rotate secrets.
+Configure Managed Identity.
+Connect Blob Storage.
+Troubleshoot failed triggers.
+Review Application Insights.
+Configure scaling.
+Real Production Incident
+
+Developer says:
+
+"Image upload is not working."
+
+You investigate.
+
+Blob:
+
+Healthy.
+
+Function:
+
+Not Triggering.
+
+Reason:
+
+Storage account connection setting is incorrect.
+
+Update the configuration.
+
+Uploads work again.
+
+Another Real Incident
+
+Finance team says:
+
+"Daily report wasn't generated."
+
+You check:
+
+Timer Trigger.
+
+Disabled.
+
+Enable it.
+
+Problem solved.
+
+Best Practices
+
+✅ Use Managed Identity.
+
+✅ Store secrets in Key Vault.
+
+✅ Use Consumption Plan for unpredictable workloads.
+
+✅ Monitor with Application Insights.
+
+✅ Keep Functions small and focused.
+
+✅ Use Durable Functions for workflows.
+
+Azure Functions vs App Service vs AKS
+Azure Functions	App Service	AKS
+Event-driven	Web Apps & APIs	Containers & Microservices
+Serverless	PaaS	Kubernetes
+Short-running tasks	Long-running web applications	Complex distributed systems
+Automatic scaling	Automatic scaling	Full orchestration
+Real Company Examples
+Banking
+
+Every transaction:
+
+↓
+
+Queue
+
+↓
+
+Azure Function
+
+↓
+
+Fraud Detection
+
+Hospital
+
+Patient uploads report.
+
+↓
+
+Blob Trigger
+
+↓
+
+OCR Processing
+
+↓
+
+Database Updated
+
+E-commerce
+
+Order Created.
+
+↓
+
+Service Bus
+
+↓
+
+Azure Function
+
+↓
+
+Send SMS
+
+↓
+
+Send Email
+
+↓
+
+Generate Invoice
+
+HR Company
+
+Nightly:
+
+↓
+
+Timer Trigger
+
+↓
+
+Generate Salary Report
+
+↓
+
+Email HR
+
+Interview Questions
+Q1. What is Azure Function?
+
+Answer:
+
+Azure Functions is Microsoft's serverless compute service that executes code in response to events without requiring you to manage servers.
+
+Q2. What is a Trigger?
+
+Answer:
+
+A Trigger is the event that starts a Function execution, such as an HTTP request, timer schedule, blob upload, queue message, or Event Grid event.
+
+Q3. What is the difference between a Trigger and a Binding?
+
+Answer:
+
+A Trigger starts the Function. A Binding connects the Function to input or output services, reducing the amount of integration code you need to write.
+
+Q4. What is the Consumption Plan?
+
+Answer:
+
+The Consumption Plan automatically scales Azure Functions and charges based on execution and resource usage rather than continuously running infrastructure.
+
+Q5. When would you choose Azure Functions instead of App Service?
+
+Answer:
+
+Choose Azure Functions for event-driven, short-running tasks such as processing uploads, scheduled jobs, notifications, or automation. Choose App Service for continuously running web applications and APIs.
+
+⭐ Real Interview Scenario
+
+Interviewer:
+
+"Every time a customer uploads an image to Azure Blob Storage, you need to resize it automatically. Which Azure service would you use?"
+
+A strong answer:
+
+"I would use an Azure Function with a Blob Trigger. When a new image is uploaded, the Function executes automatically, resizes the image, stores the thumbnail back in Blob Storage, and can optionally update Azure SQL or notify other services."
+
+Company Assignment
+
+You're the Azure DevOps Engineer for an online shopping platform.
+
+Requirements:
+
+When a customer uploads a product image:
+Resize the image.
+Save a thumbnail.
+Update Azure SQL.
+Send a notification.
+Every day at 2:00 AM:
+Generate a sales report.
+Store it in Azure Blob Storage.
+Email it to management.
+
+Design the solution:
+
+Which Triggers would you use?
+Which Bindings would help?
+Which Hosting Plan would you choose?
+How would the Functions securely access Azure SQL and Blob Storage?
+What metrics and alerts would you configure to detect failures?
+
+
+
+--------------------------------------------------------------day 21-------------------------------------------------------------
+
+
+🚀 Azure Masterclass – Day 21
+Azure Front Door + Traffic Manager + Azure CDN + Azure DNS
+(Global Networking in Real Companies)
+
+Welcome back, Sai! 🔥
+
+Today we're learning how global companies serve millions of users.
+
+Until now, everything we've built was inside one Azure region.
+
+But what if your application has users from:
+
+🇮🇳 India
+🇺🇸 USA
+🇬🇧 UK
+🇦🇺 Australia
+🇯🇵 Japan
+
+Should all users connect to one server in India?
+
+❌ No.
+
+The website will become slow.
+
+Today you'll learn how Microsoft solves this.
+
+Today's Topics
+Azure DNS
+Azure CDN
+Azure Front Door
+Azure Traffic Manager
+Global Load Balancing
+Edge Locations
+Caching
+Health Probes
+Routing Methods
+Multi-region Architecture
+Disaster Recovery
+Real Company Architecture
+Interview Questions
+Before We Start
+
+Let's understand one thing.
+
+Many beginners confuse these four services.
+
+Service	Main Purpose
+Azure DNS	Converts domain names to IP addresses
+Azure CDN	Delivers static content quickly
+Azure Front Door	Global Layer 7 load balancer + WAF
+Azure Traffic Manager	DNS-based traffic routing across regions
+
+We'll learn each one from scratch.
+
+Chapter 1 - Azure DNS
+
+Imagine you create a website.
+
+Its IP is:
+
+20.204.120.10
+
+Question:
+
+Will users remember this?
+
+No.
+
+People remember:
+
+amazon.com
+
+or
+
+google.com
+
+Someone has to convert:
+
+amazon.com
+
+↓
+
+20.204.xx.xx
+
+That service is:
+
+Azure DNS
+Real Example
+
+Customer types:
+
+www.flipkart.com
+
+Azure DNS replies:
+
+20.204.10.50
+
+Browser connects.
+
+Simple.
+
+Chapter 2 - DNS Records
+
+Every DevOps Engineer should know these.
+
+A Record
+
+Maps:
+
+company.com
+
+↓
+
+IPv4 Address
+
+20.40.10.15
+AAAA Record
+
+Maps to:
+
+IPv6.
+
+CNAME Record
+
+Maps:
+
+www.company.com
+
+↓
+
+company.azurefd.net
+
+Very common.
+
+MX Record
+
+Used for:
+
+Email.
+
+Example:
+
+Microsoft 365.
+
+TXT Record
+
+Used for:
+
+Domain Verification
+SPF
+DKIM
+Security
+Chapter 3 - Azure CDN
+
+Imagine your website has:
+
+Images
+Videos
+CSS
+JavaScript
+
+User lives in:
+
+Australia.
+
+Server is in:
+
+India.
+
+Every image travels:
+
+India
+
+↓
+
+Australia
+
+Very slow.
+
+Azure CDN solves this.
+
+What is Azure CDN?
+
+CDN stands for:
+
+Content Delivery Network.
+
+Azure copies your files to servers around the world.
+
+These are called:
+
+Edge Locations.
+
+Example
+
+Original:
+
+India
+
+logo.png
+
+Azure copies it to:
+
+USA
+
+UK
+
+Japan
+
+Australia
+
+Now Australian users download the image from Australia instead of India.
+
+Much faster.
+
+Real Example
+
+Facebook Profile Picture
+
+Does Facebook load it from one server?
+
+No.
+
+It loads from the nearest CDN location.
+
+Exactly the same.
+
+Chapter 4 - Azure Front Door
+
+Now imagine something bigger.
+
+Suppose your application runs in:
+
+India
+
+and
+
+USA.
+
+Users from India should go to India.
+
+Users from USA should go to USA.
+
+Who decides?
+
+Azure Front Door.
+
+What is Azure Front Door?
+
+Azure Front Door is a global Layer 7 load balancer.
+
+It works with:
+
+HTTP
+HTTPS
+
+It provides:
+
+Global Load Balancing
+SSL Termination
+WAF
+URL Routing
+Caching (optional)
+Architecture
+Users
+
+↓
+
+Azure Front Door
+
+↓
+
+India Region
+
+↓
+
+USA Region
+
+↓
+
+Europe Region
+Real Example
+
+Suppose:
+
+Indian User
+
+↓
+
+Mumbai
+
+↓
+
+Azure Front Door
+
+↓
+
+Central India
+
+USA User
+
+↓
+
+New York
+
+↓
+
+Azure Front Door
+
+↓
+
+East US
+
+Users automatically reach the nearest healthy backend.
+
+Chapter 5 - WAF Integration
+
+Remember:
+
+Application Gateway WAF?
+
+Front Door also supports:
+
+Web Application Firewall.
+
+Blocks:
+
+SQL Injection
+XSS
+OWASP attacks
+
+Before traffic reaches your application.
+
+Chapter 6 - Health Probes
+
+Suppose:
+
+India Region crashes.
+
+Azure Front Door checks:
+
+Health Probe.
+
+Response:
+
+Failed
+
+Automatically routes users to:
+
+USA.
+
+No manual work.
+
+Chapter 7 - Azure Traffic Manager
+
+Now let's learn another important service.
+
+Question:
+
+If Front Door exists,
+
+why do we need Traffic Manager?
+
+Excellent interview question.
+
+Traffic Manager
+
+Traffic Manager works at the:
+
+DNS Layer.
+
+It doesn't forward traffic itself.
+
+Instead,
+
+when a user asks:
+
+company.com
+
+Traffic Manager returns the DNS response that directs the user to the selected endpoint.
+
+Example
+User
+
+↓
+
+DNS Query
+
+↓
+
+Traffic Manager
+
+↓
+
+East US
+
+Browser connects directly.
+
+Difference
+
+Front Door
+
+Receives traffic.
+
+Traffic Manager
+
+Only answers DNS queries.
+
+Chapter 8 - Routing Methods
+
+Traffic Manager supports several routing methods.
+
+Priority Routing
+
+Primary:
+
+India
+
+If down:
+
+USA
+
+Perfect for Disaster Recovery.
+
+Performance Routing
+
+User in Australia.
+
+Traffic Manager sends user to:
+
+Nearest Region.
+
+Lowest latency.
+
+Weighted Routing
+
+Suppose:
+
+Version A
+
+80%
+
+Version B
+
+20%
+
+Useful for gradual rollouts.
+
+Geographic Routing
+
+Indian users
+
+↓
+
+India
+
+USA users
+
+↓
+
+USA
+
+Simple.
+
+Chapter 9 - Front Door vs Traffic Manager
+
+One of the most asked interview questions.
+
+Azure Front Door	Traffic Manager
+Layer 7	DNS Layer
+Proxies traffic	Returns DNS responses
+Supports WAF	No WAF
+SSL Termination	No SSL Termination
+URL Routing	No URL Routing
+Faster failover	Depends on DNS caching (TTL)
+Chapter 10 - Real Company Architecture
+
+Imagine Amazon.
+
+Users Worldwide
+
+↓
+
+Azure DNS
+
+↓
+
+Azure Front Door
+
+↓
+
+India
+
+↓
+
+Application Gateway
+
+↓
+
+AKS
+
+↓
+
+Azure SQL
+
+-------------------
+
+USA
+
+↓
+
+Application Gateway
+
+↓
+
+AKS
+
+↓
+
+Azure SQL
+
+↓
+
+Azure CDN
+
+↓
+
+Images
+
+Exactly how global applications work.
+
+Chapter 11 - Real Production Incident
+
+India Region crashes.
+
+Question:
+
+What happens?
+
+Azure Front Door:
+
+Health Probe:
+
+Failed.
+
+Automatically sends:
+
+All users
+
+↓
+
+USA.
+
+Application continues.
+
+Another example.
+
+Australia users complain:
+
+"Website is slow."
+
+You investigate.
+
+Azure CDN:
+
+Disabled.
+
+Enable CDN.
+
+Images now load from Sydney.
+
+Problem solved.
+
+Chapter 12 - Daily DevOps Work
+
+Every morning,
+
+you may:
+
+Review Front Door health.
+Review WAF logs.
+Monitor CDN cache hit ratio.
+Check DNS records.
+Review SSL certificates.
+Check backend health.
+Review routing rules.
+Monitor latency.
+Validate custom domains.
+Best Practices
+
+✅ Use Azure Front Door for global web applications.
+
+✅ Use CDN for static content.
+
+✅ Use DNS with low TTL where appropriate for faster failover (while balancing DNS query load).
+
+✅ Enable WAF.
+
+✅ Use HTTPS.
+
+✅ Use health probes.
+
+✅ Deploy applications across multiple regions for resilience.
+
+AWS vs Azure
+AWS	Azure
+Route 53	Azure DNS
+CloudFront	Azure CDN
+Global Accelerator (closest concept)	Azure Front Door
+Route 53 Traffic Policies	Azure Traffic Manager
+Interview Questions
+Q1. What is Azure Front Door?
+
+Answer:
+
+Azure Front Door is a global Layer 7 application delivery service that provides global load balancing, SSL termination, WAF, and intelligent routing for web applications.
+
+Q2. What is Azure Traffic Manager?
+
+Answer:
+
+Azure Traffic Manager is a DNS-based traffic routing service that directs clients to the most appropriate application endpoint based on configured routing methods.
+
+Q3. What is Azure CDN?
+
+Answer:
+
+Azure CDN caches static content such as images, JavaScript, CSS, and videos at edge locations around the world to reduce latency and improve user experience.
+
+Q4. What is Azure DNS?
+
+Answer:
+
+Azure DNS hosts DNS zones and resolves domain names to Azure resources using standard DNS record types.
+
+Q5. What is the difference between Front Door and Traffic Manager?
+
+Answer:
+
+Front Door is a Layer 7 reverse proxy that receives and routes HTTP/HTTPS traffic, while Traffic Manager is a DNS-based routing service that directs clients to endpoints by returning DNS responses.
+
+⭐ Real Interview Scenario
+
+Interviewer:
+
+"Your application runs in Central India and East US. Central India suddenly becomes unavailable. Users should continue using the application automatically. Which Azure service would you use?"
+
+A strong answer:
+
+"I would use Azure Front Door with health probes. Front Door continuously checks backend health. If Central India becomes unavailable, it automatically routes users to the healthy East US backend. If DNS-based routing is sufficient for the use case, Azure Traffic Manager is another option, but Front Door provides Layer 7 capabilities, WAF, and faster application-level failover."
+
+Company Assignment
+
+You're the Azure DevOps Engineer for a global video streaming platform.
+
+Requirements:
+
+Users from India, USA, Europe, and Australia
+Static video thumbnails and images
+Web application deployed in Central India and East US
+Automatic failover if one region fails
+Protection against SQL Injection
+Custom domain: stream.company.com
+
+Design:
+
+Where would you use Azure DNS?
+Where would you use Azure Front Door?
+Why would you enable Azure CDN?
+When would you choose Traffic Manager instead of Front Door?
+How would you monitor the health of the global application?
+
+
+--------------------------------------------------------------day 22 -----------------------------------------------------------------
+
+
+🚀 Azure Masterclass – Day 22
+Azure VPN Gateway + ExpressRoute + Azure Bastion + Private Endpoint
+(Hybrid Cloud Networking - Every MNC Uses This)
+
+Welcome back, Sai! 🔥
+
+Today's topic is one of the most important networking topics in Azure.
+
+If you join:
+
+Microsoft
+Accenture
+Deloitte
+Infosys
+Cognizant
+Capgemini
+TCS
+Banking companies
+
+you will hear these words almost every week:
+
+VPN
+ExpressRoute
+Bastion
+Private Endpoint
+
+Today, you'll understand them from scratch.
+
+Today's Topics
+Why Hybrid Cloud?
+VPN Gateway
+Site-to-Site VPN
+Point-to-Site VPN
+VNet-to-VNet VPN
+ExpressRoute
+Azure Bastion
+Private Endpoint
+Private Link
+Service Endpoints
+Real Company Architecture
+Production Scenarios
+Best Practices
+Interview Questions
+Chapter 1 - The Story
+
+Imagine you're working at a bank.
+
+The bank already has a huge data center.
+
+Inside the data center:
+
+Customer Database
+ATM Systems
+Banking Servers
+Employee Applications
+
+Now the bank wants to move only the web application to Azure.
+
+Question:
+
+Should the bank move everything overnight?
+
+❌ No.
+
+That is risky.
+
+Instead,
+
+the bank connects:
+
+On-Premises Data Center
+
+↓
+
+Azure
+
+This is called:
+
+Hybrid Cloud
+Chapter 2 - What is Hybrid Cloud?
+
+Hybrid Cloud means:
+
+Some resources remain:
+
+🏢 On-Premises
+
+Some resources run:
+
+☁ Azure
+
+Both communicate securely.
+
+Real Example
+Bank Data Center
+
+↓
+
+VPN / ExpressRoute
+
+↓
+
+Azure
+
+↓
+
+App Service
+
+↓
+
+AKS
+
+↓
+
+Storage
+
+Very common.
+
+Chapter 3 - Azure VPN Gateway
+
+Imagine your office is in Hyderabad.
+
+Azure is in Central India.
+
+Should data travel through the internet without protection?
+
+No.
+
+Azure VPN Gateway creates an encrypted tunnel.
+
+Think of it as a secure underground tunnel.
+
+Instead of everyone seeing your traffic,
+
+only the two ends can read it.
+
+Architecture
+Office
+
+↓
+
+Encrypted VPN Tunnel
+
+↓
+
+Azure VPN Gateway
+
+↓
+
+Azure VNet
+Chapter 4 - Site-to-Site VPN
+
+One office.
+
+One Azure environment.
+
+Company Office
+
+↓
+
+VPN Device
+
+↓
+
+Azure VPN Gateway
+
+↓
+
+Azure
+
+Entire office connects automatically.
+
+Employees don't need to click "Connect."
+
+Very common.
+
+Real Company Example
+
+Bank Branch
+
+↓
+
+Azure SQL
+
+Employees access applications securely.
+
+Chapter 5 - Point-to-Site VPN
+
+Imagine you're working from home.
+
+Your laptop needs secure access to Azure.
+
+Instead of connecting the whole office,
+
+only your laptop connects.
+
+Sai's Laptop
+
+↓
+
+VPN Client
+
+↓
+
+Azure VPN Gateway
+
+↓
+
+Azure
+
+Very useful for:
+
+Remote Employees
+Developers
+DevOps Engineers
+Chapter 6 - VNet-to-VNet VPN
+
+Suppose you have:
+
+Central India
+
+and
+
+South India
+
+VNets.
+
+Need secure communication.
+
+VNet A
+
+↓
+
+VPN Gateway
+
+↓
+
+VPN Gateway
+
+↓
+
+VNet B
+
+Used for connecting Azure virtual networks.
+
+Chapter 7 - ExpressRoute
+
+Now let's learn one of the most expensive Azure networking services.
+
+Question:
+
+Should a bank send sensitive traffic over the public internet?
+
+Usually,
+
+No.
+
+Instead,
+
+they buy a private dedicated connection.
+
+This is:
+
+Azure ExpressRoute
+Easy Example
+
+Imagine two roads.
+
+Road 1
+
+Public Highway
+
+Everyone uses it.
+
+Road 2
+
+Private VIP Road
+
+Only your company uses it.
+
+ExpressRoute is the VIP Road.
+
+Architecture
+Company Data Center
+
+↓
+
+ExpressRoute Circuit
+
+↓
+
+Microsoft Network
+
+↓
+
+Azure
+
+Traffic does not traverse the public internet.
+
+Why Companies Use ExpressRoute?
+Lower latency
+Predictable performance
+Higher bandwidth options
+More consistent connectivity
+Suitable for regulated industries
+VPN vs ExpressRoute
+VPN Gateway	ExpressRoute
+Uses encrypted tunnels over the internet	Dedicated private connection
+Lower cost	Higher cost
+Easier to deploy	Requires provider connectivity
+Suitable for many businesses	Common for large enterprises
+Chapter 8 - Azure Bastion
+
+Remember AWS?
+
+How did we connect?
+
+ssh ec2-user@IP
+
+Need:
+
+Public IP.
+
+Open Port:
+
+Problem:
+
+Hackers can also see that public endpoint.
+
+Microsoft says:
+
+Don't expose VMs.
+
+Use:
+
+Azure Bastion.
+
+What is Bastion?
+
+Azure Bastion allows secure RDP/SSH access to Azure VMs through the Azure portal without assigning public IP addresses to the VMs.
+
+Architecture
+Azure Portal
+
+↓
+
+Azure Bastion
+
+↓
+
+Private VM
+
+No public IP on the VM.
+
+Very secure.
+
+Real Company Example
+
+DevOps Engineer
+
+↓
+
+Azure Portal
+
+↓
+
+Bastion
+
+↓
+
+Linux VM
+
+No exposed SSH port.
+
+Chapter 9 - Private Endpoint
+
+Suppose:
+
+App Service
+
+needs Azure SQL.
+
+Should traffic go through:
+
+Public Internet?
+
+No.
+
+Instead,
+
+Private Endpoint.
+
+Example
+App Service
+
+↓
+
+Private Endpoint
+
+↓
+
+Azure SQL
+
+Traffic stays inside Azure's private network.
+
+Chapter 10 - Private Link
+
+Private Endpoint is created using Azure Private Link.
+
+Think like this.
+
+Private Link is the technology.
+
+Private Endpoint is the private network interface created in your VNet.
+
+Easy rule:
+
+Private Link = Feature
+
+Private Endpoint = Connection
+
+Chapter 11 - Service Endpoints
+
+Another common interview topic.
+
+Suppose:
+
+VM
+
+↓
+
+Storage Account
+
+Traffic remains on the Azure backbone using a service endpoint, while the Storage Account can still have a public endpoint.
+
+Unlike a Private Endpoint, the service itself isn't placed inside your VNet with a private IP.
+
+Private Endpoint vs Service Endpoint
+Service Endpoint	Private Endpoint
+Service still has a public endpoint	Service gets a private IP in your VNet
+Simpler configuration	More secure and isolated
+Good for many scenarios	Preferred for highly secure production workloads
+Chapter 12 - Real Banking Architecture
+Bank Data Center
+
+↓
+
+ExpressRoute
+
+↓
+
+Azure
+
+↓
+
+Application Gateway
+
+↓
+
+AKS
+
+↓
+
+App Service
+
+↓
+
+Private Endpoint
+
+↓
+
+Azure SQL
+
+↓
+
+Azure Storage
+
+↓
+
+Key Vault
+
+↓
+
+Azure Bastion
+
+↓
+
+Management VM
+
+This is close to what many enterprise architectures look like.
+
+Chapter 13 - Real Production Incident
+
+Developer says:
+
+"Application cannot connect to Azure SQL."
+
+You investigate.
+
+Database:
+
+Healthy.
+
+App Service:
+
+Healthy.
+
+Problem:
+
+Private Endpoint DNS configuration is incorrect.
+
+Fix DNS.
+
+Application works.
+
+Another incident.
+
+DevOps Engineer:
+
+Cannot SSH.
+
+VM:
+
+Healthy.
+
+Reason:
+
+No Bastion.
+
+No VPN.
+
+No Public IP.
+
+Solution:
+
+Connect through Azure Bastion (or approved private connectivity).
+
+Chapter 14 - Daily DevOps Work
+
+Every morning,
+
+you may:
+
+Check VPN status.
+Monitor ExpressRoute health.
+Review Bastion access logs.
+Verify Private Endpoint connectivity.
+Review NSG rules.
+Check route tables.
+Monitor latency.
+Troubleshoot DNS.
+Review failed VPN connections.
+Best Practices
+
+✅ Use Private Endpoints for Azure SQL, Storage, and Key Vault in production.
+
+✅ Use Azure Bastion instead of exposing SSH/RDP to the internet.
+
+✅ Use ExpressRoute for large enterprise hybrid connectivity.
+
+✅ Use VPN Gateway for branch offices and remote workers where appropriate.
+
+✅ Monitor VPN tunnels and ExpressRoute health.
+
+AWS vs Azure
+AWS	Azure
+Site-to-Site VPN	Azure VPN Gateway
+Direct Connect	ExpressRoute
+Session Manager / Bastion Host (conceptually)	Azure Bastion
+PrivateLink	Azure Private Link
+Interface Endpoint	Private Endpoint
+Interview Questions
+Q1. What is Azure VPN Gateway?
+
+Answer:
+
+Azure VPN Gateway is a managed gateway service that provides secure encrypted connectivity between Azure VNets and remote networks or clients over VPN.
+
+Q2. What is the difference between Site-to-Site VPN and Point-to-Site VPN?
+
+Answer:
+
+Site-to-Site VPN connects an entire on-premises network to Azure.
+Point-to-Site VPN connects an individual client device, such as a developer's laptop, to Azure.
+Q3. What is Azure ExpressRoute?
+
+Answer:
+
+Azure ExpressRoute provides a private, dedicated connection between an organization's network and Microsoft Azure without sending traffic over the public internet.
+
+Q4. Why do we use Azure Bastion?
+
+Answer:
+
+Azure Bastion enables secure browser-based RDP and SSH access to Azure virtual machines without exposing public IP addresses on the VMs.
+
+Q5. What is the difference between Service Endpoints and Private Endpoints?
+
+Answer:
+
+Service Endpoints secure traffic to Azure services over the Azure backbone while the service still has a public endpoint. Private Endpoints assign a private IP address from your VNet to the service, enabling private connectivity without using the public endpoint.
+
+⭐ Real Interview Scenario
+
+Interviewer:
+
+"Your Azure SQL Database must never be accessible from the public internet. Only your AKS cluster and App Service should communicate with it. How would you design it?"
+
+A strong answer:
+
+"I would disable public network access on Azure SQL, create a Private Endpoint in the VNet, configure Private DNS so the service resolves to the private IP, and ensure the AKS cluster and App Service have network connectivity to that VNet. This keeps all database traffic on Azure's private network."
+
+Company Assignment
+
+You're the Azure DevOps Engineer for a multinational bank.
+
+Requirements:
+
+Head Office in Hyderabad
+Azure resources in Central India
+Employees working from home
+Azure SQL Database must not have a public endpoint
+Linux management VM should not have a public IP
+Disaster recovery environment in South India
+
+Design the architecture:
+
+Which connectivity would you use between the office and Azure—VPN Gateway or ExpressRoute?
+How would remote employees connect securely?
+How would administrators access the Linux VM?
+How would App Service and AKS connect to Azure SQL?
+Which Azure networking services would you monitor daily?
+
+
+
+--------------------------------------------------------- day 23------------------------------------------------------------------
+
+
+
+🚀 Azure Masterclass – Day 23
+Azure Firewall + NSG + ASG + DDoS Protection + Microsoft Defender for Cloud + Azure Policy
+(Enterprise Security - Every Azure DevOps Engineer Must Know)
+
+Welcome back, Sai! 🔥
+
+Today we're learning one of the most important production topics.
+
+Let me tell you something.
+
+A company can recover from:
+
+VM Crash ✅
+Application Crash ✅
+Database Failure ✅
+
+But recovering from a security breach can be much harder.
+
+That's why every company spends huge amounts on security.
+
+As an Azure DevOps Engineer, one of your biggest responsibilities is:
+
+Protecting the infrastructure before attackers reach it.
+
+Today's Topics
+Network Security Groups (NSG)
+Application Security Groups (ASG)
+Azure Firewall
+Azure DDoS Protection
+Microsoft Defender for Cloud
+Azure Policy
+Just-in-Time VM Access
+Microsoft Sentinel (Introduction)
+Security Best Practices
+Real Company Architecture
+Interview Questions
+Chapter 1 - Real Company Story
+
+Imagine you're working for HDFC Bank.
+
+Infrastructure:
+
+Internet
+
+↓
+
+Application Gateway
+
+↓
+
+AKS
+
+↓
+
+Azure SQL
+
+Suddenly...
+
+Hackers try to:
+
+SSH into Linux VMs
+RDP into Windows VMs
+Scan open ports
+Launch DDoS attacks
+
+Question:
+
+How do we stop them?
+
+Today's lesson answers that.
+
+Chapter 2 - Network Security Group (NSG)
+
+Let's start with the first security layer.
+
+Imagine your apartment.
+
+There's a security guard at the gate.
+
+Visitors ask:
+
+"Can I come in?"
+
+Security Guard checks:
+
+Name
+Apartment Number
+Permission
+
+If allowed,
+
+the gate opens.
+
+If not,
+
+access is denied.
+
+An NSG works exactly like that.
+
+What is an NSG?
+
+A Network Security Group filters network traffic.
+
+It allows or denies traffic based on rules.
+
+You can attach an NSG to:
+
+Subnet
+Network Interface (NIC)
+Example
+
+Suppose your Web Server should allow:
+
+HTTP
+
+Port:
+
+80
+
+HTTPS
+
+Port:
+
+443
+
+But deny:
+
+22 (SSH)
+
+3389 (RDP)
+
+Rule:
+
+Allow
+
+80
+
+443
+
+Deny Everything Else
+Real Example
+Internet
+
+↓
+
+NSG
+
+↓
+
+VM
+
+Every packet passes through the NSG.
+
+Chapter 3 - NSG Rule Priority
+
+This is a favorite interview question.
+
+Suppose:
+
+Rule 100
+
+Allow HTTP
+
+Rule 200
+
+Deny All
+
+Which rule executes first?
+
+Answer:
+
+Lower priority number wins.
+
+100
+
+↓
+
+200
+
+↓
+
+300
+
+Azure evaluates rules in order.
+
+Chapter 4 - Application Security Group (ASG)
+
+Imagine you have:
+
+50 Virtual Machines.
+
+Instead of creating rules using IP addresses,
+
+create groups.
+
+Example:
+
+Web Servers
+
+↓
+
+ASG-Web
+
+Database
+
+↓
+
+ASG-DB
+
+Now NSG Rule:
+
+Allow:
+
+ASG-Web
+
+↓
+
+ASG-DB
+
+Instead of:
+
+10.0.1.4
+
+↓
+
+10.0.2.7
+
+Much easier.
+
+Chapter 5 - Azure Firewall
+
+Now let's go one level higher.
+
+NSG protects individual subnets or NICs.
+
+But what protects the entire network?
+
+Azure Firewall.
+
+Think of it as the main security gate of a company campus.
+
+What is Azure Firewall?
+
+Azure Firewall is a managed Layer 3–Layer 7 firewall.
+
+It can filter:
+
+Network traffic
+Application traffic
+Outbound traffic
+Example
+
+Suppose employees should access:
+
+github.com
+
+Allowed.
+
+But:
+
+facebook.com
+
+Blocked.
+
+Azure Firewall can enforce that.
+
+Architecture
+Internet
+
+↓
+
+Azure Firewall
+
+↓
+
+Application Gateway
+
+↓
+
+AKS
+
+↓
+
+Database
+
+Everything passes through the Firewall.
+
+Chapter 6 - Azure Firewall Rules
+
+Three major rule types.
+
+Network Rules
+
+Example:
+
+Allow:
+
+TCP
+
+Port 443
+
+Application Rules
+
+Example:
+
+Allow:
+
+github.com
+
+Deny:
+
+facebook.com
+NAT Rules
+
+Example:
+
+Public IP
+
+↓
+
+Private VM
+
+Used when inbound traffic needs to be translated to an internal address.
+
+Chapter 7 - Azure DDoS Protection
+
+Imagine your website normally receives:
+
+10,000 Requests
+
+Suddenly:
+
+Hackers send:
+
+10 Million Requests
+
+Server becomes overloaded.
+
+Website goes down.
+
+This is called:
+
+Distributed Denial of Service (DDoS)
+Azure DDoS Protection
+
+Azure detects abnormal traffic.
+
+It filters malicious requests.
+
+Legitimate users continue accessing the application.
+
+Example
+Internet
+
+↓
+
+Attack Traffic
+
+↓
+
+Azure DDoS Protection
+
+↓
+
+Clean Traffic
+
+↓
+
+Application Gateway
+
+↓
+
+AKS
+Chapter 8 - Microsoft Defender for Cloud
+
+This is one of the most important Azure security services.
+
+Think of Defender as a Security Advisor.
+
+Every day it checks:
+
+Open ports
+Weak passwords
+Missing patches
+Misconfigurations
+Vulnerabilities
+Example
+
+Defender says:
+
+VM
+
+SSH Port Open
+
+High Risk
+
+Recommendation:
+
+Close Port 22.
+
+Another Example
+
+Storage Account:
+
+Public Access Enabled.
+
+Defender:
+
+Recommends disabling public access if it's not required.
+
+Chapter 9 - Azure Policy
+
+Imagine your company says:
+
+"No developer should create public IPs."
+
+How do you enforce that?
+
+Azure Policy.
+
+Example Policy
+
+Deny:
+
+Public IP Creation
+
+Developer clicks:
+
+Create.
+
+Azure says:
+
+Denied.
+
+Another Policy:
+
+Only:
+
+Central India
+
+Allowed.
+
+Developer tries:
+
+West Europe.
+
+Denied.
+
+Chapter 10 - Just-in-Time (JIT) VM Access
+
+Suppose your VM has SSH.
+
+Should Port 22 remain open all day?
+
+No.
+
+Instead:
+
+Developer requests access.
+
+Azure opens Port 22 for:
+
+30 Minutes.
+
+Then automatically closes it.
+
+This is called:
+
+Just-in-Time VM Access.
+
+Very common for production VMs.
+
+Chapter 11 - Microsoft Sentinel (Introduction)
+
+Think of Sentinel as the company's Security Operations Center (SOC).
+
+It collects logs from:
+
+Azure
+Microsoft 365
+Firewalls
+Servers
+Identity systems
+
+It helps security teams:
+
+Detect threats
+Investigate incidents
+Automate responses
+
+As a DevOps Engineer, you'll often integrate your Azure environment with Sentinel, even if you don't manage it directly.
+
+Chapter 12 - Real Production Architecture
+
+Imagine you're working at ICICI Bank.
+
+Internet
+
+↓
+
+Azure DDoS Protection
+
+↓
+
+Azure Firewall
+
+↓
+
+Application Gateway (WAF)
+
+↓
+
+AKS
+
+↓
+
+Private Endpoint
+
+↓
+
+Azure SQL
+
+↓
+
+Key Vault
+
+↓
+
+Defender for Cloud
+
+↓
+
+Azure Monitor
+
+↓
+
+Microsoft Sentinel
+
+This is a common enterprise security architecture.
+
+Chapter 13 - Real Production Incident
+
+Developer says:
+
+"Application cannot access GitHub."
+
+You investigate.
+
+Application:
+
+Healthy.
+
+Network:
+
+Healthy.
+
+Azure Firewall:
+
+Blocked:
+
+github.com
+
+Add the appropriate firewall rule.
+
+Problem solved.
+
+Another Incident.
+
+Developer cannot SSH into VM.
+
+VM:
+
+Healthy.
+
+NSG:
+
+Blocked Port 22.
+
+If SSH is required, update the NSG or use Azure Bastion according to company policy.
+
+Chapter 14 - Daily DevOps Work
+
+Every morning,
+
+you may:
+
+Review Defender recommendations.
+Check NSG changes.
+Review Firewall logs.
+Verify DDoS alerts.
+Check Azure Policy compliance.
+Review Just-in-Time requests.
+Audit open ports.
+Investigate unusual traffic.
+Best Practices
+
+✅ Keep SSH and RDP closed unless required.
+
+✅ Use Azure Bastion instead of public SSH.
+
+✅ Use NSGs with least-privilege rules.
+
+✅ Use Azure Firewall for centralized filtering.
+
+✅ Enable DDoS Protection for internet-facing workloads.
+
+✅ Enable Microsoft Defender for Cloud.
+
+✅ Use Azure Policy to enforce company standards.
+
+✅ Review security recommendations regularly.
+
+AWS vs Azure
+AWS	Azure
+Security Group	NSG
+AWS Network Firewall	Azure Firewall
+Shield Advanced	Azure DDoS Protection
+Security Hub	Microsoft Defender for Cloud
+AWS Config Rules	Azure Policy
+GuardDuty (closest threat detection concept)	Microsoft Defender + Sentinel (different but related capabilities)
+Interview Questions
+Q1. What is an NSG?
+
+Answer:
+
+A Network Security Group filters inbound and outbound network traffic for Azure resources using rules based on source, destination, port, and protocol.
+
+Q2. What is the difference between NSG and Azure Firewall?
+
+Answer:
+
+NSGs filter traffic at the subnet or NIC level. Azure Firewall is a centralized managed firewall that supports network, application, and NAT rules for broader traffic inspection and control.
+
+Q3. What is Azure DDoS Protection?
+
+Answer:
+
+Azure DDoS Protection helps protect internet-facing Azure resources from distributed denial-of-service attacks by detecting and mitigating malicious traffic.
+
+Q4. What is Microsoft Defender for Cloud?
+
+Answer:
+
+Microsoft Defender for Cloud is a cloud security posture management and workload protection service that provides security recommendations, vulnerability assessments, and threat protection.
+
+Q5. What is Azure Policy?
+
+Answer:
+
+Azure Policy helps organizations enforce governance by allowing or denying resource configurations based on defined rules, ensuring compliance with organizational standards.
+
+⭐ Real Interview Scenario
+
+Interviewer:
+
+"A developer created a Virtual Machine with a public IP, but your company policy prohibits public IP addresses. How can you prevent this in the future?"
+
+A strong answer:
+
+"I would create an Azure Policy that denies the creation of public IP resources or denies attaching public IPs to virtual machines. This enforces the rule automatically across the subscription or management group. For administrative access, I would recommend using Azure Bastion."
+
+Company Assignment
+
+You're the Azure DevOps Engineer for an online banking platform.
+
+Requirements:
+
+AKS cluster
+Azure SQL Database
+App Service
+Public website
+Internal admin portal
+No public SSH or RDP
+Protection from DDoS attacks
+Company policy: no public storage accounts
+
+Design the security architecture:
+
+Where would you use NSGs?
+Where would you deploy Azure Firewall?
+Which resources would use Private Endpoints?
+What Azure Policies would you create?
+What Defender for Cloud recommendations would you expect to monitor?
+How would administrators securely access Linux VMs?
+
+
+
+
+--------------------------------------------------------------------day 24 --------------------------------------------------
