@@ -1,0 +1,952 @@
+Lesson 1 - Dockerfile Style 1 (Python Application)
+
+Today we're going to peel the Dockerfile line by line until nothing is left hidden.
+
+First, what is a Dockerfile?
+
+Imagine you tell your mother:
+
+"Tomorrow morning make me tea."
+
+She asks:
+
+Which tea powder?
+How much sugar?
+How much milk?
+Which cup?
+
+You answer everything.
+
+Now she writes it on paper.
+
+Tomorrow she simply follows the paper.
+
+A Dockerfile is exactly that paper.
+
+It contains instructions for Docker to build an image.
+
+A Docker Image is like a recipe.
+
+A Docker Container is the actual cooked meal.
+
+Think like this:
+
+Recipe Book
+     ↓
+Dockerfile
+
+Cooking
+     ↓
+docker build
+
+Prepared Dish
+     ↓
+Docker Image
+
+Serving the Dish
+     ↓
+docker run
+
+Running Container
+Real Project Structure
+
+Suppose GitHub contains
+
+Python-App/
+
+app.py
+
+requirements.txt
+
+Dockerfile
+
+Inside app.py
+
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Hello DevOps"
+
+app.run(host="0.0.0.0",port=5000)
+
+requirements.txt
+
+flask
+
+Now Docker needs to know how to run this application.
+
+That's where Dockerfile comes.
+
+Dockerfile
+FROM python:3.12
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install -r requirements.txt
+
+COPY . .
+
+EXPOSE 5000
+
+CMD ["python","app.py"]
+
+Looks only 7 lines.
+
+But these 7 lines can generate 25 interview questions.
+
+Let's peel every line.
+
+Line 1
+FROM python:3.12
+What is FROM?
+
+FROM means
+
+"Start building from this base image."
+
+Imagine you want to build a house.
+
+Can you start from the roof?
+
+No.
+
+You need land first.
+
+FROM is that land.
+
+Everything you build sits on top of this image.
+
+Why python:3.12?
+
+Because our application is written in Python.
+
+Docker downloads an image that already contains:
+
+Linux operating system
+Python installed
+Python libraries
+pip package manager
+
+Without it, we'd have to install Python manually every time.
+
+What happens internally?
+
+When Docker sees
+
+FROM python:3.12
+
+It checks:
+
+Do I already have this image?
+
+YES
+↓
+
+Use it.
+
+NO
+↓
+
+Download it from Docker Hub.
+
+This is why the first build may take longer.
+
+Interview Question
+
+Q: Can a Dockerfile have multiple FROM statements?
+
+Answer: Yes. That's called a multi-stage build. It's used to build software in one stage and copy only the final output into a smaller runtime image.
+
+Line 2
+WORKDIR /app
+
+People usually say:
+
+"Sets the working directory."
+
+But what does that actually mean?
+
+Imagine you join a company.
+
+HR tells you:
+
+"Your desk is on Floor 5."
+
+Every day you go directly to Floor 5.
+
+You don't wander around the building.
+
+WORKDIR is your default workspace inside the container.
+
+Without it:
+
+/
+
+With it:
+
+/app
+
+Now every command runs inside /app unless you change it.
+
+Why not use the root directory?
+
+Because:
+
+It becomes messy.
+Files get scattered.
+It's harder to maintain.
+Many applications expect their own working directory.
+What if /app doesn't exist?
+
+Docker creates it automatically.
+
+No need to create it manually.
+
+Interview Question
+
+Q: Difference between WORKDIR and RUN cd /app?
+
+Answer:
+
+RUN cd /app changes the directory only for that single RUN command. The next instruction starts from the previous directory again.
+
+WORKDIR /app permanently sets the working directory for all following instructions.
+
+Line 3
+COPY requirements.txt .
+
+This line confuses many beginners.
+
+Let's decode it.
+
+COPY syntax is:
+
+COPY source destination
+
+Here:
+
+Source
+
+requirements.txt
+
+↓
+
+Destination
+
+.
+
+What is .?
+
+It means:
+
+"The current working directory."
+
+Our current working directory is:
+
+/app
+
+So this line copies:
+
+Host Machine
+
+requirements.txt
+
+↓
+
+Container
+
+/app/requirements.txt
+Why not copy everything?
+
+Good question.
+
+We could write:
+
+COPY . .
+
+But then every code change would force Docker to reinstall all Python packages.
+
+By copying requirements.txt first, Docker can reuse the cached layer if dependencies haven't changed, making builds much faster.
+
+Interview Question
+
+Q: Why copy requirements.txt separately before the application code?
+
+Answer: To take advantage of Docker layer caching. If only the application code changes, Docker can reuse the layer where dependencies were installed instead of installing them again.
+
+That's enough for today's lesson. We intentionally stopped after the first three instructions because understanding them deeply is more valuable than memorizing the entire file.
+
+Homework
+Create this project structure on your laptop.
+Write the Dockerfile exactly as shown.
+Explain these three instructions in your own words:
+FROM
+WORKDIR
+COPY
+Think about this interview question:
+Why is Docker layer caching important in CI/CD pipelines like Jenkins?
+
+In the next lesson, we'll continue with:
+
+RUN
+COPY . .
+EXPOSE
+CMD
+How Docker builds images layer by layer
+Docker cache visualization
+Real interview questions
+Common mistakes made by beginners and even experienced engineers
+Next 
+
+Excellent! Today we'll continue peeling the Dockerfile. By the end of this lesson, you'll understand what happens inside Docker—not just memorize commands.
+
+Dockerfile Masterclass - Lesson 2
+Understanding RUN, COPY, EXPOSE, CMD
+
+Our Dockerfile so far:
+
+FROM python:3.12
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install -r requirements.txt
+
+COPY . .
+
+EXPOSE 5000
+
+CMD ["python","app.py"]
+
+Today we'll peel the remaining four instructions.
+
+Line 4
+RUN pip install -r requirements.txt
+
+Most people say:
+
+"It installs the dependencies."
+
+That's correct, but let's understand why, when, and how.
+
+What is RUN?
+
+Imagine you are building a new office.
+
+Before employees can work, you need to:
+
+Install electricity
+Install computers
+Install tables
+Install chairs
+
+These are construction activities.
+
+Once the office is ready, employees come and work.
+
+RUN is like those construction activities.
+
+It executes a command while building the Docker image.
+
+Build Time vs Run Time
+
+This is one of the most common interview questions.
+
+Think of a restaurant.
+
+Build Time
+
+The chef prepares ingredients.
+
+Cuts vegetables
+Boils rice
+Makes curry
+
+Customers are not here yet.
+
+Everything is being prepared.
+
+This is Docker Image Build Time.
+
+Run Time
+
+Customer comes.
+
+Chef serves the food.
+
+No preparation now.
+
+Only serving.
+
+This is Container Run Time.
+
+Docker Example
+
+When you type
+
+docker build -t python-app .
+
+Docker executes
+
+RUN pip install -r requirements.txt
+
+only once while creating the image.
+
+After that, whenever someone runs
+
+docker run python-app
+
+Docker does not install the packages again.
+
+They are already inside the image.
+
+Why not install packages every time the container starts?
+
+Imagine 500 users start 500 containers.
+
+If every container installs Flask every time,
+
+Container 1
+↓
+
+Download Flask
+
+Container 2
+
+↓
+
+Download Flask
+
+Container 3
+
+↓
+
+Download Flask
+
+Internet becomes slow.
+
+Application starts slowly.
+
+Huge waste of time.
+
+Instead,
+
+Install once.
+
+Reuse forever.
+
+Interview Question
+Difference between RUN and CMD?
+
+RUN executes during image build.
+
+CMD executes when the container starts.
+
+Simple trick:
+
+RUN = Preparing the house
+
+CMD = Opening the house for living
+
+What actually happens?
+
+Docker creates another image layer.
+
+Before RUN
+
+Layer 1
+
+Python Image
+
+↓
+
+Layer 2
+
+/app
+
+↓
+
+requirements.txt
+
+After RUN
+
+Layer 4
+
+Flask Installed
+
+↓
+
+Layer 3
+
+requirements.txt
+
+↓
+
+Layer 2
+
+/app
+
+↓
+
+Layer 1
+
+Python
+
+Every RUN creates a new layer.
+
+Remember this sentence.
+
+Every RUN instruction creates a new Docker image layer.
+
+This is asked frequently in interviews.
+
+Line 5
+COPY . .
+
+Everyone remembers this command.
+
+Very few understand it.
+
+Let's peel it.
+
+COPY syntax
+
+COPY source destination
+
+Here,
+
+Source
+
+.
+
+means
+
+Current directory on your laptop.
+
+Destination
+
+.
+
+means
+
+Current WORKDIR inside container.
+
+Since
+
+WORKDIR /app
+
+already exists,
+
+Docker copies everything into
+
+/app
+
+Imagine your project.
+
+Python-App/
+
+app.py
+
+requirements.txt
+
+Dockerfile
+
+config.py
+
+database.py
+
+templates/
+
+static/
+
+Docker copies all of these.
+
+Inside container
+
+/app
+
+app.py
+
+requirements.txt
+
+Dockerfile
+
+config.py
+
+database.py
+
+templates
+
+static
+
+Everything moves.
+
+Why didn't we copy everything in the beginning?
+
+Remember this?
+
+Earlier we wrote
+
+COPY requirements.txt .
+
+first.
+
+Why?
+
+Because Docker Cache.
+
+Suppose today you only changed
+
+print("Hello")
+
+inside app.py.
+
+requirements.txt didn't change.
+
+Docker sees
+
+"Requirements file is same."
+
+"No need to install Flask again."
+
+It skips
+
+RUN pip install
+
+Huge time saving.
+
+Companies save hours because of this.
+
+Interview Question
+
+Why COPY requirements.txt first?
+
+Answer:
+
+To use Docker layer caching and avoid reinstalling dependencies when only application code changes.
+
+Line 6
+EXPOSE 5000
+
+This is one of the most misunderstood instructions.
+
+Many beginners think
+
+EXPOSE opens the port.
+
+Wrong.
+
+It does not open anything.
+
+It only documents:
+
+"My application listens on port 5000 inside the container."
+
+Imagine an apartment.
+
+Apartment Number
+
+501
+
+Everyone knows
+
+You live in 501.
+
+But that doesn't mean the main gate is open.
+
+EXPOSE is like writing
+
+"Flat Number 501"
+
+It is information.
+
+Not permission.
+
+Your Flask application runs on
+
+app.run(port=5000)
+
+So we write
+
+EXPOSE 5000
+
+When you run
+
+docker run -p 8080:5000 python-app
+
+Host
+
+8080
+
+connects to Container
+
+5000
+
+Diagram
+
+Browser
+
+↓
+
+localhost:8080
+
+↓
+
+Docker
+
+↓
+
+Container Port
+
+5000
+
+↓
+
+Flask Application
+Interview Question
+
+Does EXPOSE publish the port?
+
+No.
+
+Publishing is done using
+
+-p
+
+option in
+
+docker run
+Line 7
+CMD ["python","app.py"]
+
+This line starts your application.
+
+Imagine a newly built car.
+
+Everything is installed.
+
+Engine
+
+Battery
+
+Tyres
+
+Seats
+
+Petrol
+
+But it doesn't move.
+
+Why?
+
+Nobody turned the key.
+
+CMD is that key.
+
+Docker builds the image.
+
+Container starts.
+
+CMD runs automatically.
+
+Internally
+
+Docker executes
+
+python app.py
+
+Your Flask application starts.
+
+Why square brackets?
+
+This is called exec form.
+
+CMD ["python","app.py"]
+
+Advantages:
+
+Faster
+Better signal handling
+Recommended
+Production standard
+
+Another style exists.
+
+CMD python app.py
+
+This is called shell form.
+
+It works, but production environments usually prefer the exec form.
+
+What if CMD is missing?
+
+The image can still be built successfully.
+
+However, when you run the container, Docker won't know what process to start, unless you specify a command manually:
+
+docker run python-app python app.py
+
+Without either a CMD in the image or a command on docker run, the container will typically exit immediately because it has no main process to keep running.
+
+Complete Flow
+Dockerfile
+
+↓
+
+FROM
+
+Download Python Image
+
+↓
+
+WORKDIR
+
+Create /app
+
+↓
+
+COPY requirements.txt
+
+Copy Dependency List
+
+↓
+
+RUN
+
+Install Flask
+
+↓
+
+COPY . .
+
+Copy Source Code
+
+↓
+
+EXPOSE
+
+Document Application Port
+
+↓
+
+CMD
+
+Start Flask Application
+
+↓
+
+Docker Image Ready
+
+↓
+
+docker run
+
+↓
+
+Running Container
+Real-Time Company Example
+
+A developer pushes code to GitHub.
+
+Jenkins triggers a pipeline.
+
+GitHub
+
+↓
+
+Jenkins
+
+↓
+
+docker build
+
+↓
+
+Docker reads Dockerfile
+
+↓
+
+FROM
+
+↓
+
+WORKDIR
+
+↓
+
+COPY
+
+↓
+
+RUN
+
+↓
+
+COPY
+
+↓
+
+EXPOSE
+
+↓
+
+CMD
+
+↓
+
+Image Created
+
+↓
+
+Push to Docker Hub
+
+↓
+
+Deploy to Kubernetes
+
+This is the exact flow you'll see in many production CI/CD pipelines.
+
+Common Interview Questions
+1. Difference between RUN and CMD?
+RUN executes during image build and creates a new image layer.
+CMD specifies the default command that runs when the container starts.
+2. Does EXPOSE open the port?
+
+No. It only documents which port the application listens on inside the container. Port publishing is done with docker run -p.
+
+3. Why copy requirements.txt before the application code?
+
+To maximize Docker layer caching so dependency installation is skipped when only application code changes.
+
+4. Can a Dockerfile have multiple CMD instructions?
+
+Yes, but only the last CMD is used. Any earlier CMD instructions are ignored.
+
+5. Which Dockerfile instruction creates image layers?
+
+FROM, RUN, COPY, and ADD create layers. Understanding how layers work helps optimize build speed and image size.
+
+Homework
+Write this Dockerfile from memory.
+Explain each instruction without looking:
+RUN
+COPY . .
+EXPOSE
+CMD
+
+Build the image:
+
+docker build -t python-app .
+
+Run it:
+
+docker run -p 8080:5000 python-app
+Open http://localhost:8080 and verify your Flask app is running.
+
+In the next lesson, we'll dive into Docker image layers, caching, image history, and why Docker builds are so fast, with visual explanations and production optimization techniques.
