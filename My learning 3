@@ -1,0 +1,1775 @@
+Excellent. Now we are entering one of the most important Docker topics. This is asked in almost every DevOps interview, and it's the reason Docker is fast.
+
+Docker Masterclass – Lesson 3
+Docker Layers, Cache & Image History (Banana Peel Method 🍌)
+Before understanding Docker Layers...
+
+Let's understand how Docker was born.
+
+Imagine you own a construction company.
+
+Today a customer asks you to build a 2-floor house.
+
+Tomorrow another customer asks for almost the same house, but with one extra balcony.
+
+Would you demolish yesterday's house and build everything from scratch?
+
+No.
+
+You would reuse:
+
+Foundation ✅
+Ground floor ✅
+First floor ✅
+
+Then only build:
+
+Balcony ✅
+
+That saves:
+
+Time
+Money
+Cement
+Workers
+
+Docker works exactly the same way.
+
+Instead of rebuilding everything, Docker reuses previous work.
+
+This is called Layer Caching.
+
+What is a Docker Layer?
+
+Imagine this Dockerfile.
+
+FROM ubuntu
+
+RUN apt update
+
+RUN apt install nginx
+
+COPY . .
+
+CMD ["nginx","-g","daemon off;"]
+
+People see five lines.
+
+Docker sees five different layers.
+
+Like this:
+
+Layer 5
+CMD
+
+--------------------
+
+Layer 4
+COPY
+
+--------------------
+
+Layer 3
+RUN apt install nginx
+
+--------------------
+
+Layer 2
+RUN apt update
+
+--------------------
+
+Layer 1
+FROM ubuntu
+
+Think of a birthday cake.
+
+🍒 Cherry
+
+Cream
+
+Chocolate
+
+Vanilla
+
+Cake Base
+
+Every layer sits on top of another.
+
+Docker images are exactly like that.
+
+What happens when Docker builds?
+
+Suppose you execute
+
+docker build -t nginx-app .
+
+Docker starts from the first instruction.
+
+FROM ubuntu
+
+↓
+
+Downloads Ubuntu
+
+↓
+
+Creates Layer 1
+
+Next
+
+RUN apt update
+
+↓
+
+Runs command
+
+↓
+
+Saves result
+
+↓
+
+Creates Layer 2
+
+Next
+
+RUN apt install nginx
+
+↓
+
+Installs nginx
+
+↓
+
+Creates Layer 3
+
+Next
+
+COPY . .
+
+↓
+
+Copies files
+
+↓
+
+Creates Layer 4
+
+Next
+
+CMD
+
+↓
+
+Creates Layer 5
+
+Done.
+
+Now the magic starts...
+
+Tomorrow you change only one line.
+
+Old app.py
+
+print("Hello")
+
+New app.py
+
+print("Hello DevOps")
+
+Only one line changed.
+
+Now you execute
+
+docker build
+
+again.
+
+What happens?
+
+Does Docker rebuild everything?
+
+No.
+
+Docker thinks like this.
+
+FROM ubuntu
+
+Same
+
+Reuse Layer
+
+✅
+
+----------------
+
+RUN apt update
+
+Same
+
+Reuse Layer
+
+✅
+
+----------------
+
+RUN apt install nginx
+
+Same
+
+Reuse Layer
+
+✅
+
+----------------
+
+COPY . .
+
+Changed
+
+❌
+
+Rebuild
+
+----------------
+
+CMD
+
+Rebuild
+
+Only the changed layer and the layers after it are rebuilt.
+
+Everything before it is reused.
+
+This is Docker Cache.
+
+Interview Question
+
+What is Docker Cache?
+
+Answer:
+
+Docker cache is a mechanism where Docker reuses previously built image layers if the instruction and its inputs have not changed. This significantly reduces image build time.
+
+Real Company Example
+
+Suppose your company has:
+
+500 developers.
+
+Every developer pushes code.
+
+Without Docker cache:
+
+Every Jenkins build would:
+
+Install Ubuntu
+Install Java
+Install Maven
+Install Python
+Install Node
+
+Again.
+
+Again.
+
+Again.
+
+Thousands of times.
+
+Build would take
+
+20 minutes.
+
+With Docker cache
+
+Only source code changes.
+
+Build takes
+
+30 seconds.
+
+Company saves
+
+Hours every day.
+
+Why COPY requirements.txt first?
+
+Now you'll understand the famous Docker interview question.
+
+Wrong Dockerfile
+
+FROM python:3.12
+
+COPY . .
+
+RUN pip install -r requirements.txt
+
+Looks fine.
+
+But imagine
+
+Yesterday
+
+Only app.py changed.
+
+Docker sees
+
+COPY . .
+
+Changed
+
+↓
+
+RUN pip install
+
+Must run again
+
+Even though requirements.txt didn't change.
+
+Flask installs again.
+
+Waste of time.
+
+Correct Dockerfile
+
+FROM python:3.12
+
+COPY requirements.txt .
+
+RUN pip install -r requirements.txt
+
+COPY . .
+
+Now imagine
+
+Only app.py changes.
+
+Docker thinks
+
+COPY requirements.txt
+
+Same
+
+✅
+
+RUN pip install
+
+Reuse
+
+✅
+
+COPY . .
+
+Changed
+
+Rebuild
+
+Only source code copied.
+
+Huge difference.
+
+This is why every experienced DevOps engineer structures Dockerfiles carefully.
+
+Layer Dependency
+
+Think of a train.
+
+Engine
+
+↓
+
+Coach 1
+
+↓
+
+Coach 2
+
+↓
+
+Coach 3
+
+↓
+
+Coach 4
+
+If Coach 2 changes,
+
+Can Coach 3 stay the same?
+
+No.
+
+Everything after the changed coach must be rebuilt.
+
+Docker behaves the same way.
+
+Layer 1
+
+↓
+
+Layer 2
+
+↓
+
+Layer 3
+
+↓
+
+Layer 4
+
+↓
+
+Layer 5
+
+Change Layer 3
+
+↓
+
+Layer 4 rebuilt
+
+↓
+
+Layer 5 rebuilt
+
+How Docker Stores Layers
+
+Many beginners think
+
+Docker image is one file.
+
+Wrong.
+
+Docker stores every layer separately.
+
+Example
+
+Ubuntu Image
+
+Layer A
+
+Layer B
+
+Layer C
+
+Python Image
+
+Layer A
+
+Layer B
+
+Layer C
+
+Layer D
+
+Layer E
+
+Notice something?
+
+Ubuntu layers are reused.
+
+Docker doesn't download them twice.
+
+This saves disk space too.
+
+Real Image Example
+
+Imagine you have
+
+Ubuntu Image
+
+500 MB
+
+Python Image
+
+550 MB
+
+Java Image
+
+700 MB
+
+You may think
+
+500
+
++
+
+550
+
++
+
+700
+
+=
+
+1750 MB
+
+Actually
+
+Docker shares common layers.
+
+Actual usage may be around
+
+900 MB.
+
+That's why Docker is storage-efficient.
+
+Docker History
+
+Run
+
+docker history python:3.12
+
+Output looks like
+
+IMAGE
+
+CREATED
+
+CREATED BY
+
+SIZE
+
+Layer
+
+Layer
+
+Layer
+
+Layer
+
+Every row represents one layer.
+
+In interviews, if someone asks:
+
+"How can you see image layers?"
+
+Answer:
+
+docker history <image-name>
+
+Example
+
+docker history nginx
+Docker Image vs Container
+
+Many people confuse these.
+
+Imagine a movie.
+
+Movie File
+
+↓
+
+MP4 File
+
+You can copy it 100 times.
+
+That is Image.
+
+Now press Play.
+
+Movie starts.
+
+That is Container.
+
+Image = Blueprint
+
+Container = Running Instance
+
+Interview Questions
+Q1. What is a Docker Layer?
+
+A read-only filesystem layer created by Docker instructions like FROM, RUN, and COPY. Together, these layers form a Docker image.
+
+Q2. What is Docker Cache?
+
+Docker cache allows reuse of unchanged image layers during builds, making subsequent builds much faster.
+
+Q3. Why is Docker build faster the second time?
+
+Because Docker reuses cached layers whose instructions and inputs haven't changed.
+
+Q4. Which Dockerfile instruction should come first?
+
+The instruction that changes the least.
+
+Example:
+
+Base image
+Package installation
+Dependencies
+Application code (changes most frequently)
+
+This ordering maximizes cache reuse.
+
+Q5. Why do companies care so much about Docker cache?
+
+Because it:
+
+Speeds up CI/CD pipelines.
+Reduces network usage.
+Saves compute resources.
+Improves developer productivity.
+Company Story
+
+Imagine you're working at TCS.
+
+A developer changes one HTML file.
+
+Jenkins starts.
+
+Without Docker cache:
+
+Install Ubuntu
+
+↓
+
+Install Java
+
+↓
+
+Install Maven
+
+↓
+
+Install Node
+
+↓
+
+Copy files
+
+↓
+
+Build
+
+15 minutes.
+
+With Docker cache:
+
+Reuse Ubuntu
+
+↓
+
+Reuse Java
+
+↓
+
+Reuse Maven
+
+↓
+
+Reuse Node
+
+↓
+
+Copy changed file
+
+↓
+
+Build
+
+40 seconds.
+
+This is exactly why Docker layer caching is considered one of Docker's biggest strengths.
+
+Lesson 3 Summary
+
+By now you should clearly understand:
+
+✅ What a Docker layer is.
+✅ How Docker builds images layer by layer.
+✅ What Docker cache is.
+✅ Why Docker rebuilds only changed layers.
+✅ Why COPY requirements.txt comes before COPY . ..
+✅ How Docker shares layers to save disk space.
+✅ How to inspect image layers with docker history.
+✅ How to explain Docker caching confidently in interviews.
+Next Lesson (Lesson 4)
+
+We'll learn one of the most confusing but most frequently asked interview topics:
+
+CMD vs ENTRYPOINT
+Why Docker has both.
+When to use each.
+How they work together.
+Real production examples.
+15+ interview questions with practical demonstrations.
+
+After that lesson, you'll never be confused by CMD and ENTRYPOINT again.
+
+Next 
+
+Excellent. Now we are entering one of the most asked Docker interview topics.
+
+I've seen many candidates answer:
+
+CMD starts the container. ENTRYPOINT also starts the container.
+
+That answer is incomplete.
+
+Today, you'll understand the real difference, why Docker created both, and when companies use each.
+
+Docker Masterclass – Lesson 4
+CMD vs ENTRYPOINT (Banana Peel Method 🍌)
+First Question
+
+Imagine you buy a new car.
+
+The company has already fixed:
+
+Engine ✅
+Tyres ✅
+Steering ✅
+Gear Box ✅
+
+Can you remove the engine every morning?
+
+No.
+
+But can you choose where to drive?
+
+Yes.
+
+This is exactly the difference between ENTRYPOINT and CMD.
+
+Think Like This
+
+ENTRYPOINT = Engine
+
+CMD = Destination
+
+Engine never changes.
+
+Destination changes every trip.
+
+Let's see a Dockerfile
+FROM ubuntu
+
+CMD ["echo","Hello"]
+
+Build
+
+docker build -t myapp .
+
+Run
+
+docker run myapp
+
+Output
+
+Hello
+
+Looks simple.
+
+Now run
+
+docker run myapp echo Welcome
+
+Output
+
+Welcome
+
+Wait...
+
+Why didn't Docker print "Hello"?
+
+Because CMD is only the default command.
+
+The user can replace it.
+
+Imagine Pizza Ordering
+
+Restaurant Menu
+
+Default Pizza
+
+↓
+
+Cheese Pizza
+
+Customer
+
+"I want Paneer Pizza."
+
+Restaurant says
+
+"Okay."
+
+The default is replaced.
+
+CMD behaves exactly like that.
+
+Docker Internally
+
+Dockerfile
+
+CMD ["echo","Hello"]
+
+User
+
+docker run myapp
+
+Docker executes
+
+echo Hello
+
+But if user runs
+
+docker run myapp date
+
+Docker executes
+
+date
+
+CMD disappeared.
+
+Interview Question
+
+Can CMD be overridden?
+
+YES.
+
+Simply provide another command after
+
+docker run image-name
+Now ENTRYPOINT
+
+Dockerfile
+
+FROM ubuntu
+
+ENTRYPOINT ["echo"]
+
+CMD ["Hello"]
+
+Looks almost same.
+
+Let's run.
+
+docker run myapp
+
+Output
+
+Hello
+
+Now run
+
+docker run myapp Welcome
+
+Output
+
+Welcome
+
+Wait...
+
+Where did echo go?
+
+Docker actually executed
+
+echo Welcome
+
+ENTRYPOINT remained.
+
+CMD changed.
+
+Banana Example 🍌
+
+Imagine a banana factory.
+
+The machine always peels bananas.
+
+That machine is ENTRYPOINT.
+
+Today's flavor
+
+Chocolate
+
+Tomorrow
+
+Vanilla
+
+Next day
+
+Strawberry
+
+These flavors are CMD.
+
+Machine stays.
+
+Flavor changes.
+
+Another Real Example
+
+Imagine your office.
+
+Security Guard
+
+Always present.
+
+ENTRYPOINT
+
+Employee
+
+Changes daily.
+
+CMD
+
+The building cannot function without the security guard.
+
+But employees keep changing.
+
+Docker Internally
+
+ENTRYPOINT
+
+echo
+
+CMD
+
+Hello
+
+Docker combines them.
+
+echo Hello
+
+User changes CMD
+
+Welcome
+
+Docker runs
+
+echo Welcome
+
+ENTRYPOINT never changed.
+
+Can ENTRYPOINT be changed?
+
+Normally
+
+NO.
+
+Docker always executes ENTRYPOINT.
+
+But you can override it manually.
+
+Example
+
+docker run --entrypoint ls myapp
+
+Now Docker ignores
+
+echo
+
+Instead runs
+
+ls
+
+Notice
+
+You had to explicitly write
+
+--entrypoint
+
+Without this option,
+
+ENTRYPOINT stays.
+
+Real Company Example
+
+Imagine you have a Python application.
+
+Dockerfile
+
+ENTRYPOINT ["python"]
+
+CMD ["app.py"]
+
+Container starts.
+
+Docker executes
+
+python app.py
+
+Tomorrow
+
+Developer wants another script.
+
+He runs
+
+docker run image test.py
+
+Docker executes
+
+python test.py
+
+ENTRYPOINT
+
+python
+
+remains.
+
+Only script changes.
+
+Very useful.
+
+Another Example
+
+Dockerfile
+
+ENTRYPOINT ["ping"]
+
+CMD ["google.com"]
+
+Run
+
+docker run ping-image
+
+Docker executes
+
+ping google.com
+
+Run
+
+docker run ping-image openai.com
+
+Docker executes
+
+ping openai.com
+
+Notice
+
+ENTRYPOINT didn't change.
+
+Only destination changed.
+
+Why Do Companies Use ENTRYPOINT?
+
+Imagine a Java application.
+
+Instead of writing
+
+java -jar app.jar
+
+every time,
+
+Company writes
+
+ENTRYPOINT ["java","-jar"]
+
+CMD
+
+["app.jar"]
+
+Tomorrow
+
+Another application
+
+payment.jar
+
+Run
+
+docker run image payment.jar
+
+Docker executes
+
+java -jar payment.jar
+
+Beautiful.
+
+CMD Alone
+CMD
+
+↓
+
+Default Command
+
+↓
+
+Can be replaced easily
+ENTRYPOINT Alone
+ENTRYPOINT
+
+↓
+
+Always executes
+
+↓
+
+Hard to replace
+ENTRYPOINT + CMD
+ENTRYPOINT
+
+↓
+
+Fixed executable
+
++
+
+CMD
+
+↓
+
+Default arguments
+
+This combination is the most common in production images.
+
+Visual Diagram
+Docker Run
+
+↓
+
+ENTRYPOINT
+
+↓
+
+CMD
+
+↓
+
+Final Command
+
+↓
+
+Application Starts
+Difference Table
+Feature	CMD	ENTRYPOINT
+Purpose	Default command	Main executable
+Can user override?	Yes	Only with --entrypoint
+Always runs?	No	Yes
+Production use	Default options	Main application
+Combined together?	Yes	Yes
+Real Docker Images
+
+Official Nginx image
+
+Uses ENTRYPOINT to prepare the container before starting Nginx.
+
+Official MySQL image
+
+Uses ENTRYPOINT to initialize the database.
+
+Official PostgreSQL image
+
+Uses ENTRYPOINT to check whether the database already exists.
+
+This is why ENTRYPOINT is so popular in official images—it allows startup scripts and initialization logic to run every time the container starts.
+
+Interview Questions
+Q1. Difference between CMD and ENTRYPOINT?
+
+Answer:
+
+CMD provides the default command or arguments.
+ENTRYPOINT defines the main executable that always runs.
+Q2. Which is more important?
+
+Neither. They solve different problems.
+
+Use CMD when you want an easily replaceable default.
+Use ENTRYPOINT when the executable should always be the same.
+Q3. Can a Dockerfile contain both?
+
+Yes. In fact, many production images use:
+
+ENTRYPOINT ["python"]
+CMD ["app.py"]
+
+Docker combines them into:
+
+python app.py
+Q4. Which one is used more in companies?
+
+For application containers, ENTRYPOINT + CMD together is very common because it gives a fixed executable with configurable default arguments.
+
+Q5. Which one overrides which?
+Arguments supplied after docker run image-name replace the CMD.
+ENTRYPOINT remains unless you explicitly override it using:
+docker run --entrypoint <new-command> image-name
+Company Story
+
+Suppose you're working at Infosys.
+
+Your team has 50 Python microservices.
+
+Every one starts with:
+
+python app.py
+
+Instead of asking every developer to remember that command, the Docker image defines:
+
+ENTRYPOINT ["python"]
+CMD ["app.py"]
+
+Now:
+
+Service A runs python app.py
+Service B can run python payment.py
+Service C can run python order.py
+
+The executable (python) stays fixed, while the script name changes as needed.
+
+Lesson 4 Summary
+
+Today you learned:
+
+✅ What CMD is.
+✅ What ENTRYPOINT is.
+✅ Why Docker provides both.
+✅ How CMD can be overridden.
+✅ How ENTRYPOINT can be overridden with --entrypoint.
+✅ Why production images often combine them.
+✅ Real-world usage in Python, Java, Nginx, MySQL, and PostgreSQL containers.
+Next Lesson (Lesson 5)
+
+We'll move to another topic that interviewers love:
+
+Docker Volumes and Bind Mounts
+
+We'll peel apart:
+
+Why data disappears when a container is deleted.
+What a Docker Volume actually is.
+What a Bind Mount is.
+Anonymous vs Named Volumes.
+Volume lifecycle.
+Real database examples (MySQL, PostgreSQL).
+Why every production database uses persistent storage.
+20+ interview questions with company scenarios.
+
+After that lesson, you'll understand why deleting a container doesn't have to mean losing your data, which is one of the most important concepts in Docker.
+
+Next
+
+Excellent. Today we're going to learn one of the most important production concepts in Docker.
+
+This topic is asked in interviews because it tests whether you understand the difference between a temporary container and persistent data.
+
+If you understand today's lesson, you'll also understand why databases like MySQL, PostgreSQL, MongoDB, and Jenkins always use volumes.
+
+Docker Masterclass – Lesson 5
+Docker Volumes & Bind Mounts (Banana Peel Method 🍌)
+First Question
+
+Imagine you rent a hotel room.
+
+You keep:
+
+Clothes
+Laptop
+Money
+Documents
+
+inside the room.
+
+After two days, you check out.
+
+What happens?
+
+The hotel staff cleans the room.
+
+Everything inside disappears.
+
+A Docker container behaves similarly.
+
+A container is temporary.
+
+When it's deleted, anything stored only inside that container is gone.
+
+Let's See an Example
+
+Suppose you run an Ubuntu container.
+
+docker run -it ubuntu bash
+
+Inside the container:
+
+mkdir /data
+
+echo "Hello DevOps" > /data/file.txt
+
+cat /data/file.txt
+
+Output:
+
+Hello DevOps
+
+Everything looks good.
+
+Now exit:
+
+exit
+
+Delete the container:
+
+docker rm <container-id>
+
+Start a new container:
+
+docker run -it ubuntu bash
+
+Now check:
+
+ls /data
+
+Output:
+
+No such file or directory
+
+Where did the file go?
+
+Why?
+
+Imagine a whiteboard in a classroom.
+
+Teacher writes:
+
+Hello Students
+
+Class ends.
+
+The cleaner erases the board.
+
+Next morning:
+
+Nothing is left.
+
+Containers behave like that whiteboard.
+
+They are designed to be ephemeral (temporary).
+
+But Companies Cannot Work Like This
+
+Imagine Amazon.
+
+A customer places an order.
+
+Database stores:
+
+Name
+
+Address
+
+Phone Number
+
+Payment
+
+Suddenly, the container crashes.
+
+If all data disappears,
+
+Amazon loses every order.
+
+Impossible.
+
+That's why Docker provides Volumes.
+
+What is a Docker Volume?
+
+Imagine you rent a bank locker.
+
+Your house may burn down.
+
+You may shift to another city.
+
+But the locker remains safe.
+
+A Docker Volume is like that locker.
+
+The container can be deleted.
+
+The volume remains.
+
+Visual Diagram
+
+Without Volume
+
+Container
+
+↓
+
+Files
+
+↓
+
+Container Deleted
+
+↓
+
+Files Deleted ❌
+
+With Volume
+
+Container
+
+↓
+
+Volume
+
+↓
+
+Container Deleted
+
+↓
+
+Volume Still Exists ✅
+Creating a Named Volume
+docker volume create mydata
+
+Think of this as creating a locker called mydata.
+
+Now check:
+
+docker volume ls
+
+Output:
+
+DRIVER    VOLUME NAME
+
+local     mydata
+Using the Volume
+docker run -it \
+-v mydata:/data \
+ubuntu bash
+
+Let's peel this.
+
+-v
+
+Means:
+
+Attach storage.
+
+mydata
+
+Means:
+
+Use the Docker volume named mydata.
+
+/data
+
+Means:
+
+Mount that volume inside the container at /data.
+
+So Docker connects:
+
+Docker Volume (mydata)
+
+↓
+
+Container
+
+↓
+
+/data
+Save a File
+
+Inside the container:
+
+echo "Sai Kiran" > /data/name.txt
+
+Exit:
+
+exit
+
+Delete the container:
+
+docker rm <container-id>
+
+Run another container:
+
+docker run -it \
+-v mydata:/data \
+ubuntu bash
+
+Now:
+
+cat /data/name.txt
+
+Output:
+
+Sai Kiran
+
+The file is still there.
+
+Why?
+
+Because the data lived in the volume, not inside the container.
+
+Interview Question
+
+Why is a Docker volume used?
+
+Answer:
+
+A Docker volume stores data outside the container's writable layer, so the data persists even if the container is stopped or removed.
+
+What is a Bind Mount?
+
+Imagine instead of using a bank locker, you keep your files in your own cupboard at home.
+
+Docker can use an existing folder from your laptop.
+
+Example:
+
+docker run -it \
+-v /home/sai/project:/data \
+ubuntu bash
+
+Meaning:
+
+Laptop Folder
+
+↓
+
+/home/sai/project
+
+↓
+
+Container Folder
+
+↓
+
+/data
+
+Anything written to /data inside the container is actually written to your laptop folder.
+
+Volume vs Bind Mount
+
+Think of it this way:
+
+Docker Volume
+Managed by Docker.
+Docker decides where it is stored.
+Easier to back up and migrate.
+Preferred for databases and production.
+Bind Mount
+Uses a specific folder from your host machine.
+You control the location.
+Great for development because code changes on your laptop are immediately visible inside the container.
+Real Company Example
+
+You're developing a Python application.
+
+Laptop folder:
+
+/home/sai/python-app
+
+Run:
+
+docker run \
+-v /home/sai/python-app:/app \
+python:3.12
+
+Now edit app.py on your laptop.
+
+The container instantly sees the updated file.
+
+No need to rebuild the image after every code change.
+
+That's why bind mounts are common during development.
+
+Named Volume vs Anonymous Volume
+
+Named Volume:
+
+docker run \
+-v mydata:/var/lib/mysql \
+mysql
+
+The volume has a name:
+
+mydata
+
+Easy to reuse.
+
+Anonymous Volume:
+
+docker run \
+-v /var/lib/mysql \
+mysql
+
+Docker creates a volume automatically with a random name.
+
+Example:
+
+f1c8a9d7e2...
+
+It works, but it's harder to identify and reuse later.
+
+Why Jenkins Uses a Volume
+
+Suppose Jenkins is running in Docker.
+
+It stores:
+
+Jobs
+Build history
+Plugins
+Credentials
+Users
+
+If Jenkins runs without a volume:
+
+Container crashes.
+
+Everything disappears.
+
+Not acceptable.
+
+So companies run:
+
+docker run \
+-v jenkins_home:/var/jenkins_home \
+jenkins/jenkins:lts
+
+Now Jenkins data survives container replacement.
+
+Why MySQL Uses a Volume
+
+MySQL stores:
+
+Customer records
+Orders
+Employees
+Salaries
+
+Run without a volume:
+
+Delete container.
+
+Lose database.
+
+Run with:
+
+-v mysql_data:/var/lib/mysql
+
+Now all database files remain safe.
+
+Volume Lifecycle
+Create Volume
+
+↓
+
+Start Container
+
+↓
+
+Write Data
+
+↓
+
+Stop Container
+
+↓
+
+Delete Container
+
+↓
+
+Volume Still Exists
+
+↓
+
+Start New Container
+
+↓
+
+Same Data Available
+Useful Commands
+
+Create a volume:
+
+docker volume create mydata
+
+List volumes:
+
+docker volume ls
+
+Inspect a volume:
+
+docker volume inspect mydata
+
+Remove a volume:
+
+docker volume rm mydata
+
+Remove unused volumes:
+
+docker volume prune
+
+Be careful: docker volume prune removes all unused volumes, so make sure you don't need the data before running it.
+
+Interview Questions
+Q1. Why do containers lose data?
+
+Because the container's writable layer is removed when the container is removed.
+
+Q2. What is a Docker Volume?
+
+A Docker-managed persistent storage mechanism that exists independently of the container.
+
+Q3. Difference between Volume and Bind Mount?
+
+Volume:
+
+Managed by Docker.
+Best for production and databases.
+
+Bind Mount:
+
+Uses a host directory.
+Best for development and local code editing.
+Q4. Why do databases use volumes?
+
+To ensure data survives container restarts and replacements.
+
+Q5. Why does Jenkins need a volume?
+
+To persist jobs, plugins, configuration, credentials, and build history across container recreation.
+
+Company Story
+
+Imagine you're a DevOps Engineer at Infosys.
+
+The MySQL container becomes corrupted.
+
+You delete it.
+
+Create a new MySQL container.
+
+Because the database files were stored in a Docker volume:
+
+Customer data is still there.
+Orders are still there.
+No data loss.
+The application continues working.
+
+This is exactly how production systems are designed.
+
+Lesson 5 Summary
+
+You now understand:
+
+✅ Why container data disappears.
+✅ What a Docker Volume is.
+✅ How named volumes work.
+✅ What a Bind Mount is.
+✅ Named vs Anonymous volumes.
+✅ Why Jenkins and databases always use persistent storage.
+✅ The essential Docker volume commands.
+✅ Real-world production use cases.
+Next Lesson (Lesson 6)
+
+We'll learn Docker Networking, including:
+
+Bridge Network
+Host Network
+None Network
+Overlay Network
+Macvlan Network
+How containers communicate
+Container DNS
+Port mapping vs Docker networking
+Multi-container communication (e.g., Python app ↔ MySQL)
