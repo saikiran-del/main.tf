@@ -1,0 +1,7025 @@
+Absolutely. Since I know you're preparing for 1-year DevOps interviews and want to become strong in Linux Administration, we'll learn Linux exactly like a Linux Administrator working in a real company, not like a college student.
+
+The most important thing in Linux is not commands—it's understanding where everything lives (paths), why it's there, and what happens behind the scenes. If you know the Linux filesystem well, you'll understand Docker, Kubernetes, Jenkins, Ansible, Nginx, Apache, systemd, logs, and troubleshooting much faster.
+
+Linux Masterclass (10 Days)
+
+Level: Beginner → 1 Year DevOps Engineer
+
+DAY 1 - Linux File System (The Foundation)
+Goal
+
+Today you will learn
+
+What Linux is
+Linux directory structure
+Every important path
+Root directory
+Home directory
+Absolute Path
+Relative Path
+Navigation
+File system hierarchy
+Real company examples
+Imagine Linux Like a Big Company Building
+
+Suppose Microsoft has one huge office building.
+
+Every department has its own room.
+
+Building
+│
+├── HR
+├── Finance
+├── IT
+├── Security
+├── Meeting Rooms
+├── Cafeteria
+├── Storage
+
+Linux is exactly like this.
+
+Instead of rooms, Linux has directories.
+
+Everything Starts From
+/
+
+This is called
+
+Root Directory
+
+Pronunciation
+
+Root
+
+Not
+
+C:
+D:
+E:
+
+like Windows.
+
+Linux has only ONE root.
+
+/
+
+Everything starts here.
+
+/
+├── home
+├── etc
+├── var
+├── opt
+├── usr
+├── bin
+├── boot
+├── dev
+├── proc
+├── tmp
+Where Am I?
+
+Command
+
+pwd
+
+Means
+
+Print Working Directory
+
+Example
+
+/home/sai
+
+Means
+
+You are currently inside
+
+home
+   ↓
+ sai
+
+Think of Google Maps.
+
+You are here.
+
+Exactly same.
+
+Listing Files
+ls
+
+Means
+
+List files.
+
+Example
+
+Documents
+Downloads
+Music
+Pictures
+Detailed Listing
+ls -l
+
+Output
+
+-rw-r--r-- 1 sai staff 250 Jul 20 notes.txt
+
+We will learn every character later.
+
+Hidden Files
+
+ls -a
+
+Shows
+
+.
+..
+.bashrc
+.profile
+
+Hidden files start with
+
+.
+
+Everything
+
+ls -la
+
+Interview favorite.
+
+Current User
+whoami
+
+Output
+
+sai
+Current Location
+pwd
+
+Example
+
+/home/sai/projects/docker
+
+Let's understand.
+
+/
+ ↓
+home
+ ↓
+sai
+ ↓
+projects
+ ↓
+docker
+
+Like
+
+India
+
+↓
+
+Andhra Pradesh
+
+↓
+
+East Godavari
+
+↓
+
+Rajahmundry
+
+↓
+
+Home
+
+↓
+
+Room
+
+Exactly same hierarchy.
+
+Absolute Path
+
+Starts from root.
+
+Example
+
+/home/sai/Documents/file.txt
+
+Always starts with
+
+/
+
+No matter where you are.
+
+Like writing your full postal address.
+
+Relative Path
+
+Starts from current directory.
+
+Suppose
+
+pwd
+
+/home/sai
+
+You want
+
+Documents
+
+Instead of
+
+/home/sai/Documents
+
+You simply write
+
+Documents
+
+because you're already inside
+
+/home/sai
+Move Between Directories
+
+Command
+
+cd
+
+Means
+
+Change Directory.
+
+Go Home
+
+cd
+
+or
+
+cd ~
+
+Go Root
+
+cd /
+
+Go Previous Folder
+
+cd ..
+
+Example
+
+/home/sai/projects
+
+After
+
+cd ..
+
+Now
+
+/home/sai
+
+Stay Same Directory
+
+.
+
+Example
+
+./script.sh
+
+Means
+
+Run script from current folder.
+
+Parent Directory
+
+..
+
+Means
+
+One level up.
+
+Very Important Symbols
+/
+
+Root
+
+~
+
+Home
+
+.
+
+Current Directory
+
+..
+
+Parent Directory
+
+-
+Previous Directory
+
+Example
+
+cd -
+
+Returns to previous directory.
+
+Interview favorite.
+
+Home Directory
+
+Every user gets one.
+
+Example
+
+/home/sai
+
+Another user
+
+/home/admin
+
+Another user
+
+/home/ubuntu
+Root User Home
+
+Normal users
+
+/home/sai
+
+Root user
+
+/root
+
+Notice
+
+Not
+
+/home/root
+
+It is
+
+/root
+
+Very common interview question.
+
+File System Hierarchy
+/
+
+├── bin
+├── boot
+├── dev
+├── etc
+├── home
+├── lib
+├── media
+├── mnt
+├── opt
+├── proc
+├── root
+├── run
+├── sbin
+├── srv
+├── sys
+├── tmp
+├── usr
+└── var
+
+Every DevOps engineer should know this by heart.
+
+/bin
+
+Binary commands.
+
+Contains essential commands.
+
+Examples
+
+ls
+
+cp
+
+mv
+
+cat
+
+pwd
+
+echo
+
+mkdir
+
+Without /bin, basic commands wouldn't work.
+
+/sbin
+
+System binaries.
+
+Mostly for administrators.
+
+Examples
+
+reboot
+
+shutdown
+
+mount
+
+ifconfig
+
+Requires root privileges for many operations.
+
+/etc
+
+The most important folder in Linux.
+
+Configuration files live here.
+
+Examples
+
+/etc/passwd
+
+/etc/hosts
+
+/etc/fstab
+
+/etc/ssh/sshd_config
+
+/etc/resolv.conf
+
+Almost every server issue eventually leads you here.
+
+/home
+
+User data.
+
+Example
+
+/home/sai
+
+/home/admin
+
+Store personal files, scripts, projects, SSH keys, etc.
+
+/root
+
+Root user's personal directory.
+
+Different from /.
+
+/var
+
+Variable data that changes frequently.
+
+Contains
+
+Logs
+Spool files
+Cache
+Databases
+Mail
+
+Examples
+
+/var/log/
+
+/var/cache/
+
+/var/tmp/
+
+/var/spool/
+
+Whenever troubleshooting a server, this is one of the first places you check.
+
+/var/log
+
+Probably the most important troubleshooting directory.
+
+Contains logs for:
+
+System
+Services
+Authentication
+Web servers
+Package managers
+
+Examples
+
+/var/log/messages
+/var/log/syslog
+/var/log/auth.log
+/var/log/nginx/
+/var/log/httpd/
+/var/log/secure
+
+If Jenkins, Docker, Nginx, or SSH fails, you often start here.
+
+/tmp
+
+Temporary files.
+
+Anyone can usually write here.
+
+Files may be deleted automatically on reboot.
+
+/boot
+
+Files required to boot Linux.
+
+Contains:
+
+Kernel
+initramfs
+GRUB bootloader configuration
+
+If /boot is corrupted, the system may not start.
+
+/dev
+
+Represents hardware as files.
+
+Examples
+
+/dev/sda
+/dev/sdb
+/dev/null
+/dev/random
+/dev/tty
+
+Everything in Linux is treated like a file—even devices.
+
+/proc
+
+A virtual filesystem created by the kernel.
+
+Shows live system information.
+
+Examples
+
+/proc/cpuinfo
+/proc/meminfo
+/proc/uptime
+/proc/<PID>/
+
+Useful for monitoring and troubleshooting.
+
+/sys
+
+Another virtual filesystem.
+
+Exposes kernel and hardware information and allows certain runtime configuration.
+
+/usr
+
+Most user applications and libraries.
+
+Contains:
+
+/usr/bin
+/usr/sbin
+/usr/lib
+/usr/share
+
+Think of it as where most installed software lives.
+
+/opt
+
+Optional third-party software.
+
+Examples:
+
+Custom enterprise applications
+Manually installed tools
+/mnt
+
+Temporary mount point for filesystems.
+
+Example:
+
+mount /dev/sdb1 /mnt
+/media
+
+Auto-mounted removable devices.
+
+Examples:
+
+USB drives
+DVDs
+External disks
+Real DevOps Example
+
+Suppose Jenkins is installed.
+
+You might encounter:
+
+Configuration
+/etc/default/jenkins
+
+Logs
+/var/log/jenkins
+
+Data
+/var/lib/jenkins
+
+Binary
+/usr/bin/jenkins
+
+A DevOps engineer needs to know which directory to inspect depending on the problem.
+
+Daily Practice (Repeat Until Comfortable)
+pwd
+ls
+ls -l
+ls -la
+whoami
+cd
+cd /
+cd ~
+cd ..
+cd -
+
+Explore these directories:
+
+cd /
+ls
+
+cd /etc
+ls
+
+cd /var
+ls
+
+cd /var/log
+ls
+
+cd /home
+ls
+
+cd /usr
+ls
+
+cd /tmp
+ls
+
+cd /boot
+ls
+
+cd /dev
+ls
+
+cd /proc
+ls
+
+Don't worry if some files are unfamiliar yet—right now the goal is to learn where things are.
+
+What You'll Learn in the Remaining 9 Days
+Day 2: Files, directories, permissions, ownership, links, chmod, chown, umask
+Day 3: Viewing, searching, and editing files (cat, less, grep, find, vim, nano)
+Day 4: Users, groups, sudo, passwords, environment variables, profiles
+Day 5: Processes, jobs, services, systemctl, journalctl, logs, troubleshooting
+Day 6: Disks, partitions, filesystems, mounts, LVM, quotas
+Day 7: Networking, SSH, DNS, routing, ports, firewalls, diagnostics
+Day 8: Package management, scheduling (cron), archives, compression, shell scripting basics
+Day 9: Linux for DevOps: Docker, Jenkins, Kubernetes, Nginx, Apache, log locations, configuration paths, troubleshooting scenarios
+Day 10: Real production incidents, 1-year experience interview questions, hands-on labs, and end-to-end troubleshooting
+
+This course is designed to take you from the fundamentals to the level expected of a junior Linux/DevOps engineer with about one year of practical experience.
+
+--------------------------------------------------------------------------day 2---------------------------------------------------------
+
+
+Linux Masterclass – Day 2
+Files, Directories, Permissions & Ownership
+
+Level: Beginner → 1 Year DevOps Engineer
+
+Yesterday you learned where everything is stored in Linux. Today we'll learn how to create, manage, secure, and control files and directories, exactly like a Linux Administrator in a production environment.
+
+Today's Topics
+
+We will learn:
+
+File vs Directory
+Creating files
+Creating directories
+Copy, Move, Rename
+Delete files and folders
+File permissions
+Owners and Groups
+chmod
+chown
+chgrp
+umask
+Hard Link
+Soft Link
+Real company examples
+Interview questions
+Imagine a Company
+
+Suppose you work in a company.
+
+Company
+│
+├── HR
+│      Employee.xlsx
+│
+├── Finance
+│      Salary.xlsx
+│
+├── IT
+│      Servers.doc
+
+Here,
+
+HR
+
+IT
+
+Finance
+
+are directories (folders).
+
+Employee.xlsx
+
+Salary.xlsx
+
+Servers.doc
+
+are files.
+
+Linux works exactly the same way.
+
+What is a File?
+
+A file stores data.
+
+Examples
+
+resume.pdf
+
+photo.jpg
+
+movie.mp4
+
+docker-compose.yml
+
+jenkinsfile
+
+deployment.yaml
+
+notes.txt
+
+Everything is a file in Linux.
+
+Even devices.
+
+Even printers.
+
+Even hard disks.
+
+Even keyboard.
+
+What is a Directory?
+
+A directory stores files and other directories.
+
+Example
+
+Projects
+
+Downloads
+
+Desktop
+
+Music
+
+Videos
+Create File
+
+Command
+
+touch file1.txt
+
+Creates
+
+file1.txt
+
+Empty file.
+
+Multiple files
+
+touch file1 file2 file3
+
+Check
+
+ls
+
+Output
+
+file1
+file2
+file3
+Create Directory
+mkdir DevOps
+
+Output
+
+DevOps/
+
+Multiple directories
+
+mkdir AWS Docker Kubernetes
+
+Nested directory
+
+mkdir -p Projects/DevOps/Linux
+
+Creates
+
+Projects
+
+   DevOps
+
+      Linux
+
+without errors.
+
+Very useful.
+
+Enter Directory
+cd DevOps
+
+Return
+
+cd ..
+Copy File
+
+Command
+
+cp
+
+Example
+
+cp notes.txt backup.txt
+
+Now
+
+notes.txt
+
+backup.txt
+
+Both exist.
+
+Copy into another folder
+
+cp notes.txt Documents/
+
+Copy directory
+
+cp -r Projects Backup
+
+-r
+
+means
+
+Recursive.
+
+Move File
+mv notes.txt Documents/
+
+File moves.
+
+Rename
+
+mv old.txt new.txt
+
+Same command.
+
+Move and Rename
+
+mv old.txt Documents/new.txt
+Delete File
+rm file.txt
+
+Gone permanently.
+
+No Recycle Bin.
+
+Always double-check before using rm.
+
+Delete Multiple
+
+rm file1 file2 file3
+
+Delete Folder
+
+rmdir Test
+
+Works only if empty.
+
+Delete Non-empty Folder
+
+rm -r Test
+
+Force Delete
+
+rm -rf Test
+
+Very dangerous.
+
+Interview Question:
+
+What does rm -rf / do?
+
+It attempts to delete everything from the root filesystem. Modern Linux systems include protections, but it's still one of the most dangerous commands.
+
+Wildcards
+
+Delete
+
+rm *.txt
+
+Deletes
+
+abc.txt
+
+test.txt
+
+notes.txt
+
+Only txt files.
+
+List
+
+ls *.sh
+
+Shows only shell scripts.
+
+View File
+cat notes.txt
+
+Output
+
+Linux
+Docker
+AWS
+
+Create file using cat
+
+cat > notes.txt
+
+Type
+
+Linux
+Docker
+
+Press
+
+CTRL+D
+
+Save.
+
+Append
+
+cat >> notes.txt
+
+Adds more text.
+
+Count
+wc notes.txt
+
+Output
+
+20 50 350
+
+Means
+
+Lines
+
+Words
+
+Characters
+File Type
+file notes.txt
+
+Output
+
+ASCII text
+
+Another
+
+file photo.png
+
+Output
+
+PNG image
+Ownership
+
+Every file has
+
+Owner
+
+Group
+
+Others
+
+Example
+
+-rw-r--r-- 1 sai developers 520 Jul 22 notes.txt
+
+Let's break it down.
+
+-rw-r--r--
+
+↓
+
+Permission
+1
+
+↓
+
+Links
+sai
+
+↓
+
+Owner
+developers
+
+↓
+
+Group
+520
+
+↓
+
+Size
+Jul 22
+
+↓
+
+Date
+notes.txt
+
+↓
+
+Filename
+Permission Basics
+
+Three permission types
+
+Read
+
+Write
+
+Execute
+
+Represented as
+
+r
+
+w
+
+x
+
+Three categories
+
+Owner
+
+Group
+
+Others
+
+Example
+
+-rwxr-xr--
+
+Breakdown
+
+Owner
+
+rwx
+
+↓
+
+Can Read
+
+Can Write
+
+Can Execute
+
+Group
+
+r-x
+
+↓
+
+Read
+
+Execute
+
+No Write
+
+Others
+
+r--
+
+↓
+
+Read Only
+Numeric Values
+Read = 4
+
+Write = 2
+
+Execute = 1
+
+Total
+
+7 = 4+2+1 = rwx
+
+6 = 4+2 = rw-
+
+5 = 4+1 = r-x
+
+4 = Read only
+
+3 = wx
+
+2 = Write
+
+1 = Execute
+
+0 = No Permission
+
+Examples
+
+777
+
+Owner
+
+rwx
+
+Group
+
+rwx
+
+Others
+
+rwx
+
+Everyone has full control. Avoid this in production.
+
+755
+
+Owner
+
+rwx
+
+Group
+
+r-x
+
+Others
+
+r-x
+
+Most common for directories and scripts.
+
+644
+
+Owner
+
+rw-
+
+Group
+
+r--
+
+Others
+
+r--
+
+Most common for text and configuration files.
+
+chmod
+
+Change permission.
+
+Example
+
+chmod 777 file.txt
+
+Everyone can do everything.
+
+chmod 755 script.sh
+
+Executable script.
+
+chmod 644 config.yaml
+
+Good for configuration files.
+
+Symbolic Method
+
+chmod +x deploy.sh
+
+Adds execute permission.
+
+Remove execute
+
+chmod -x deploy.sh
+
+Add write
+
+chmod u+w file.txt
+
+u = user (owner)
+
+Remove read
+
+chmod g-r file.txt
+
+Group loses read access.
+
+Others execute
+
+chmod o+x file.sh
+chown
+
+Change Owner.
+
+sudo chown ubuntu file.txt
+
+Owner changes.
+
+Owner and Group
+
+sudo chown ubuntu:developers file.txt
+
+Recursive
+
+sudo chown -R ubuntu:developers Projects/
+
+All files inside inherit the new owner and group.
+
+chgrp
+
+Change only group.
+
+sudo chgrp developers file.txt
+umask
+
+Default permission when creating new files.
+
+Check
+
+umask
+
+Example
+
+0022
+
+Typical defaults:
+
+Files start as 666 (no execute by default).
+Directories start as 777.
+The umask subtracts permissions.
+
+So with umask 022:
+
+Files become 644
+Directories become 755
+Links
+
+Suppose
+
+report.txt
+
+You want another name pointing to the same data.
+
+Linux provides links.
+
+Hard Link
+
+ln report.txt report_hard
+
+Both names point to the same inode (same underlying file data).
+
+If you delete one name, the data remains accessible through the other until all hard links are removed.
+
+Restrictions:
+
+Cannot span different filesystems.
+Cannot normally link directories.
+
+Soft Link (Symbolic Link)
+
+ln -s report.txt report_soft
+
+Acts like a shortcut.
+
+If the original file is deleted, the symbolic link becomes broken.
+
+Very common in Linux administration.
+
+Where DevOps Uses Permissions
+Jenkins
+/var/lib/jenkins
+
+Must be owned by
+
+jenkins
+
+Otherwise Jenkins cannot read or write its workspace.
+
+Docker
+/var/run/docker.sock
+
+If your user is not allowed to access this socket, you'll get:
+
+permission denied while trying to connect to the Docker daemon socket
+
+The solution is usually to add the user to the docker group (or use sudo when appropriate).
+
+Nginx
+/var/www/html
+
+If files are not readable by the web server user, your website may return errors such as "403 Forbidden".
+
+SSH
+~/.ssh/id_rsa
+
+Private key permissions must be restrictive (commonly 600), or SSH may refuse to use the key.
+
+Practice Commands
+pwd
+ls
+mkdir Linux
+cd Linux
+
+touch file1.txt
+touch file2.txt
+
+mkdir Docker
+mkdir AWS
+
+cp file1.txt backup.txt
+
+mv file2.txt notes.txt
+
+rm backup.txt
+
+cat notes.txt
+
+chmod 755 notes.txt
+
+chmod +x notes.txt
+
+ln notes.txt hardlink
+
+ln -s notes.txt softlink
+
+ls -li
+
+whoami
+
+umask
+Interview Questions
+1. Difference between cp and mv?
+cp copies files or directories.
+mv moves or renames them.
+2. Difference between rm and rmdir?
+rm removes files (and with -r, directories).
+rmdir removes only empty directories.
+3. What does 755 mean?
+Owner: read, write, execute.
+Group: read, execute.
+Others: read, execute.
+4. What is the difference between a hard link and a symbolic link?
+A hard link points directly to the same file data (same inode).
+A symbolic link points to the file's path, like a shortcut.
+5. Why is chmod 777 discouraged?
+
+It allows anyone to read, modify, and execute the file, creating significant security risks.
+
+Tomorrow (Day 3)
+
+We'll cover the commands that Linux administrators use constantly:
+
+cat, less, more, head, tail
+grep, find, locate, which, whereis
+sort, uniq, cut, awk, sed
+vim editor from beginner to interview level
+Real log searching in /var/log
+Troubleshooting techniques used by DevOps engineers
+
+By the end of Day 3, you'll be comfortable searching, editing, and analyzing files on a Linux server like a junior Linux administrator with practical experience.
+
+
+--------------------------------------------------------day 3 --------------------------------------------------------------------------------------
+
+
+Linux Masterclass – Day 3
+File Reading, Searching, Text Processing & Vim Editor
+
+Level: Beginner → 1 Year DevOps Engineer
+
+Today you're going to learn the commands that Linux administrators use every single day. If a server goes down, a Jenkins build fails, Docker doesn't start, or Nginx throws a 502 error, these are the commands you'll use first. This is where Linux starts feeling like real DevOps work.
+
+Today's Topics
+Viewing files
+Reading large log files
+Searching inside files
+Finding files
+Searching commands
+File comparison
+Sorting data
+Cut, Paste, AWK, SED
+Pipes (|)
+Redirection (>, >>, <)
+tee
+xargs
+Vim Editor (Beginner → Advanced)
+Real production troubleshooting
+Real Company Scenario
+
+Imagine you're working in a company.
+
+At 9:30 AM your manager says:
+
+"Production website is down. Check immediately."
+
+Will you start opening folders manually?
+
+No.
+
+You'll immediately go to the log files.
+
+Example
+
+cd /var/log
+
+Then
+
+ls
+
+You'll see
+
+messages
+syslog
+secure
+nginx
+httpd
+journal
+
+Now let's learn how to investigate.
+
+cat
+
+Displays the entire file.
+
+cat file.txt
+
+Example
+
+Docker
+Linux
+AWS
+Jenkins
+Multiple files
+cat file1 file2
+
+Shows both one after another.
+
+Number the lines
+cat -n file.txt
+
+Output
+
+1 Linux
+
+2 Docker
+
+3 AWS
+
+Useful when discussing specific lines in a file.
+
+less
+
+One of the most important commands.
+
+less /var/log/syslog
+
+Unlike cat, it doesn't load everything at once. It lets you scroll.
+
+Controls
+
+Space → Next page
+
+b → Previous page
+
+/word → Search
+
+n → Next match
+
+Shift+G → Last line
+
+g → First line
+
+q → Quit
+
+Real DevOps engineers often prefer less for large log files.
+
+more
+more file.txt
+
+Older pager.
+
+Less powerful than less.
+
+head
+
+Shows the beginning of a file.
+
+head file.txt
+
+Default
+
+First 10 lines
+
+Example
+
+head -20 file.txt
+
+Shows first 20 lines.
+
+tail
+
+Shows the end of a file.
+
+tail file.txt
+
+Default
+
+Last 10 lines
+
+Show 25 lines
+
+tail -25 file.txt
+Live Log Monitoring
+
+One of the most used commands in production.
+
+tail -f /var/log/syslog
+
+-f
+
+means
+
+Follow.
+
+Whenever new logs arrive, they appear automatically.
+
+This is how DevOps engineers monitor:
+
+Jenkins
+Docker
+Kubernetes
+Nginx
+Apache
+Applications
+grep
+
+Search inside files.
+
+Example
+
+grep error app.log
+
+Shows only lines containing
+
+error
+
+Ignore case
+
+grep -i error app.log
+
+Matches
+
+Error
+
+ERROR
+
+error
+
+Line numbers
+
+grep -n docker file.txt
+
+Output
+
+14:Docker Started
+
+Recursive search
+
+grep -R nginx /etc
+
+Searches all configuration files under /etc.
+
+Invert search
+
+grep -v INFO app.log
+
+Shows everything except lines containing INFO.
+
+Count matches
+
+grep -c ERROR app.log
+find
+
+Searches the filesystem.
+
+Example
+
+find / -name docker.service
+
+Searches from the root directory.
+
+Find all log files
+
+find /var/log -name "*.log"
+
+Find directories
+
+find . -type d
+
+Find files
+
+find . -type f
+
+Find empty files
+
+find . -empty
+
+Find files larger than 100 MB
+
+find / -size +100M
+
+Useful when disks are full.
+
+locate
+
+Much faster than find because it uses a database.
+
+locate nginx.conf
+
+If nothing appears, update the database:
+
+sudo updatedb
+which
+
+Shows where a command is located.
+
+which docker
+
+Output
+
+/usr/bin/docker
+whereis
+
+Shows binary, source, and manual page.
+
+whereis docker
+
+Example
+
+docker
+
+/usr/bin/docker
+
+/usr/share/man
+diff
+
+Compares files.
+
+diff old.txt new.txt
+
+Shows differences line by line.
+
+Very useful for configuration comparisons.
+
+sort
+
+Sort alphabetically.
+
+sort names.txt
+
+Reverse
+
+sort -r names.txt
+
+Numeric
+
+sort -n numbers.txt
+uniq
+
+Removes duplicate adjacent lines.
+
+sort names.txt | uniq
+
+Count duplicates
+
+sort names.txt | uniq -c
+cut
+
+Extract columns.
+
+Example CSV
+
+Sai,24,DevOps
+
+Command
+
+cut -d "," -f1 file.csv
+
+Output
+
+Sai
+paste
+
+Combines files side by side.
+
+paste names.txt ages.txt
+wc
+
+Count
+
+wc file.txt
+
+Output
+
+Lines
+
+Words
+
+Characters
+
+Only lines
+
+wc -l file.txt
+tr
+
+Replace characters.
+
+echo linux | tr a-z A-Z
+
+Output
+
+LINUX
+xargs
+
+Converts input into command arguments.
+
+Delete all log files found by find:
+
+find . -name "*.log" | xargs rm
+
+Be careful—this executes the rm command on every result.
+
+tee
+
+Display output and save it at the same time.
+
+ls | tee output.txt
+
+You see the output on screen, and it's also written to output.txt.
+
+Append
+
+ls | tee -a output.txt
+Pipes
+
+One of Linux's greatest features.
+
+|
+
+Passes the output of one command into another.
+
+Example
+
+cat file.txt | grep Docker
+
+Meaning
+
+Read the file, then search for "Docker".
+
+Another
+
+ps -ef | grep nginx
+
+Show all processes, then filter for Nginx.
+
+Redirection
+
+Overwrite
+
+>
+
+Example
+
+ls > files.txt
+
+Saves output to files.txt.
+
+Append
+
+>>
+date >> files.txt
+
+Adds to the existing file.
+
+Input redirection
+
+<
+
+Used to provide file contents as input to a command.
+
+awk
+
+A powerful text-processing language.
+
+Example
+
+awk '{print $1}' file.txt
+
+Prints the first column.
+
+Second column
+
+awk '{print $2}'
+
+Example
+
+Sai DevOps
+
+Ravi AWS
+
+Command
+
+awk '{print $2}'
+
+Output
+
+DevOps
+
+AWS
+sed
+
+Stream editor.
+
+Replace text
+
+sed 's/Linux/Ubuntu/' file.txt
+
+Only displays the change.
+
+To save it:
+
+sed -i 's/Linux/Ubuntu/g' file.txt
+
+-i edits the file in place.
+
+Delete line 5
+
+sed -i '5d' file.txt
+Vim Editor
+
+This is the editor you'll use on remote Linux servers.
+
+Open a file
+
+vim file.txt
+Vim Modes
+
+There are three main modes:
+
+1. Normal Mode
+
+Default mode.
+
+Navigate and execute commands.
+
+2. Insert Mode
+
+Press
+
+i
+
+Now you can type.
+
+3. Command Mode
+
+Press
+
+Esc
+
+Then type commands beginning with :.
+
+Save
+:w
+Quit
+:q
+Save and Quit
+:wq
+
+or
+
+ZZ
+
+(from Normal Mode)
+
+Quit Without Saving
+:q!
+Delete Line
+
+Press
+
+dd
+Copy Line
+yy
+Paste
+p
+Undo
+u
+Redo
+Ctrl+r
+Search
+/error
+
+Next result
+
+n
+
+Previous
+
+N
+Go to Last Line
+Shift+G
+Go to First Line
+gg
+Production Example
+
+Your manager says:
+
+"Jenkins deployment failed."
+
+You investigate:
+
+cd /var/log
+
+Check Jenkins logs (path may vary by distribution):
+
+tail -50 jenkins/jenkins.log
+
+Search for errors:
+
+grep -i error jenkins/jenkins.log
+
+Search for exceptions:
+
+grep Exception jenkins/jenkins.log
+
+Open the configuration:
+
+vim /etc/default/jenkins
+
+Make the required change, save, and restart the service.
+
+Most Used Log Locations
+/var/log/syslog
+
+/var/log/messages
+
+/var/log/auth.log
+
+/var/log/secure
+
+/var/log/nginx/error.log
+
+/var/log/httpd/error_log
+
+/var/log/jenkins
+
+/var/log/docker.log
+
+These paths can vary slightly depending on the Linux distribution and how the software is installed.
+
+Commands Every 1-Year DevOps Engineer Should Know
+cat
+less
+head
+tail
+tail -f
+grep
+find
+locate
+which
+whereis
+diff
+sort
+uniq
+cut
+paste
+wc
+awk
+sed
+tee
+xargs
+vim
+Practice Lab
+mkdir LinuxLab
+cd LinuxLab
+
+touch file1.txt
+
+echo "Linux" > file1.txt
+echo "Docker" >> file1.txt
+echo "Jenkins" >> file1.txt
+
+cat file1.txt
+
+head file1.txt
+
+tail file1.txt
+
+grep Docker file1.txt
+
+wc file1.txt
+
+sort file1.txt
+
+sed 's/Linux/Ubuntu/' file1.txt
+
+awk '{print $1}' file1.txt
+
+vim file1.txt
+Interview Questions
+1. What is the difference between cat and less?
+cat displays the entire file at once.
+less lets you scroll through large files interactively.
+2. What is the difference between grep and find?
+grep searches inside file contents.
+find searches for files and directories.
+3. Why use tail -f?
+
+To monitor log files in real time as new entries are written.
+
+4. What is a pipe (|)?
+
+It sends the output of one command as the input to another command.
+
+5. What does sed -i do?
+
+It edits the original file directly instead of only displaying the modified output.
+
+Day 4 Preview
+
+Tomorrow we'll move into Linux Users, Groups, Environment Variables, Authentication, and sudo, covering:
+
+User creation and deletion
+Groups and permissions
+/etc/passwd, /etc/shadow, /etc/group
+sudo and privilege escalation
+Environment variables (PATH, HOME, USER)
+Shell profiles (.bashrc, .profile)
+SSH authentication and key basics
+Real production user-management scenarios
+
+These are the topics you'll regularly encounter while managing Linux servers in a DevOps role.
+
+
+
+----------------------------------------------------------------------------day 4 --------------------------------------------------------------------------
+
+Linux Masterclass – Day 4
+Users, Groups, Sudo, Environment Variables & Authentication
+
+Level: Beginner → 1 Year DevOps Engineer
+
+Today is one of the most important Linux classes. Every DevOps engineer manages users, permissions, SSH access, service accounts, and environment variables daily. During interviews, many questions come from these topics because they reflect real production work.
+
+Today's Topics
+What is a User?
+Types of Users
+Root User
+System Users
+Service Accounts
+Groups
+Primary vs Secondary Groups
+/etc/passwd
+/etc/shadow
+/etc/group
+Create/Delete Users
+Password Management
+sudo
+su
+Environment Variables
+PATH Variable
+.bashrc
+.profile
+SSH Basics
+Real Company Scenarios
+Interview Questions
+Imagine a Company
+
+Suppose a company has:
+
+CEO
+System Administrator
+Developers
+QA Engineers
+HR
+Finance
+Interns
+
+Not everyone has the same access.
+
+HR can't modify production servers.
+Developers shouldn't access payroll files.
+Interns shouldn't restart production services.
+
+Linux follows the same principle.
+
+Every person who logs into Linux is a user.
+
+Types of Users
+1. Root User
+
+The most powerful user.
+
+Username:
+
+root
+
+UID:
+
+0
+
+Can:
+
+Install software
+Delete users
+Restart servers
+Modify any file
+Change permissions
+Manage networking
+
+Root can do almost anything.
+
+2. Normal Users
+
+Examples:
+
+sai
+ubuntu
+ec2-user
+developer
+john
+
+Used for daily work.
+
+Example home directory:
+
+/home/sai
+3. System Users
+
+Created automatically for services.
+
+Examples:
+
+nginx
+
+mysql
+
+docker
+
+jenkins
+
+apache
+
+These accounts run services and usually don't log in interactively.
+
+User IDs (UID)
+
+Every user has a unique number.
+
+Check your identity:
+
+id
+
+Example:
+
+uid=1000(sai)
+
+gid=1000(sai)
+
+groups=1000(sai),27(sudo),999(docker)
+
+Explanation:
+
+UID → User ID
+GID → Primary Group ID
+Groups → Additional groups
+Current User
+whoami
+
+Output:
+
+sai
+User Information
+id sai
+
+Shows:
+
+UID
+GID
+Groups
+Create User
+sudo useradd devops
+
+Creates:
+
+/home/devops
+
+may need options depending on distribution (for example, -m to create the home directory on some systems).
+
+Set Password
+
+sudo passwd devops
+
+You'll be prompted to enter a new password.
+
+Switch User
+
+su - devops
+
+Now you're logged in as devops.
+
+Return
+
+exit
+Delete User
+sudo userdel devops
+
+Deletes the account.
+
+Delete user and home directory:
+
+sudo userdel -r devops
+Important Files
+
+Every Linux Administrator should know these.
+
+/etc/passwd
+
+Contains user account information.
+
+View:
+
+cat /etc/passwd
+
+Example:
+
+sai:x:1000:1000:Sai:/home/sai:/bin/bash
+
+Breakdown:
+
+Username
+
+Password placeholder
+
+UID
+
+GID
+
+Description
+
+Home Directory
+
+Default Shell
+
+The actual password hash is not stored here on modern Linux systems.
+
+/etc/shadow
+
+Stores encrypted password hashes.
+
+sudo cat /etc/shadow
+
+Example:
+
+sai:$6$abcd....
+
+Only privileged users should be able to read this file.
+
+/etc/group
+
+Contains group information.
+
+cat /etc/group
+
+Example:
+
+docker:x:999:sai
+
+Meaning:
+
+Group:
+
+docker
+
+Members:
+
+sai
+Groups
+
+Groups simplify permission management.
+
+Instead of assigning permissions to every user individually, you assign permissions to a group.
+
+Example:
+
+Developers
+
+QA
+
+DevOps
+
+HR
+
+Finance
+
+Create Group
+
+sudo groupadd developers
+
+Add User to Group
+
+sudo usermod -aG developers sai
+
+Explanation:
+
+-a
+
+Append
+
+G
+
+Group
+
+Always use -aG together to avoid removing existing supplementary group memberships.
+
+Check Groups
+
+groups sai
+Primary Group
+
+Every user has one primary group.
+
+Example:
+
+sai
+
+Primary group:
+
+sai
+Secondary Groups
+
+One user can belong to many groups.
+
+Example:
+
+docker
+
+sudo
+
+developers
+sudo
+
+Means
+
+Super User Do
+
+Example:
+
+sudo apt update
+
+Runs the command with elevated privileges.
+
+Why Not Always Use Root?
+
+Because mistakes happen.
+
+Imagine running:
+
+rm -rf /
+
+as root.
+
+It could attempt to delete the entire system.
+
+Using sudo limits elevated access to only the commands that require it.
+
+sudoers File
+
+Configuration:
+
+/etc/sudoers
+
+Edit safely with:
+
+sudo visudo
+
+visudo checks the syntax before saving, helping prevent configuration errors.
+
+su
+
+Means
+
+Switch User
+
+Become root:
+
+su -
+
+Become another user:
+
+su - devops
+Environment Variables
+
+Every login session has variables.
+
+Check:
+
+env
+
+or
+
+printenv
+
+Common Variables
+
+HOME
+echo $HOME
+
+Output:
+
+/home/sai
+USER
+echo $USER
+
+Output:
+
+sai
+SHELL
+echo $SHELL
+
+Output:
+
+/bin/bash
+PATH
+
+Very important.
+
+echo $PATH
+
+Example:
+
+/usr/local/bin
+
+/usr/bin
+
+/bin
+
+When you type:
+
+docker
+
+Linux searches these directories in order until it finds the executable.
+
+Export Variable
+export NAME=Linux
+
+Check:
+
+echo $NAME
+
+Output:
+
+Linux
+Make Variables Permanent
+.bashrc
+
+Location:
+
+~/.bashrc
+
+Runs for interactive Bash shells.
+
+Example:
+
+export JAVA_HOME=/usr/lib/jvm/java17
+
+After editing:
+
+source ~/.bashrc
+
+or
+
+. ~/.bashrc
+.profile
+
+Used for login shells on many systems.
+
+You can place environment variable definitions here if appropriate.
+
+Aliases
+
+Instead of typing:
+
+ls -la
+
+Create:
+
+alias ll="ls -la"
+
+Now simply type:
+
+ll
+
+To make it permanent, add the alias to your shell startup file (such as .bashrc for Bash).
+
+SSH Basics
+
+SSH allows secure remote login.
+
+Connect:
+
+ssh user@server-ip
+
+Example:
+
+ssh ubuntu@54.123.45.67
+
+SSH Keys
+
+Generate:
+
+ssh-keygen
+
+Files created:
+
+~/.ssh/id_rsa
+
+~/.ssh/id_rsa.pub
+id_rsa → Private key (keep secret)
+id_rsa.pub → Public key (copy to the server)
+
+Modern systems may use newer key types such as ed25519, but the concept is the same.
+
+Authorized Keys
+
+Server file:
+
+~/.ssh/authorized_keys
+
+This file contains the public keys allowed to log in.
+
+SSH Configuration
+
+Server configuration:
+
+/etc/ssh/sshd_config
+
+Restart after changes (command depends on the distribution):
+
+sudo systemctl restart sshd
+
+or
+
+sudo systemctl restart ssh
+Production Scenario
+
+Your manager says:
+
+"The Jenkins deployment is failing with 'Permission denied'."
+
+Investigation:
+
+Check owner:
+
+ls -l /var/lib/jenkins
+
+If owned by the wrong user:
+
+sudo chown -R jenkins:jenkins /var/lib/jenkins
+
+Restart:
+
+sudo systemctl restart jenkins
+
+Problem solved.
+
+Another Scenario
+
+Docker says:
+
+permission denied while trying to connect to Docker daemon
+
+Check groups:
+
+groups
+
+If the docker group is missing:
+
+sudo usermod -aG docker sai
+
+Log out and back in (or start a new session) for the group membership to take effect.
+
+Practice Lab
+whoami
+
+id
+
+groups
+
+sudo groupadd devops
+
+sudo useradd -m engineer
+
+sudo passwd engineer
+
+sudo usermod -aG devops engineer
+
+cat /etc/passwd
+
+cat /etc/group
+
+echo $HOME
+
+echo $USER
+
+echo $PATH
+
+export TEST=Linux
+
+echo $TEST
+
+alias ll="ls -la"
+
+source ~/.bashrc
+Interview Questions
+1. What is the difference between sudo and su?
+sudo runs a specific command with elevated privileges.
+su switches to another user account (often root).
+2. What is the difference between /etc/passwd and /etc/shadow?
+/etc/passwd stores account information.
+/etc/shadow stores encrypted password hashes.
+3. What is the PATH variable?
+
+It is a list of directories Linux searches when you run a command.
+
+4. What is the difference between a primary and a secondary group?
+Every user has one primary group.
+A user can belong to multiple secondary (supplementary) groups.
+5. Why do we use SSH keys instead of passwords?
+
+SSH keys provide stronger authentication and are commonly used for automated, secure, passwordless access between systems.
+
+Day 5 Preview
+
+Tomorrow you'll learn Processes, Services, Systemd, Logs, Jobs, Signals, CPU, Memory, and Troubleshooting, including:
+
+Process lifecycle
+ps, top, htop
+kill, killall, pkill
+Foreground vs background jobs
+systemctl
+journalctl
+nice and renice
+Zombie and orphan processes
+CPU and memory monitoring
+Real production incident troubleshooting
+
+By the end of Day 5, you'll understand how Linux runs applications and services, which is essential for managing Jenkins, Docker, Kubernetes, Nginx, databases, and other production workloads.
+
+
+
+-----------------------------------------------------------------------day 5 ------------------------------------------------------------------------
+
+Linux Masterclass – Day 5
+Processes, Services, Systemd & Real-Time Troubleshooting
+
+Level: Beginner → 1 Year DevOps Engineer
+
+Today is one of the most important Linux classes for DevOps. If Jenkins stops working, Docker won't start, Kubernetes nodes become NotReady, or Nginx returns 502 Bad Gateway, you'll spend most of your time working with processes, services, logs, CPU, memory, and systemd. This is exactly what a Linux administrator does every day.
+
+Today's Topics
+What is a Process?
+Process Life Cycle
+Process States
+PID & PPID
+Foreground & Background Processes
+Jobs
+ps
+top
+htop
+kill, pkill, killall
+Signals
+nice & renice
+Services
+systemd
+systemctl
+journalctl
+Zombie & Orphan Processes
+CPU & Memory Monitoring
+Real Production Troubleshooting
+Interview Questions
+Imagine a Company
+
+Suppose your company has:
+
+Manager
+
+Developer
+
+Tester
+
+HR
+
+Finance
+
+Every employee is doing some work.
+
+Linux is exactly the same.
+
+Every running program is called a process.
+
+Examples
+
+Chrome
+
+Docker
+
+Jenkins
+
+Nginx
+
+MySQL
+
+VS Code
+
+When they run, they become processes.
+
+What is a Process?
+
+A process is a program that is currently running.
+
+Example
+
+You have
+
+docker
+
+installed.
+
+When you execute
+
+docker ps
+
+Linux starts a process.
+
+After it finishes
+
+The process ends.
+
+Process Life Cycle
+Program
+
+↓
+
+Running
+
+↓
+
+Waiting
+
+↓
+
+Running
+
+↓
+
+Finished
+Process ID (PID)
+
+Every process has a unique ID.
+
+Example
+
+PID
+
+102
+
+225
+
+568
+
+1245
+
+Think of PID like an Aadhaar number for a running program.
+
+Parent Process (PPID)
+
+Every process is started by another process.
+
+Example
+
+systemd
+
+↓
+
+bash
+
+↓
+
+vim
+
+↓
+
+grep
+
+Here
+
+systemd
+
+is the parent.
+
+Check
+
+ps -ef
+
+Example
+
+UID PID PPID CMD
+
+root 1 0 systemd
+
+sai 520 1 bash
+
+sai 760 520 vim
+
+Meaning
+
+PID 760
+
+Parent
+
+520
+
+bash
+Process States
+
+Linux processes can be in different states.
+
+R
+
+Running
+S
+
+Sleeping
+D
+
+Uninterruptible Sleep
+
+Usually waiting for disk I/O.
+
+T
+
+Stopped
+Z
+
+Zombie
+
+Interview favorite.
+
+ps Command
+
+Shows running processes.
+
+ps
+
+Only current shell.
+
+Complete
+
+ps -ef
+
+or
+
+ps aux
+
+These are the most common commands.
+
+Find Jenkins
+
+ps -ef | grep jenkins
+
+Find Docker
+
+ps -ef | grep docker
+top
+
+Real-time monitoring.
+
+top
+
+Shows
+
+CPU
+Memory
+Processes
+PID
+Running Time
+
+Updates every few seconds.
+
+Useful Keys
+
+P
+
+Sort CPU
+M
+
+Sort Memory
+q
+
+Quit
+htop
+
+Better version of top.
+
+htop
+
+Shows
+
+Colors
+Mouse support
+Easier navigation
+
+If not installed:
+
+sudo apt install htop
+
+or
+
+sudo yum install htop
+
+depending on your distribution.
+
+Kill Process
+
+Suppose process
+
+PID
+
+2456
+
+Terminate it
+
+kill 2456
+
+This sends SIGTERM (15) by default, allowing the process to exit gracefully.
+
+Force Kill
+
+kill -9 2456
+
+Signal
+
+SIGKILL
+
+Immediately stops the process.
+
+Kill by Name
+
+pkill nginx
+
+Kill All
+
+killall java
+
+Terminates processes matching the given name.
+
+Signals
+
+Linux communicates with processes using signals.
+
+Common ones
+
+1
+
+SIGHUP
+
+Reload
+2
+
+SIGINT
+
+Ctrl+C
+9
+
+SIGKILL
+
+Force Stop
+15
+
+SIGTERM
+
+Graceful Stop
+18
+
+SIGCONT
+
+Continue
+19
+
+SIGSTOP
+
+Pause
+
+Interview Question:
+
+Why use SIGTERM before SIGKILL?
+
+Because SIGTERM gives the application a chance to clean up and save data before exiting.
+
+Foreground Process
+
+Runs on your terminal.
+
+Example
+
+vim file.txt
+
+Until it closes
+
+You cannot type another command in that shell.
+
+Background Process
+
+Runs without occupying your terminal.
+
+sleep 100 &
+
+Notice
+
+&
+
+means
+
+Background.
+
+Jobs
+
+See background jobs.
+
+jobs
+
+Output
+
+[1]+ Running
+
+sleep 100
+
+Bring back
+
+fg
+
+Background again
+
+bg
+nohup
+
+Suppose you're running a long backup.
+
+If you close SSH
+
+It stops.
+
+Solution
+
+nohup backup.sh &
+
+Now it continues even after logout.
+
+Output is typically written to nohup.out unless redirected.
+
+Nice
+
+Priority.
+
+Linux priorities range from
+
+-20
+
+Highest Priority
+
+to
+
+19
+
+Lowest Priority
+
+Lower nice value = higher scheduling priority.
+
+Run
+
+nice -n 10 python script.py
+
+Change existing process
+
+renice 5 PID
+
+Requires appropriate privileges.
+
+Services
+
+A service runs continuously in the background.
+
+Examples
+
+Docker
+
+Nginx
+
+Jenkins
+
+Apache
+
+MySQL
+
+SSH
+
+These are managed by systemd on most modern Linux distributions.
+
+systemd
+
+PID
+
+1
+
+Usually
+
+systemd
+
+It starts and manages services during boot.
+
+systemctl
+
+Check status
+
+systemctl status nginx
+
+Output
+
+Active
+
+Running
+
+or
+
+Failed
+
+Start
+
+sudo systemctl start nginx
+
+Stop
+
+sudo systemctl stop nginx
+
+Restart
+
+sudo systemctl restart nginx
+
+Reload configuration
+
+sudo systemctl reload nginx
+
+Enable at boot
+
+sudo systemctl enable nginx
+
+Disable
+
+sudo systemctl disable nginx
+
+List services
+
+systemctl list-units --type=service
+journalctl
+
+Shows logs collected by systemd.
+
+Entire log
+
+journalctl
+
+Latest logs
+
+journalctl -n 50
+
+Follow live logs
+
+journalctl -f
+
+Specific service
+
+journalctl -u nginx
+
+Today's logs
+
+journalctl --since today
+CPU Information
+lscpu
+
+Shows
+
+CPUs
+Architecture
+Threads
+Cores
+Memory
+free -h
+
+Output
+
+Total
+
+Used
+
+Free
+
+-h
+
+means
+
+Human readable.
+
+Disk Usage by Processes
+ps aux --sort=-%mem
+
+Largest memory consumers first.
+
+CPU
+
+ps aux --sort=-%cpu
+Uptime
+uptime
+
+Shows
+
+System running time
+Load average
+Logged-in users
+Load Average
+
+Example
+
+0.45
+
+0.30
+
+0.20
+
+Represents average runnable processes over 1, 5, and 15 minutes.
+
+As a rough guideline, compare these values with the number of CPU cores to judge system load.
+
+Zombie Process
+
+Definition
+
+Process finished
+
+Parent didn't collect exit status.
+
+State
+
+Z
+
+Check
+
+ps aux | grep Z
+
+Usually you fix the parent process rather than trying to kill the zombie itself.
+
+Orphan Process
+
+Parent died
+
+Child still running.
+
+Linux reassigns it to
+
+systemd
+
+(PID 1 on modern systems).
+
+Real Production Incident 1
+
+Manager:
+
+Docker isn't starting.
+
+Steps
+
+Check service
+
+systemctl status docker
+
+Read logs
+
+journalctl -u docker
+
+Check process
+
+ps -ef | grep docker
+
+Restart
+
+systemctl restart docker
+
+Verify
+
+docker ps
+Real Production Incident 2
+
+Website is down.
+
+Check
+
+systemctl status nginx
+
+Read
+
+journalctl -u nginx
+
+Check configuration
+
+nginx -t
+
+Restart
+
+systemctl restart nginx
+
+Verify
+
+curl http://localhost
+Real Production Incident 3
+
+Server is slow.
+
+Check CPU
+
+top
+
+Check Memory
+
+free -h
+
+Check Largest Process
+
+ps aux --sort=-%cpu
+
+or
+
+ps aux --sort=-%mem
+
+Kill if necessary
+
+kill PID
+
+or
+
+kill -9 PID
+
+only if a graceful termination doesn't work.
+
+Commands Every DevOps Engineer Uses
+ps
+
+ps -ef
+
+top
+
+htop
+
+kill
+
+kill -9
+
+pkill
+
+killall
+
+jobs
+
+fg
+
+bg
+
+nohup
+
+nice
+
+renice
+
+systemctl
+
+journalctl
+
+free -h
+
+lscpu
+
+uptime
+Practice Lab
+ps
+
+ps -ef
+
+top
+
+free -h
+
+lscpu
+
+uptime
+
+sleep 100 &
+
+jobs
+
+fg
+
+bg
+
+nohup sleep 200 &
+
+ps aux | grep sleep
+
+kill PID
+
+systemctl status ssh
+
+systemctl status docker
+
+journalctl -n 20
+
+Replace PID with the actual process ID from your system.
+
+Interview Questions
+1. What is the difference between a program and a process?
+A program is a file stored on disk.
+A process is a running instance of that program.
+2. What is a PID?
+
+A unique Process ID assigned to every running process.
+
+3. Difference between kill and kill -9?
+kill sends SIGTERM (15) for graceful shutdown.
+kill -9 sends SIGKILL (9), forcing immediate termination.
+4. What is systemctl?
+
+A command used to manage services controlled by systemd.
+
+5. What is a Zombie process?
+
+A process that has finished execution but still has an entry in the process table because its parent hasn't collected its exit status.
+
+6. What is journalctl?
+
+A command to view logs collected by the systemd journal.
+
+Day 6 Preview
+
+Tomorrow you'll learn one of the most practical Linux administration topics:
+
+Disks and partitions
+Filesystems
+Mounting and unmounting
+df, du, lsblk, blkid
+fdisk
+mkfs
+mount and umount
+/etc/fstab
+LVM (Logical Volume Manager)
+Swap memory
+Disk troubleshooting
+Real production storage incidents
+
+These are core skills for managing servers that host Docker containers, Kubernetes nodes, databases, Jenkins, and cloud virtual machines.
+
+
+
+-------------------------------------------------------------------day 6 -----------------------------------------------------------------------------
+
+
+Linux Masterclass – Day 6
+Disks, Partitions, File Systems, Mounting & LVM
+
+Level: Beginner → 1 Year DevOps Engineer
+
+Today you'll learn one of the most important topics for a Linux Administrator and DevOps Engineer.
+
+Whenever AWS creates a new EBS volume, Azure creates a Managed Disk, Docker runs out of space, Kubernetes nodes show DiskPressure, or Jenkins reports No space left on device, these are the concepts you'll use to solve the problem.
+
+Today's Topics
+Hard Disk
+Block Devices
+Partitions
+File Systems
+Mounting
+Unmounting
+Mount Points
+lsblk
+blkid
+fdisk
+parted
+mkfs
+mount
+umount
+df
+du
+fstab
+UUID
+Swap
+LVM
+Real Company Examples
+Interview Questions
+Imagine a Company
+
+Suppose your company has a warehouse.
+
+Warehouse
+│
+├── Room 1
+├── Room 2
+├── Room 3
+├── Room 4
+
+Warehouse = Hard Disk
+
+Rooms = Partitions
+
+Files inside rooms = Data
+
+Linux storage works exactly like this.
+
+What is a Hard Disk?
+
+A hard disk stores data permanently.
+
+Examples
+
+SSD
+HDD
+NVMe
+AWS EBS
+Azure Managed Disk
+
+Linux sees them as devices.
+
+Example
+
+/dev/sda
+/dev/sdb
+/dev/nvme0n1
+
+Notice
+
+Everything starts with
+
+/dev
+
+Because Linux treats hardware as files.
+
+Device Naming
+
+First Disk
+
+/dev/sda
+
+Second Disk
+
+/dev/sdb
+
+Third
+
+/dev/sdc
+
+NVMe SSD
+
+/dev/nvme0n1
+
+AWS EC2 commonly uses NVMe device names on newer instance types.
+
+Partitions
+
+One disk can be divided.
+
+Example
+
+/dev/sda
+
+│
+
+├── sda1
+
+├── sda2
+
+├── sda3
+
+Like
+
+One house
+
+↓
+
+Three bedrooms.
+
+Each partition stores different data.
+
+View Disks
+
+Most common command
+
+lsblk
+
+Example
+
+NAME
+
+sda
+
+├── sda1
+
+├── sda2
+
+└── sda3
+
+sdb
+
+Meaning
+
+One disk
+
+Three partitions
+
+Another disk
+
+Detailed
+
+lsblk -f
+
+Shows
+
+File System
+UUID
+Mount Point
+Block Device Information
+blkid
+
+Example
+
+/dev/sda1
+
+UUID="A123"
+
+TYPE="ext4"
+
+UUID is a unique identifier for the filesystem.
+
+Disk Usage
+
+One of the most used commands.
+
+df -h
+
+Output
+
+Filesystem
+
+Size
+
+Used
+
+Available
+
+Mounted On
+
+Example
+
+Filesystem
+
+Size
+
+Used
+
+Avail
+
+Mounted
+
+/dev/sda1
+
+50G
+
+25G
+
+25G
+
+/
+
+-h
+
+means
+
+Human Readable.
+
+Which Folder Uses More Space?
+du -sh /var
+
+Output
+
+4.2G
+
+Meaning
+
+The /var directory uses 4.2 GB.
+
+Check every folder
+
+du -sh *
+
+Very useful when cleaning servers.
+
+Real Example
+
+Suppose
+
+/var
+
+contains
+
+Docker
+
+Jenkins
+
+Logs
+
+If the server becomes full
+
+Check
+
+du -sh /var/*
+
+Immediately you'll know which directory is consuming the most space.
+
+File System
+
+A filesystem decides how data is organized and stored on a partition.
+
+Common filesystems:
+
+ext4
+
+xfs
+
+btrfs
+
+vfat
+
+ntfs
+
+In enterprise Linux:
+
+Ubuntu often defaults to ext4.
+RHEL and Rocky Linux commonly use xfs.
+Create File System
+
+Example
+
+sudo mkfs.ext4 /dev/sdb1
+
+Creates an ext4 filesystem.
+
+Warning: This erases existing data on that partition.
+
+XFS
+
+sudo mkfs.xfs /dev/sdb1
+Mounting
+
+Suppose
+
+/dev/sdb1
+
+exists.
+
+Linux cannot use it until it's mounted.
+
+Create mount point
+
+sudo mkdir /data
+
+Mount
+
+sudo mount /dev/sdb1 /data
+
+Now
+
+Everything stored in
+
+/data
+
+actually goes to
+
+/dev/sdb1
+
+Check
+
+mount
+
+or
+
+df -h
+Unmount
+sudo umount /data
+
+or
+
+sudo umount /dev/sdb1
+
+Notice
+
+It's
+
+umount
+
+Not
+
+unmount
+Permanent Mount
+
+Temporary mounts disappear after reboot.
+
+Permanent configuration lives in
+
+/etc/fstab
+
+View
+
+cat /etc/fstab
+
+Example
+
+UUID=xxxx
+
+/data
+
+ext4
+
+defaults
+
+0
+
+2
+
+After editing
+
+Always verify
+
+sudo mount -a
+
+If there are no errors, your fstab entry is likely correct.
+
+Why Use UUID?
+
+Device names can change.
+
+Example
+
+Today
+
+/dev/sdb
+
+Tomorrow
+
+/dev/sdc
+
+UUID remains the same.
+
+That's why production systems usually use UUIDs in /etc/fstab.
+
+Find UUID
+
+blkid
+fdisk
+
+Disk partition tool.
+
+View
+
+sudo fdisk -l
+
+Shows
+
+Disks
+Partitions
+Sizes
+Types
+
+Interactive mode
+
+sudo fdisk /dev/sdb
+
+Common commands inside fdisk:
+
+n → New partition
+
+d → Delete partition
+
+p → Print table
+
+w → Write changes
+
+q → Quit
+parted
+
+Modern partition tool.
+
+Supports larger disks and GPT partition tables.
+
+sudo parted /dev/sdb
+Swap Memory
+
+Swap is disk space used as extra virtual memory when RAM is exhausted.
+
+Check
+
+swapon --show
+
+or
+
+free -h
+
+Output
+
+Swap
+
+2G
+
+Turn Off
+
+sudo swapoff -a
+
+Turn On
+
+sudo swapon -a
+LVM
+
+Logical Volume Manager
+
+One of the favorite DevOps interview topics.
+
+Traditional storage
+
+Disk
+
+↓
+
+Partition
+
+↓
+
+File System
+
+LVM
+
+Disk
+
+↓
+
+Physical Volume (PV)
+
+↓
+
+Volume Group (VG)
+
+↓
+
+Logical Volume (LV)
+
+↓
+
+Filesystem
+
+↓
+
+Mount
+Why LVM?
+
+Suppose
+
+Your server has
+
+100 GB
+
+After six months
+
+The application needs
+
+150 GB
+
+Without LVM
+
+Very difficult.
+
+With LVM
+
+Simply extend the logical volume.
+
+No reinstall.
+
+No major downtime.
+
+LVM Components
+Physical Volume
+pvcreate /dev/sdb
+Volume Group
+vgcreate vgdata /dev/sdb
+Logical Volume
+lvcreate -L 20G -n lvdata vgdata
+
+Format
+
+mkfs.ext4 /dev/vgdata/lvdata
+
+Mount
+
+mount /dev/vgdata/lvdata /data
+
+Extend
+
+lvextend -L +20G /dev/vgdata/lvdata
+
+Then resize the filesystem.
+
+For ext4:
+
+resize2fs /dev/vgdata/lvdata
+
+For XFS:
+
+xfs_growfs /data
+Real DevOps Scenario 1
+
+Manager:
+
+Jenkins is failing.
+
+Error
+
+No space left on device
+
+Investigation
+
+df -h
+
+Root partition
+
+100%
+
+Check folders
+
+du -sh /var/*
+
+Find
+
+/var/lib/jenkins
+
+using
+
+35 GB
+
+Clean old builds or expand storage.
+
+Real DevOps Scenario 2
+
+Docker isn't working.
+
+Error
+
+No space left
+
+Check
+
+docker system df
+
+Then Linux
+
+df -h
+
+Remove unused Docker resources (with care) and confirm disk usage returns to normal.
+
+Real DevOps Scenario 3
+
+AWS EC2
+
+You attach
+
+100 GB EBS
+
+Next steps
+
+lsblk
+
+See new disk.
+
+fdisk
+
+Create partition.
+
+mkfs.ext4
+
+Format.
+
+mkdir /data
+mount
+
+Mount.
+
+vi /etc/fstab
+
+Persist after reboot.
+
+Commands Every DevOps Engineer Should Know
+lsblk
+
+lsblk -f
+
+blkid
+
+df -h
+
+du -sh
+
+mount
+
+umount
+
+fdisk -l
+
+fdisk
+
+parted
+
+mkfs.ext4
+
+mkfs.xfs
+
+cat /etc/fstab
+
+mount -a
+
+free -h
+
+swapon
+
+swapoff
+
+pvcreate
+
+vgcreate
+
+lvcreate
+
+lvextend
+
+resize2fs
+
+xfs_growfs
+Practice Lab
+lsblk
+
+lsblk -f
+
+blkid
+
+df -h
+
+du -sh /var
+
+du -sh *
+
+mount
+
+cat /etc/fstab
+
+free -h
+
+swapon --show
+
+sudo fdisk -l
+
+If you have a spare test disk or virtual machine, practice:
+
+sudo mkfs.ext4 /dev/sdb1
+
+sudo mkdir /data
+
+sudo mount /dev/sdb1 /data
+
+df -h
+
+sudo umount /data
+Interview Questions
+1. What is the difference between df and du?
+df shows disk usage of mounted filesystems.
+du shows disk usage of files and directories.
+2. Why do we use UUID instead of /dev/sdb1?
+
+Because device names can change after reboot or hardware changes, while UUID remains consistent.
+
+3. What is LVM?
+
+LVM (Logical Volume Manager) provides flexible storage management, allowing logical volumes to be resized more easily than traditional partitions.
+
+4. What is the purpose of /etc/fstab?
+
+It defines filesystems that should be mounted automatically during system boot.
+
+5. What is swap?
+
+Swap is disk space that Linux can use as virtual memory when physical RAM becomes insufficient.
+
+Day 7 Preview
+
+Tomorrow we'll cover Linux Networking, one of the highest-priority topics for DevOps interviews:
+
+IP addressing
+Network interfaces
+ip, ifconfig, ss, netstat
+DNS and /etc/resolv.conf
+/etc/hosts
+Routing
+ping, traceroute, curl, wget
+SSH networking
+Firewalls (iptables, firewalld, ufw)
+Port troubleshooting
+Real production network incidents involving Docker, Kubernetes, Jenkins, AWS, and Azure.
+
+By the end of Day 7, you'll be able to diagnose many common Linux networking problems that appear in production environments.
+
+
+-----------------------------------------------------------day 7 ---------------------------------------------------------------------------------------
+
+
+Linux Masterclass – Day 7
+Linux Networking (From Basic to 1-Year DevOps Engineer)
+
+Today is one of the highest-priority interview topics. Almost every DevOps engineer works with networking every day—whether deploying applications, configuring Kubernetes, troubleshooting Jenkins, or fixing cloud connectivity. If a website doesn't open, Docker containers can't communicate, or Kubernetes pods aren't reachable, networking is usually the first place to investigate.
+
+Today's Topics
+What is Networking?
+IP Address
+Public vs Private IP
+IPv4 vs IPv6
+CIDR
+Subnet Mask
+Network Interfaces
+MAC Address
+Default Gateway
+DNS
+Hostname
+Ports
+TCP vs UDP
+Ping
+SSH
+Curl & Wget
+ip Command
+ifconfig
+ss
+netstat
+nslookup
+dig
+traceroute
+route
+iptables
+firewalld
+ufw
+Real DevOps Troubleshooting
+Imagine a City
+
+Imagine a city.
+
+Every house has an address.
+
+House 1
+
+House 2
+
+House 3
+
+House 4
+
+If someone wants to deliver a package,
+
+They need the address.
+
+Linux networking works exactly the same way.
+
+Every computer has an address.
+
+That address is called an IP Address.
+
+What is an IP Address?
+
+IP = Internet Protocol
+
+Example
+
+192.168.1.10
+
+This identifies one machine on a network.
+
+Without an IP,
+
+No communication is possible.
+
+Public IP
+
+Accessible from the Internet.
+
+Example
+
+52.34.123.200
+
+AWS EC2
+
+Azure VM
+
+Google Cloud VM
+
+Usually have Public IPs (if configured).
+
+Private IP
+
+Used inside a network.
+
+Examples
+
+10.0.0.5
+
+172.16.20.15
+
+192.168.1.20
+
+These are private address ranges defined by RFC 1918.
+
+IPv4
+
+32-bit
+
+Example
+
+192.168.1.20
+
+Maximum theoretical addresses
+
+About
+
+4.3 Billion
+IPv6
+
+128-bit
+
+Example
+
+2001:db8::1
+
+Much larger address space.
+
+CIDR
+
+Example
+
+192.168.1.0/24
+
+Means
+
+Network
+
+192.168.1.0
+
+Mask
+
+255.255.255.0
+
+Common CIDRs
+
+/24
+
+256 IP addresses
+/16
+
+65536 IP addresses
+/32
+
+Single IP
+Subnet Mask
+
+Example
+
+255.255.255.0
+
+Determines
+
+Network
+
+Host
+
+Hostname
+
+Computer name.
+
+Check
+
+hostname
+
+Example
+
+ubuntu-server
+
+Change temporarily
+
+sudo hostname demo-server
+View IP Address
+
+Modern command
+
+ip addr
+
+or
+
+ip a
+
+Example
+
+eth0
+
+inet
+
+192.168.1.50
+Older Command
+ifconfig
+
+Still found on some systems, but ip is the modern replacement.
+
+Network Interfaces
+
+Think of an interface as a network card.
+
+Examples
+
+eth0
+
+ens33
+
+ens160
+
+lo
+Loopback Interface
+lo
+
+Address
+
+127.0.0.1
+
+Called
+
+localhost
+
+Used by the system to communicate with itself.
+
+Test
+
+ping 127.0.0.1
+MAC Address
+
+Hardware address of a network interface.
+
+Check
+
+ip link
+
+Example
+
+08:00:27:5A:7F:8B
+Default Gateway
+
+The router that sends traffic outside your local network.
+
+Check
+
+ip route
+
+Example
+
+default via 192.168.1.1
+
+Meaning
+
+Router
+
+192.168.1.1
+DNS
+
+Domain Name System
+
+Instead of remembering
+
+142.250.182.14
+
+You type
+
+google.com
+
+DNS converts the name into an IP address.
+
+DNS Configuration
+
+File
+
+/etc/resolv.conf
+
+Example
+
+nameserver 8.8.8.8
+
+Google DNS
+
+Hosts File
+/etc/hosts
+
+Example
+
+127.0.0.1 localhost
+
+192.168.1.20 appserver
+
+Useful for local name resolution and testing.
+
+Ping
+
+Tests connectivity.
+
+ping google.com
+
+Output
+
+64 bytes
+
+time=20ms
+
+Stop
+
+Ctrl+C
+Traceroute
+
+Shows the path packets take.
+
+traceroute google.com
+
+or
+
+tracepath google.com
+
+depending on what's installed.
+
+Useful for diagnosing routing issues.
+
+nslookup
+
+Resolve domain names.
+
+nslookup google.com
+
+Output
+
+Address
+
+142.250.x.x
+dig
+
+More detailed DNS tool.
+
+dig google.com
+
+Shows
+
+DNS Server
+Answer Section
+TTL
+Records
+Curl
+
+Very important.
+
+Checks websites and APIs.
+
+curl http://localhost
+
+Check headers
+
+curl -I https://google.com
+
+Output
+
+HTTP/1.1 200 OK
+
+POST request
+
+curl -X POST https://example.com/api
+
+Very common for API testing.
+
+wget
+
+Download files.
+
+wget https://example.com/file.zip
+
+Downloads the file to the current directory.
+
+SSH
+
+Connect to remote server.
+
+ssh ubuntu@192.168.1.20
+
+Port
+
+22
+
+Default SSH port.
+
+SCP
+
+Secure Copy
+
+Upload
+
+scp file.txt ubuntu@192.168.1.20:/home/ubuntu
+
+Download
+
+scp ubuntu@192.168.1.20:/tmp/file.txt .
+Ports
+
+Every service listens on a port.
+
+Examples
+
+Service	Port
+SSH	22
+HTTP	80
+HTTPS	443
+FTP	21
+DNS	53
+MySQL	3306
+PostgreSQL	5432
+Jenkins	8080
+Docker Registry	5000
+Kubernetes API	6443
+
+Interview favorite.
+
+TCP vs UDP
+TCP
+
+Reliable
+
+Connection-oriented
+
+Examples
+
+HTTP
+
+HTTPS
+
+SSH
+
+FTP
+UDP
+
+Fast
+
+Connectionless
+
+Examples
+
+DNS
+
+DHCP
+
+Streaming
+
+VoIP
+Check Listening Ports
+
+Modern command
+
+ss -tuln
+
+Options
+
+t → TCP
+
+u → UDP
+
+l → Listening
+
+n → Numeric
+
+Example
+
+0.0.0.0:22
+
+SSH is listening.
+
+Older command
+
+netstat -tulnp
+
+May require the net-tools package.
+
+Route Table
+
+View
+
+ip route
+
+Example
+
+default via 192.168.1.1
+
+Shows how traffic leaves the system.
+
+Firewall
+
+Linux firewall.
+
+Ubuntu commonly uses
+
+ufw
+
+Status
+
+sudo ufw status
+
+Allow SSH
+
+sudo ufw allow 22
+
+RHEL/Rocky commonly use
+
+firewalld
+
+Check
+
+sudo firewall-cmd --state
+
+Open HTTP
+
+sudo firewall-cmd --add-service=http --permanent
+
+sudo firewall-cmd --reload
+
+Advanced Firewall
+
+iptables
+
+View rules
+
+sudo iptables -L
+Real DevOps Incident 1
+
+Manager:
+
+Jenkins is not opening.
+
+Steps
+
+Check service
+
+systemctl status jenkins
+
+Check port
+
+ss -tuln | grep 8080
+
+If nothing appears
+
+Jenkins is not listening.
+
+Check logs
+
+journalctl -u jenkins
+Real DevOps Incident 2
+
+Website returns
+
+Connection Refused
+
+Check
+
+ss -tuln
+
+If port
+
+80
+
+is missing,
+
+Nginx may not be running.
+
+Check
+
+systemctl status nginx
+Real DevOps Incident 3
+
+Cannot SSH into EC2
+
+Check locally:
+
+ping server-ip
+
+If reachable:
+
+ssh ubuntu@server-ip
+
+If SSH still fails, verify:
+
+SSH service is running.
+Port 22 is listening (ss -tuln).
+Firewall rules allow port 22.
+AWS Security Group or Azure NSG allows inbound SSH.
+Correct key pair and username are being used.
+Real DevOps Incident 4
+
+Application can't reach database.
+
+Check
+
+ping database-server
+
+Test database port
+
+nc -zv database-server 3306
+
+or
+
+telnet database-server 3306
+
+(if available).
+
+If the port isn't reachable, investigate firewalls, security groups, routing, or whether the database service is running.
+
+Commands Every DevOps Engineer Must Know
+ip a
+
+ip addr
+
+ip route
+
+hostname
+
+ping
+
+curl
+
+wget
+
+ssh
+
+scp
+
+ss -tuln
+
+netstat -tulnp
+
+nslookup
+
+dig
+
+traceroute
+
+tracepath
+
+cat /etc/hosts
+
+cat /etc/resolv.conf
+
+iptables -L
+
+ufw status
+
+firewall-cmd --state
+Practice Lab
+hostname
+
+ip a
+
+ip route
+
+ping google.com
+
+curl -I https://google.com
+
+wget https://example.com
+
+ss -tuln
+
+cat /etc/hosts
+
+cat /etc/resolv.conf
+
+nslookup google.com
+
+dig google.com
+
+traceroute google.com
+Interview Questions
+1. What is the difference between a Public IP and a Private IP?
+Public IPs are routable on the Internet.
+Private IPs are used inside private networks and require NAT to access the Internet.
+2. What is DNS?
+
+DNS (Domain Name System) translates domain names into IP addresses.
+
+3. What is the difference between TCP and UDP?
+TCP is reliable and connection-oriented.
+UDP is faster but does not guarantee delivery.
+4. What command checks listening ports?
+ss -tuln
+
+or
+
+netstat -tulnp
+5. What is the purpose of /etc/hosts?
+
+It provides local hostname-to-IP mappings before external DNS lookups.
+
+6. Why does SSH fail even though the server is running?
+
+Possible reasons include:
+
+SSH service is stopped.
+Port 22 is blocked by a firewall.
+Cloud security group or network security group blocks access.
+Incorrect username or SSH key.
+Network routing or DNS issues.
+Day 8 Preview
+
+Tomorrow we'll cover Linux Package Management, Cron Jobs, Archives, Compression, Shell Scripting, and Log Rotation, including:
+
+apt, yum, dnf
+Package repositories
+Installing and updating software
+cron and crontab
+tar, gzip, bzip2, xz, zip
+Bash scripting fundamentals
+Variables, loops, conditions, functions
+Log rotation (logrotate)
+Real DevOps automation tasks
+
+By the end of Day 8, you'll be able to automate routine Linux administration tasks and understand the scripting skills expected from a DevOps engineer with about one year of experience.
+
+--------------------------------------------------------------------day 8 -------------------------------------------------------------------------------------
+
+
+Linux Masterclass – Day 8
+Package Management, Cron Jobs, Archives, Compression & Shell Scripting
+
+Level: Beginner → 1 Year DevOps Engineer
+
+Today you'll learn the tasks that Linux administrators automate every day. In real companies, you don't manually perform repetitive tasks—you automate them with shell scripts and cron jobs. You'll also learn how software is installed and updated, how backups are created, and how logs are compressed and archived. These skills are used in Jenkins, Ansible, Docker, Kubernetes, AWS, and Azure environments.
+
+Today's Topics
+Package Management
+apt
+yum
+dnf
+rpm
+dpkg
+Software Repositories
+Cron Jobs
+crontab
+tar
+gzip
+bzip2
+xz
+zip & unzip
+Bash Shell Scripting
+Variables
+Input & Output
+Conditions
+Loops
+Functions
+Exit Codes
+Log Rotation
+Real DevOps Examples
+Imagine a Mobile Phone
+
+Suppose you buy a new phone.
+
+Initially, it only has the operating system.
+
+To use WhatsApp, Chrome, or YouTube, you install apps from the app store.
+
+Linux works the same way.
+
+Applications are installed through a package manager.
+
+What is a Package?
+
+A package contains:
+
+Software
+Libraries
+Configuration files
+Documentation
+Installation scripts
+
+Examples:
+
+Docker
+Git
+Nginx
+Java
+Python
+Jenkins
+Package Managers
+Ubuntu/Debian
+
+Uses:
+
+apt
+
+Older commands:
+
+apt-get
+RHEL/CentOS/Rocky Linux
+
+Uses:
+
+yum
+
+or
+
+dnf
+
+(dnf is the modern replacement on newer versions.)
+
+Update Package List
+
+Ubuntu
+
+sudo apt update
+
+Downloads the latest package information.
+
+Upgrade Installed Packages
+
+sudo apt upgrade
+
+Updates installed software.
+
+Install Software
+
+Ubuntu
+
+sudo apt install nginx
+
+Install Git
+
+sudo apt install git
+
+RHEL
+
+sudo yum install nginx
+
+or
+
+sudo dnf install nginx
+Remove Software
+
+Ubuntu
+
+sudo apt remove nginx
+
+Remove configuration too
+
+sudo apt purge nginx
+
+RHEL
+
+sudo yum remove nginx
+Search Package
+
+Ubuntu
+
+apt search docker
+
+RHEL
+
+yum search docker
+Package Information
+
+Ubuntu
+
+apt show nginx
+
+Installed?
+
+Ubuntu
+
+dpkg -l
+
+Search
+
+dpkg -l | grep nginx
+
+RHEL
+
+rpm -qa
+
+Search
+
+rpm -qa | grep nginx
+Repositories
+
+Packages come from repositories.
+
+Ubuntu
+
+/etc/apt/sources.list
+
+Additional repository files
+
+/etc/apt/sources.list.d/
+
+RHEL
+
+/etc/yum.repos.d/
+Cron Jobs
+
+One of the most important Linux topics.
+
+Imagine your manager says:
+
+"Take a backup every day at 11 PM."
+
+Will you stay awake every night?
+
+No.
+
+Cron does it automatically.
+
+Cron Service
+
+Runs scheduled tasks.
+
+Edit your cron jobs
+
+crontab -e
+
+View
+
+crontab -l
+
+Remove
+
+crontab -r
+Cron Format
+Minute Hour Day Month DayOfWeek Command
+
+Example
+
+30 2 * * * backup.sh
+
+Meaning
+
+2:30 AM
+
+Every day
+Examples
+
+Every minute
+
+* * * * *
+
+Every hour
+
+0 * * * *
+
+Every midnight
+
+0 0 * * *
+
+Every Sunday
+
+0 2 * * 0
+
+Every Monday at 6 AM
+
+0 6 * * 1
+Archive
+
+Suppose you have
+
+Projects
+
+Docker
+
+AWS
+
+Jenkins
+
+You want one file.
+
+Use
+
+tar
+
+Create Archive
+
+tar -cvf backup.tar Projects
+
+Options
+
+c
+
+Create
+
+v
+
+Verbose
+
+f
+
+File
+
+Extract
+
+tar -xvf backup.tar
+gzip
+
+Compress
+
+gzip backup.tar
+
+Result
+
+backup.tar.gz
+
+Extract
+
+gunzip backup.tar.gz
+tar + gzip
+
+Most common
+
+tar -czvf backup.tar.gz Projects
+
+Extract
+
+tar -xzvf backup.tar.gz
+bzip2
+
+Better compression than gzip (often slower).
+
+Compress
+
+bzip2 file.txt
+
+Extract
+
+bunzip2 file.txt.bz2
+xz
+
+High compression.
+
+Compress
+
+xz file.txt
+
+Extract
+
+unxz file.txt.xz
+zip
+
+Compress
+
+zip backup.zip file1 file2
+
+Folder
+
+zip -r project.zip Project
+
+Extract
+
+unzip backup.zip
+Bash Shell Script
+
+Instead of typing commands repeatedly,
+
+Write them once.
+
+Example
+
+#!/bin/bash
+
+echo "Hello Linux"
+
+Save
+
+hello.sh
+
+Give permission
+
+chmod +x hello.sh
+
+Run
+
+./hello.sh
+First Line
+#!/bin/bash
+
+Called
+
+Shebang
+
+It tells Linux which interpreter should run the script.
+
+Variables
+NAME="Sai"
+
+echo $NAME
+
+Output
+
+Sai
+User Input
+read NAME
+
+echo $NAME
+
+Example
+
+Enter Name
+
+Sai
+
+Hello Sai
+Command Line Arguments
+echo $1
+
+Run
+
+./script.sh Linux
+
+Output
+
+Linux
+
+Second
+
+echo $2
+Special Variables
+$0
+
+Script Name
+$1
+
+First Argument
+$2
+
+Second Argument
+$#
+
+Number of Arguments
+$?
+
+Exit Status
+$$
+
+Current Process ID
+Exit Status
+echo $?
+
+Output
+
+0
+
+Means
+
+Success.
+
+Non-zero
+
+Means
+
+Some error occurred.
+
+If Condition
+if [ 5 -gt 2 ]
+then
+    echo "Correct"
+fi
+
+Output
+
+Correct
+Numeric Operators
+-eq
+
+Equal
+-ne
+
+Not Equal
+-gt
+
+Greater
+-lt
+
+Less
+-ge
+
+Greater or Equal
+-le
+
+Less or Equal
+String Comparison
+if [ "$NAME" = "Sai" ]
+then
+    echo "Welcome"
+fi
+For Loop
+for i in 1 2 3 4 5
+do
+    echo $i
+done
+
+Output
+
+1
+
+2
+
+3
+
+4
+
+5
+While Loop
+COUNT=1
+
+while [ $COUNT -le 5 ]
+do
+    echo $COUNT
+    COUNT=$((COUNT+1))
+done
+Case Statement
+case $1 in
+
+start)
+
+echo "Starting"
+
+;;
+
+stop)
+
+echo "Stopping"
+
+;;
+
+restart)
+
+echo "Restarting"
+
+;;
+
+esac
+Functions
+hello(){
+
+echo "Hello"
+
+}
+
+hello
+Log Rotation
+
+Servers create huge log files.
+
+Without cleanup
+
+500 GB
+
+1 TB
+
+2 TB
+
+Disk becomes full.
+
+Linux uses
+
+logrotate
+
+Configuration
+
+/etc/logrotate.conf
+
+Additional rules
+
+/etc/logrotate.d/
+Real DevOps Example 1
+
+Manager:
+
+"Take Jenkins backup every day."
+
+Script
+
+#!/bin/bash
+
+tar -czvf /backup/jenkins.tar.gz /var/lib/jenkins
+
+Cron
+
+0 1 * * * /home/sai/backup.sh
+
+Every day
+
+1 AM
+
+Real DevOps Example 2
+
+Manager:
+
+"Check disk usage every hour."
+
+Script
+
+#!/bin/bash
+
+df -h
+
+Cron
+
+0 * * * *
+Real DevOps Example 3
+
+Manager:
+
+"Restart Nginx every Sunday at 3 AM."
+
+Cron
+
+0 3 * * 0 systemctl restart nginx
+Commands Every DevOps Engineer Should Know
+apt update
+
+apt upgrade
+
+apt install
+
+apt remove
+
+yum install
+
+dnf install
+
+rpm -qa
+
+dpkg -l
+
+crontab -e
+
+crontab -l
+
+tar -cvf
+
+tar -xvf
+
+tar -czvf
+
+tar -xzvf
+
+gzip
+
+gunzip
+
+zip
+
+unzip
+
+chmod +x
+
+./script.sh
+
+echo $?
+
+read
+
+for
+
+while
+
+if
+
+case
+Practice Lab
+sudo apt update
+
+sudo apt install tree
+
+tree
+
+tar -czvf project.tar.gz Project/
+
+tar -xzvf project.tar.gz
+
+zip backup.zip file1
+
+unzip backup.zip
+
+crontab -e
+
+echo $HOME
+
+echo $PATH
+
+cat > hello.sh
+
+chmod +x hello.sh
+
+./hello.sh
+
+echo $?
+
+for i in 1 2 3
+
+do
+
+echo $i
+
+done
+Interview Questions
+1. What is the difference between apt and yum?
+apt is used on Debian/Ubuntu systems.
+yum (or dnf on newer releases) is used on RHEL-based systems.
+2. What is a cron job?
+
+A cron job is a scheduled task that runs automatically at specified times.
+
+3. What does this cron expression mean?
+0 2 * * *
+
+It runs every day at 2:00 AM.
+
+4. What is the difference between tar and gzip?
+tar archives files into a single file.
+gzip compresses a file.
+They are often used together (tar -czvf).
+5. What does #!/bin/bash mean?
+
+It is the shebang, telling Linux to execute the script using the Bash interpreter.
+
+6. What does $? represent?
+
+The exit status of the previously executed command. 0 means success; non-zero values indicate an error.
+
+Day 9 Preview
+
+Tomorrow we'll combine everything you've learned into Linux for DevOps:
+
+Linux directory layout for Docker, Jenkins, Nginx, Apache, Kubernetes, Git, and SSH
+Important configuration files
+Service startup flow
+System logs
+Environment variables in production
+Troubleshooting "Permission denied", "Port already in use", "Disk full", "Service failed", "Out of memory"
+20+ real production incidents
+The Linux knowledge expected from a DevOps engineer with about one year of experience.
+
+That day will connect Linux directly with the DevOps tools you're preparing for interviews.
+
+
+-----------------------------------------------------------------------------day 9 -------------------------------------------------------------------------------
+Linux Masterclass – Day 9
+Linux for DevOps (Production Servers, Real-Time Troubleshooting & 1-Year Experience)
+
+Level: Beginner → 1-Year DevOps Engineer
+
+Welcome to Day 9. Today is where everything you've learned over the previous eight days comes together. In a real company, nobody asks you only Linux commands—they ask you to troubleshoot a production issue. You need to understand how Linux, Docker, Jenkins, Git, Nginx, Kubernetes, and cloud services work together on a server. This lesson focuses on that production mindset.
+
+Today's Topics
+Linux in DevOps
+Server Boot Process
+Production Directory Structure
+Jenkins Directories
+Docker Directories
+Kubernetes Directories
+Nginx Directories
+Git & SSH Locations
+Environment Variables
+Log Files
+Production Troubleshooting
+20 Common Incidents
+Root Cause Analysis (RCA)
+Interview Questions
+Imagine a Real Company
+
+Suppose you're working in a company.
+
+A developer says:
+
+"I pushed the latest code to GitHub."
+
+Jenkins receives the webhook.
+
+↓
+
+Jenkins pulls the code.
+
+↓
+
+Builds the application.
+
+↓
+
+Creates a Docker image.
+
+↓
+
+Pushes the image to Docker Hub or a private registry.
+
+↓
+
+Deploys it to Kubernetes.
+
+↓
+
+Nginx exposes the application.
+
+↓
+
+Users access it through a browser.
+
+Every step uses Linux.
+
+Typical Linux Server Layout
+/
+│
+├── etc
+├── var
+├── home
+├── root
+├── usr
+├── opt
+├── tmp
+├── dev
+├── proc
+├── sys
+├── boot
+
+You learned these directories in Day 1.
+
+Now let's see how DevOps tools use them.
+
+Jenkins Directory Structure
+
+Most important directory
+
+/var/lib/jenkins
+
+Contains
+
+Jobs
+
+Workspace
+
+Plugins
+
+Secrets
+
+Credentials
+
+Build History
+
+Logs
+
+Example
+
+/var/lib/jenkins
+
+│
+
+├── jobs
+
+├── workspace
+
+├── plugins
+
+├── secrets
+
+├── users
+Workspace
+
+Example
+
+/var/lib/jenkins/workspace
+
+When Jenkins clones a Git repository,
+
+The source code appears here.
+
+Example
+
+workspace/
+
+Project-A/
+
+pom.xml
+
+Dockerfile
+
+src/
+
+If a build fails,
+
+One of the first places to inspect is the workspace.
+
+Jenkins Configuration
+/etc/default/jenkins
+
+or, on some distributions,
+
+/etc/sysconfig/jenkins
+
+Contains:
+
+Port
+Java options
+User
+JVM settings
+Jenkins Logs
+
+Depending on the installation:
+
+/var/log/jenkins/
+
+journalctl -u jenkins
+Docker Directories
+
+Docker stores most of its data in:
+
+/var/lib/docker
+
+Contains:
+
+Images
+
+Containers
+
+Volumes
+
+Networks
+
+Overlay2
+Overlay2
+/var/lib/docker/overlay2
+
+Stores container filesystem layers.
+
+When Docker consumes too much disk space,
+
+This directory is often one of the first places to investigate.
+
+Docker Commands
+
+Images
+
+docker images
+
+Containers
+
+docker ps -a
+
+Disk Usage
+
+docker system df
+
+Cleanup
+
+docker system prune
+
+Be careful—this can remove unused images, containers, networks, and optionally volumes.
+
+Kubernetes Directories
+
+Node configuration
+
+/etc/kubernetes
+
+Certificates
+
+/etc/kubernetes/pki
+
+Kubelet
+
+/var/lib/kubelet
+
+Container runtime
+
+/var/lib/containerd
+
+or
+
+/var/lib/docker
+
+(on older Docker-based setups)
+
+Kubeconfig
+~/.kube/config
+
+Used by
+
+kubectl
+
+to communicate with the cluster.
+
+Nginx Directories
+
+Configuration
+
+/etc/nginx
+
+Main configuration
+
+/etc/nginx/nginx.conf
+
+Site configuration (Ubuntu)
+
+/etc/nginx/sites-available
+
+/etc/nginx/sites-enabled
+
+Logs
+
+/var/log/nginx/
+
+access.log
+
+error.log
+Apache Directories
+
+Ubuntu
+
+/etc/apache2
+
+RHEL
+
+/etc/httpd
+
+Logs
+
+/var/log/apache2
+
+or
+
+/var/log/httpd
+Git
+
+SSH Keys
+
+~/.ssh
+
+Contains
+
+id_rsa
+
+id_rsa.pub
+
+known_hosts
+
+config
+
+Git Configuration
+
+git config --global --list
+
+Configuration file
+
+~/.gitconfig
+Environment Variables
+
+Check
+
+env
+
+Common variables
+
+echo $PATH
+
+echo $HOME
+
+echo $USER
+
+echo $JAVA_HOME
+
+echo $PWD
+Important Log Locations
+/var/log/syslog
+
+/var/log/messages
+
+/var/log/auth.log
+
+/var/log/secure
+
+/var/log/nginx/error.log
+
+/var/log/nginx/access.log
+
+/var/log/jenkins
+
+journalctl
+Production Incident 1
+Jenkins Build Failed
+
+Error
+
+Permission denied
+
+Investigation
+
+ls -ld /var/lib/jenkins
+
+Check ownership
+
+ls -l /var/lib/jenkins
+
+Fix
+
+sudo chown -R jenkins:jenkins /var/lib/jenkins
+
+Restart
+
+sudo systemctl restart jenkins
+Production Incident 2
+
+Docker Won't Start
+
+Check
+
+systemctl status docker
+
+Logs
+
+journalctl -u docker
+
+Disk
+
+df -h
+
+Storage
+
+docker system df
+
+Cleanup
+
+docker system prune
+Production Incident 3
+
+Website Shows 502 Bad Gateway
+
+Check
+
+systemctl status nginx
+
+Configuration
+
+nginx -t
+
+Logs
+
+tail -50 /var/log/nginx/error.log
+
+Restart
+
+systemctl restart nginx
+Production Incident 4
+
+Disk Full
+
+Error
+
+No space left on device
+
+Check
+
+df -h
+
+Find large folders
+
+du -sh /*
+
+Find large files
+
+find / -type f -size +500M
+Production Incident 5
+
+Port Already in Use
+
+Error
+
+Address already in use
+
+Find process
+
+ss -tulnp
+
+or
+
+lsof -i :8080
+
+Kill if appropriate
+
+kill PID
+Production Incident 6
+
+SSH Not Working
+
+Check
+
+systemctl status ssh
+
+Listening port
+
+ss -tuln | grep 22
+
+Firewall
+
+ufw status
+
+or
+
+iptables -L
+
+Cloud
+
+AWS Security Group
+Azure NSG
+Production Incident 7
+
+High CPU Usage
+
+Check
+
+top
+
+Sort
+
+P
+
+Find
+
+ps aux --sort=-%cpu
+Production Incident 8
+
+Memory Full
+
+Check
+
+free -h
+
+Largest processes
+
+ps aux --sort=-%mem
+Production Incident 9
+
+Service Won't Start
+
+Check
+
+systemctl status service-name
+
+Logs
+
+journalctl -u service-name
+
+Configuration
+
+service-command --test
+
+(if supported by the application).
+
+Production Incident 10
+
+Cron Job Not Running
+
+Check
+
+crontab -l
+
+Verify cron service
+
+systemctl status cron
+
+or
+
+systemctl status crond
+
+depending on the distribution.
+
+Production Incident 11
+
+Git Clone Failed
+
+Check
+
+ssh -T git@github.com
+
+Verify
+
+~/.ssh
+
+Permissions
+
+ls -la ~/.ssh
+Production Incident 12
+
+DNS Resolution Failed
+
+Check
+
+cat /etc/resolv.conf
+
+Test
+
+nslookup google.com
+
+or
+
+dig google.com
+Production Incident 13
+
+Application Not Reachable
+
+Check
+
+curl localhost
+
+Port
+
+ss -tuln
+
+Firewall
+
+iptables -L
+Production Incident 14
+
+Filesystem Mounted Read-Only
+
+Check
+
+mount
+
+Kernel messages
+
+dmesg
+
+Disk health
+
+df -h
+Production Incident 15
+
+Kubernetes Node Not Ready
+
+Check
+
+systemctl status kubelet
+
+Logs
+
+journalctl -u kubelet
+
+Node
+
+kubectl get nodes
+Production Incident 16
+
+Container Restarting Continuously
+
+Check
+
+docker ps
+
+Logs
+
+docker logs container-id
+Production Incident 17
+
+Permission Denied
+
+Check
+
+ls -l
+
+Owner
+
+chown
+
+Permission
+
+chmod
+Production Incident 18
+
+Package Installation Failed
+
+Ubuntu
+
+apt update
+
+RHEL
+
+yum clean all
+
+Check repositories.
+
+Production Incident 19
+
+Log File Too Large
+
+Check
+
+du -sh /var/log
+
+Rotate
+
+logrotate
+Production Incident 20
+
+Server Slow After Deployment
+
+Check
+
+top
+
+free -h
+
+df -h
+
+journalctl
+
+Review recent deployment changes, logs, and resource usage before rolling back.
+
+Root Cause Analysis (RCA)
+
+When an incident occurs, don't stop after fixing it.
+
+Ask:
+
+What happened?
+Why did it happen?
+How was it detected?
+What was the impact?
+What was the fix?
+How can we prevent it next time?
+
+This is called Root Cause Analysis (RCA) and is a common part of production operations.
+
+Commands Every DevOps Engineer Uses Daily
+systemctl
+
+journalctl
+
+top
+
+free -h
+
+df -h
+
+du -sh
+
+ps -ef
+
+ss -tuln
+
+tail -f
+
+grep
+
+find
+
+docker ps
+
+docker logs
+
+docker system df
+
+kubectl get nodes
+
+kubectl get pods
+
+kubectl logs
+
+curl
+
+git
+
+ssh
+Mini Production Checklist
+
+When someone says:
+
+"The application is down."
+
+Follow this order:
+
+Is the server reachable?
+Is the service running?
+Is the port listening?
+Are logs showing errors?
+Is CPU, RAM, or disk full?
+Is the network/firewall blocking access?
+Did a recent deployment introduce the issue?
+Verify the fix and monitor the application.
+Interview Questions
+1. Where does Jenkins store its jobs?
+
+Typically in:
+
+/var/lib/jenkins/jobs
+2. Where are Docker images stored?
+
+Typically under:
+
+/var/lib/docker
+3. How do you troubleshoot a Linux service that won't start?
+Check systemctl status
+Review journalctl
+Validate configuration
+Check permissions, ports, disk space, and dependencies
+4. What is RCA?
+
+Root Cause Analysis—the process of identifying the underlying reason for an incident and documenting how to prevent it in the future.
+
+5. What is the first thing you check when a website is down?
+
+Start by determining whether the service is running and whether the application is listening on the expected port. Then review logs and system resources.
+
+Day 10 Preview – Linux Interview Masterclass
+
+Tomorrow's final class will cover:
+
+100+ Linux interview questions
+Real DevOps interview scenarios
+Common command-based interview tasks
+Linux troubleshooting case studies
+One-year experienced interview answers
+Company-style practical tests
+30 real production scenarios
+Linux cheat sheet and revision guide
+
+By the end of Day 10, you'll have a complete Linux foundation that connects directly to the DevOps tools you've been learning, including Docker, Jenkins, Kubernetes, Git, AWS, and Azure.
+
+
+-------------------------------------------------------------------day 10 ------------------------------------------------------------------------------------
+
+
+Linux Masterclass – Day 10
+Linux Interview Masterclass (0 → 1 Year DevOps Engineer)
+
+Congratulations! 🎉 You've completed the 10-day Linux roadmap. Today's class is designed as a complete interview revision. We'll cover the questions, practical tasks, troubleshooting scenarios, and production mindset that interviewers often expect from a junior DevOps or Linux administrator.
+
+Today's Agenda
+Linux Revision
+Boot Process
+100+ Important Commands (Grouped)
+Top Interview Questions
+Real Production Incidents
+Live Troubleshooting Workflow
+DevOps Daily Activities
+Practical Lab
+One-Year Experience Mock Interview
+Linux Cheat Sheet
+Linux Boot Process
+
+When you power on a Linux server, several stages happen before you see a login prompt.
+
+Power On
+      ↓
+BIOS / UEFI
+      ↓
+Boot Loader (GRUB)
+      ↓
+Linux Kernel
+      ↓
+initramfs
+      ↓
+systemd (PID 1)
+      ↓
+Services Start
+      ↓
+Login Prompt
+Interview Question
+
+Q: What is PID 1?
+
+Answer: On most modern Linux systems, systemd runs as PID 1 and is responsible for starting and managing system services.
+
+Linux Command Revision
+File Commands
+pwd
+ls
+ls -la
+cd
+mkdir
+rmdir
+touch
+cp
+mv
+rm
+find
+locate
+File Reading
+cat
+less
+head
+tail
+tail -f
+grep
+awk
+sed
+sort
+uniq
+wc
+cut
+tee
+Users
+whoami
+id
+groups
+useradd
+usermod
+userdel
+passwd
+groupadd
+chown
+chmod
+Process Commands
+ps
+ps -ef
+top
+htop
+kill
+kill -9
+pkill
+killall
+jobs
+fg
+bg
+nohup
+Service Commands
+systemctl status
+systemctl start
+systemctl stop
+systemctl restart
+systemctl enable
+journalctl
+Storage Commands
+df -h
+du -sh
+lsblk
+blkid
+mount
+umount
+fdisk
+mkfs.ext4
+free -h
+Network Commands
+ip a
+ip route
+ping
+curl
+wget
+ssh
+scp
+ss -tuln
+nslookup
+dig
+hostname
+Package Commands
+
+Ubuntu
+
+apt update
+apt install
+apt remove
+
+RHEL
+
+yum install
+dnf install
+Archive Commands
+tar -cvf
+tar -czvf
+tar -xvf
+gzip
+gunzip
+zip
+unzip
+Cron
+crontab -e
+crontab -l
+Top 30 Linux Interview Questions
+1. What is Linux?
+
+Linux is an open-source Unix-like operating system kernel. Distributions such as Ubuntu, RHEL, and Rocky Linux build complete operating systems around it.
+
+2. Difference between Linux and Unix?
+Unix is a family of proprietary and open systems with historical roots.
+Linux is an open-source kernel inspired by Unix principles.
+3. What is a Kernel?
+
+The kernel manages:
+
+CPU
+Memory
+Devices
+Filesystems
+Processes
+System calls
+4. What is Shell?
+
+The shell is a command interpreter that allows users to interact with the operating system.
+
+Examples:
+
+bash
+zsh
+sh
+5. Difference between Hard Link and Soft Link?
+Hard Link	Soft Link
+Shares the same inode	Separate inode
+Usually cannot span filesystems	Can point across filesystems
+Continues to work if the original filename is removed (while another hard link exists)	Breaks if the target is removed
+6. Difference between cp and mv?
+cp copies.
+mv moves or renames.
+7. Difference between grep and find?
+grep searches file contents.
+find searches for files/directories.
+8. Difference between df and du?
+df → Filesystem usage.
+du → Directory/file usage.
+9. Difference between sudo and su?
+sudo runs individual commands with elevated privileges.
+su switches to another user.
+10. What is SSH?
+
+Secure Shell for encrypted remote access.
+
+11. What is Cron?
+
+A scheduler for recurring tasks.
+
+12. What is systemctl?
+
+Manages services controlled by systemd.
+
+13. What is journalctl?
+
+Views logs stored by the systemd journal.
+
+14. What is PID?
+
+A Process ID assigned to every running process.
+
+15. What is Zombie Process?
+
+A terminated process whose parent hasn't collected its exit status.
+
+16. What is Orphan Process?
+
+A process whose parent exited before it did. It is typically adopted by systemd (PID 1).
+
+17. What is Swap?
+
+Disk space used as virtual memory when RAM is insufficient.
+
+18. What is LVM?
+
+Logical Volume Manager for flexible storage management.
+
+19. What is /etc/fstab?
+
+Configuration file for automatic filesystem mounting.
+
+20. Difference between TCP and UDP?
+TCP → Reliable.
+UDP → Faster but does not guarantee delivery.
+21. What is DNS?
+
+Converts domain names to IP addresses.
+
+22. What is /etc/hosts?
+
+Local hostname-to-IP mapping file.
+
+23. What is PATH?
+
+Directories searched when executing commands.
+
+24. What is chmod?
+
+Changes file permissions.
+
+25. What is chown?
+
+Changes file ownership.
+
+26. What is nohup?
+
+Keeps a process running after the terminal session ends.
+
+27. What is top?
+
+Displays real-time system resource usage.
+
+28. What is tail -f?
+
+Follows a log file as new lines are added.
+
+29. What is curl?
+
+A tool for making HTTP and other protocol requests.
+
+30. Why Linux for DevOps?
+
+Because nearly all servers, containers, Kubernetes nodes, CI/CD systems, and cloud workloads run on Linux.
+
+15 Production Scenarios
+Scenario 1
+
+Issue: Jenkins is down.
+
+Steps:
+
+systemctl status jenkins
+journalctl -u jenkins
+df -h
+Scenario 2
+
+Issue: Docker won't start.
+
+systemctl status docker
+journalctl -u docker
+docker system df
+Scenario 3
+
+Issue: Website unavailable.
+
+systemctl status nginx
+ss -tuln
+curl localhost
+Scenario 4
+
+Issue: Disk full.
+
+df -h
+du -sh /*
+find / -size +500M
+Scenario 5
+
+Issue: High CPU.
+
+top
+ps aux --sort=-%cpu
+Scenario 6
+
+Issue: High memory.
+
+free -h
+ps aux --sort=-%mem
+Scenario 7
+
+Issue: SSH not working.
+
+systemctl status ssh
+ss -tuln
+Scenario 8
+
+Issue: Port already in use.
+
+ss -tulnp
+lsof -i :8080
+Scenario 9
+
+Issue: Permission denied.
+
+ls -l
+chmod
+chown
+Scenario 10
+
+Issue: DNS failure.
+
+cat /etc/resolv.conf
+nslookup google.com
+Scenario 11
+
+Issue: Cron job not running.
+
+crontab -l
+systemctl status cron
+Scenario 12
+
+Issue: Git clone fails.
+
+ssh -T git@github.com
+ls -la ~/.ssh
+Scenario 13
+
+Issue: Service fails after reboot.
+
+systemctl status service
+journalctl -u service
+systemctl enable service
+Scenario 14
+
+Issue: Kubernetes node not ready.
+
+systemctl status kubelet
+journalctl -u kubelet
+kubectl get nodes
+Scenario 15
+
+Issue: Application returns HTTP 502.
+
+systemctl status nginx
+nginx -t
+tail -f /var/log/nginx/error.log
+Daily DevOps Routine
+
+A typical day for a DevOps engineer may include:
+
+Checking Jenkins pipeline status
+Reviewing production alerts
+Monitoring CPU, memory, and disk
+Checking Docker containers
+Verifying Kubernetes pod health
+Reviewing application logs
+Deploying new application versions
+Creating backups
+Troubleshooting incidents
+Writing automation scripts
+Practical Interview Task
+
+Imagine the interviewer gives you this:
+
+"The website is down."
+
+A good troubleshooting approach is:
+
+Check if the server is reachable.
+Verify the service is running.
+Confirm the port is listening.
+Review service logs.
+Check CPU, memory, and disk usage.
+Validate firewall and network connectivity.
+Confirm recent deployments or configuration changes.
+Test the application after fixing the issue.
+
+This structured approach is often more valuable than jumping directly to a command.
+
+One-Year DevOps Mock Interview
+Q1: A Jenkins pipeline suddenly fails. What do you check first?
+
+Answer:
+
+Build console output
+Jenkins service status
+Jenkins logs
+Workspace
+Disk space
+Permissions
+Agent connectivity
+Recent code changes
+Q2: Docker container keeps restarting.
+
+Answer:
+
+docker ps
+docker logs <container>
+Exit code
+Environment variables
+Volume mounts
+Application configuration
+Resource limits
+Q3: Kubernetes pod is in CrashLoopBackOff.
+
+Answer:
+
+kubectl describe pod
+kubectl logs
+Resource limits
+Image version
+Secrets and ConfigMaps
+Liveness and readiness probes
+Q4: Linux server is slow.
+
+Answer:
+
+top
+free -h
+df -h
+iostat (if available)
+journalctl
+Identify high CPU, memory, or disk I/O usage before taking action.
+Q5: What Linux skills are expected from a one-year DevOps engineer?
+File management
+User and permission management
+Process and service management
+Package management
+Networking basics
+Storage management
+Shell scripting
+Cron jobs
+Log analysis
+Troubleshooting production issues
+Working knowledge of Docker, Git, Jenkins, Kubernetes, and cloud Linux servers
+Final Linux Cheat Sheet
+Filesystem → ls, cd, pwd, cp, mv, rm
+Permissions → chmod, chown, groups
+Users → useradd, passwd, sudo
+Processes → ps, top, kill
+Services → systemctl, journalctl
+Storage → df, du, lsblk, mount
+Networking → ip, ping, ssh, curl, ss
+Packages → apt, yum, dnf
+Archives → tar, gzip, zip
+Automation → bash, cron
+Logs → tail -f, grep, journalctl
+Troubleshooting → Check service → Check logs → Check resources → Check network → Verify fix
+What's Next?
+
+You've now completed a strong Linux foundation suitable for a junior DevOps role.
+
+The next logical step is to deepen the DevOps tools that build on Linux, such as:
+
+Advanced Bash scripting
+Git and GitHub workflows
+Docker
+Jenkins
+Kubernetes
+Terraform
+Ansible
+Monitoring with Prometheus and Grafana
+AWS and Azure services
+
+These topics fit naturally on top of the Linux skills you've just practiced.
+
+----------------------------------------------------day 10 ---------------- completed 
+
+
+----------------------------------------------------------
